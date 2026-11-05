@@ -1,280 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenTrace — An open data standard for process-tracing research</title>
-  <meta name="description" content="OpenTrace is an open data standard and curated corpus for process-tracing data in decision research: eye-tracking, mouse- and cursor-tracing, Mouselab, think-aloud protocols, and response dynamics.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='22' r='4' fill='%231D3FE3'/%3E%3Ccircle cx='17' cy='10' r='5' fill='%231D3FE3'/%3E%3Ccircle cx='26' cy='18' r='3' fill='%231D3FE3'/%3E%3Cpath d='M8 22 L17 10 L26 18' stroke='%231D3FE3' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenTrace — An open data standard for process-tracing research</title>
+<meta name="description" content="OpenTrace is an open data standard and curated corpus for process-tracing data in decision research: response times, eye-tracking, mouse-tracking, information boards, and think-aloud protocols.">
+<link rel="preload" href="fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='22' r='4' fill='%23e8461b'/%3E%3Ccircle cx='17' cy='10' r='5' fill='%23e8461b'/%3E%3Ccircle cx='26' cy='18' r='3' fill='%23e8461b'/%3E%3Cpath d='M8 22 L17 10 L26 18' stroke='%23e8461b' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
 
-  <a class="skip-link" href="#why">Skip to content</a>
+<div class="topline">
+  <span>OpenTrace</span>
+  <nav><a href="#why">why</a><a href="#examples">examples</a><a href="#standard">standard</a><a href="#corpus">corpus</a><a href="#roadmap">roadmap</a><a href="#contribute">contribute</a><a href="https://github.com/michaelschulte/OpenTrace">github</a></nav>
+</div>
 
-  <header class="topbar">
-    <a class="wordmark" href="#top">open<span>trace</span><span class="cursor">_</span></a>
-    <nav aria-label="Page sections">
-      <a href="#why">Why</a>
-      <a href="#standard">Standard</a>
-      <a href="#corpus">Corpus</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#contribute">Contribute</a>
-      <a href="#people">Who</a>
-    </nav>
-    <a class="repo-link" href="https://github.com/michaelschulte/OpenTrace">
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      GitHub
-    </a>
-  </header>
+<article>
+  <h1>OpenTrace</h1>
+  <p class="subtitle">One format for every trace of a decision.</p>
+  <p class="byline">Michael Schulte-Mecklenbeck &amp; Dirk U. Wulff</p>
 
-  <main id="top">
+  <section>
+    <p><span class="newthought">OpenTrace is an open data standard</span><label for="mn-facts" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-facts" class="margin-toggle"><span class="marginnote facts"><span><span class="lbl">status</span> draft v0.1</span><span><span class="lbl">license</span> MIT</span><span><span class="lbl">access</span> open — <a href="https://github.com/michaelschulte/OpenTrace">repository</a></span></span> and curated corpus for process-tracing data in decision research — so that eye movements, mouse cursor paths, information acquisitions, and verbal protocols recorded in one lab can be read, reused, and re-analysed in any other.</p>
+  </section>
 
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero-text">
-        <p class="kicker">An open science project</p>
-        <h1>One format for every trace of a&nbsp;decision.</h1>
-        <p class="lede">
-          OpenTrace is an open data standard and curated corpus for
-          <strong>process-tracing data</strong> in decision research —
-          so that eye movements, mouse cursor paths, information acquisitions,
-          and verbal protocols recorded in one lab can be <strong>read, reused,
-          and re-analysed</strong> in any other.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/michaelschulte/OpenTrace">View the repository</a>
-          <a class="btn btn-ghost" href="#standard">Read about the standard</a>
-        </div>
-        <ul class="hero-meta" aria-label="Project facts">
-          <li><span class="meta-key">status</span> draft&nbsp;v0.1</li>
-          <li><span class="meta-key">license</span> MIT</li>
-          <li><span class="meta-key">access</span> open</li>
-        </ul>
-      </div>
 
-      <figure class="hero-figure" aria-hidden="true">
-        <svg viewBox="0 0 420 360" class="trace-svg" role="img">
-          <!-- AOI grid -->
-          <g class="aoi-grid">
-            <rect x="20"  y="30"  width="170" height="90" rx="6"/>
-            <rect x="230" y="30"  width="170" height="90" rx="6"/>
-            <rect x="20"  y="150" width="170" height="90" rx="6"/>
-            <rect x="230" y="150" width="170" height="90" rx="6"/>
-            <rect x="20"  y="270" width="170" height="60" rx="6"/>
-            <rect x="230" y="270" width="170" height="60" rx="6"/>
-          </g>
-          <!-- scanpath -->
-          <path class="scanpath" d="M 105 75 L 315 75 L 315 195 L 105 195 L 105 300 L 315 300"/>
-          <!-- fixations, sized by duration -->
-          <g class="fixations">
-            <circle cx="105" cy="75"  r="16"/>
-            <circle cx="315" cy="75"  r="11"/>
-            <circle cx="315" cy="195" r="30"/>
-            <circle cx="105" cy="195" r="35"/>
-            <circle cx="105" cy="300" r="7"/>
-            <circle cx="315" cy="300" r="13"/>
-          </g>
-        </svg>
-      </figure>
-    </section>
+  <section id="why">
+    <h2>Rich data, locked in a thousand formats</h2>
+    <p><span class="newthought">Process-tracing methods</span> open a window onto <em>how</em> decisions are made, not just their outcomes. Decades of studies have recorded eye tracking fixations, acquisitions, cursor trajectories, and verbal reports<label for="mn-par" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-par" class="margin-toggle"><span class="marginnote"><span class="lbl">paradigms covered</span><br>eye-tracking<br>mouse-tracking<br>Mouselab &amp; information boards<br>think-aloud protocols<br>response dynamics</span> — yet almost every dataset lives in a lab- and technology specific format shaped by a vendor's hardware, an experiment builder, or an analysis script.</p>
+    <p>The result: data that cannot move. Reuse, replication, cross-paradigm comparison, and cumulative meta-analysis all stall at the file format. OpenTrace exists to remove that barrier.</p>
+  </section>
 
-    <!-- ============ WHY ============ -->
-    <section class="section" id="why">
-      <div class="section-label"><span>01</span> Why</div>
-      <div class="section-body">
-        <h2>Rich data, locked in a thousand formats.</h2>
-        <p>
-          Process-tracing methods open a window onto <em>how</em> decisions are made, not just their outcomes. Decades of studies have recorded eye tracking fixations, acquisitions, cursor trajectories, and verbal reports — yet almost every dataset lives in a lab- and technology specific format shaped by a vendor's hardware,
-          an experiment builder, or an analysis script.
-        </p>
-        <p>
-          The result: data that cannot move. Reuse, replication, cross-paradigm
-          comparison, and cumulative meta-analysis all stall at the file format.
-          OpenTrace exists to remove that barrier.
-        </p>
-        <ul class="paradigm-list" aria-label="Process-tracing paradigms covered">
-          <li>eye-tracking</li>
-          <li>mouse-tracking</li>
-          <li>Mouselab &amp; information boards</li>
-          <li>think-aloud protocols</li>
-          <li>response dynamics</li>
-        </ul>
-      </div>
-    </section>
+  <section id="examples">
+    <h2>One decision, four traces</h2>
+    <p><span class="newthought">Take a small decision:</span> a snack after the session — a trail mix bar or a dark chocolate bar, described by calories, sugar, taste, and price. We follow this one choice through four process-tracing methods, using the examples from our chapter <em>Process Tracing</em> (Schulte-Mecklenbeck, Rahal, Fiedler, Fuławka, Pleskac &amp; Wulff). Decision research often illustrates these methods with monetary gambles; we deliberately stay with a single everyday choice instead, so that every trace on this page — and the data format further down — describes the same decision. Each method sees a different layer of it, and each, today, stores it in its own format.</p>
 
-    <!-- ============ STANDARD ============ -->
-    <section class="section" id="standard">
-      <div class="section-label"><span>02</span> The standard</div>
-      <div class="section-body">
-        <h2>A common language for traces.</h2>
-        <p>
-          At its core, OpenTrace describes every study as the same three things:
-          <strong>stimuli</strong> with defined areas of interest,
-          <strong>trials</strong> linking participants to stimuli, and a stream of
-          <strong>timestamped events</strong> — fixations, acquisitions, movements,
-          utterances, choices. One schema, regardless of how the trace was recorded.
-        </p>
-        <pre class="schema-example"><code><span class="c">// one trial, OpenTrace event stream</span>
+    <h3>Response times</h3>
+    <p><span class="newthought">Response times</span><label for="mf-rt" class="margin-toggle">&#8853;</label><input type="checkbox" id="mf-rt" class="margin-toggle"><span class="marginnote fig"><svg class="ex" viewBox="0 0 420 250" role="img" aria-label="Drift-diffusion process: noisy evidence accumulates until it reaches the trail mix bar boundary">
+        <path class="dens" d="M 72 50 L 72 50.0 L 78 47.5 L 84 43.4 L 90 39.1 L 96 34.9 L 102 31.3 L 108 28.2 L 114 25.8 L 120 23.9 L 126 22.6 L 132 21.8 L 138 21.5 L 144 21.5 L 150 21.8 L 156 22.4 L 162 23.2 L 168 24.2 L 174 25.3 L 180 26.5 L 186 27.7 L 192 28.9 L 198 30.2 L 204 31.5 L 210 32.7 L 216 33.9 L 222 35.1 L 228 36.2 L 234 37.2 L 240 38.2 L 246 39.2 L 252 40.1 L 258 40.9 L 264 41.7 L 270 42.4 L 276 43.1 L 282 43.7 L 288 44.3 L 294 44.8 L 300 45.3 L 306 45.7 L 312 46.1 L 318 46.5 L 324 46.8 L 330 47.1 L 336 47.4 L 342 47.7 L 348 47.9 L 354 48.1 L 360 48.3 L 366 48.5 L 372 48.6 L 372 50 Z"/><path class="dens" d="M 72 210 L 72 210.0 L 78 210.6 L 84 211.7 L 90 212.8 L 96 213.8 L 102 214.7 L 108 215.5 L 114 216.1 L 120 216.6 L 126 216.9 L 132 217.1 L 138 217.2 L 144 217.2 L 150 217.1 L 156 217.0 L 162 216.8 L 168 216.5 L 174 216.3 L 180 216.0 L 186 215.7 L 192 215.3 L 198 215.0 L 204 214.7 L 210 214.4 L 216 214.1 L 222 213.8 L 228 213.5 L 234 213.2 L 240 213.0 L 246 212.7 L 252 212.5 L 258 212.3 L 264 212.1 L 270 211.9 L 276 211.8 L 282 211.6 L 288 211.5 L 294 211.3 L 300 211.2 L 306 211.1 L 312 211.0 L 318 210.9 L 324 210.8 L 330 210.7 L 336 210.7 L 342 210.6 L 348 210.5 L 354 210.5 L 360 210.4 L 366 210.4 L 372 210.3 L 372 210 Z"/>
+        <line class="bound" x1="40" y1="50" x2="380" y2="50"/><line class="bound" x1="40" y1="210" x2="380" y2="210"/>
+        <line class="ndt" x1="40" y1="138" x2="72" y2="138"/>
+        <path class="walk" d="M 72 138.0 L 74 133.7 L 76 131.5 L 78 128.7 L 80 127.1 L 82 129.8 L 84 122.3 L 86 120.6 L 88 118.3 L 90 114.3 L 92 113.6 L 94 113.3 L 96 123.4 L 98 124.4 L 100 124.1 L 102 127.4 L 104 122.8 L 106 120.0 L 108 122.0 L 110 119.6 L 112 115.2 L 114 112.5 L 116 106.5 L 118 111.1 L 120 116.1 L 122 126.8 L 124 125.3 L 126 124.1 L 128 123.0 L 130 125.0 L 132 124.7 L 134 127.8 L 136 126.2 L 138 120.0 L 140 126.4 L 142 124.0 L 144 128.6 L 146 126.9 L 148 127.2 L 150 120.0 L 152 115.6 L 154 117.0 L 156 119.2 L 158 117.9 L 160 118.2 L 162 110.2 L 164 110.1 L 166 107.0 L 168 102.3 L 170 103.5 L 172 101.4 L 174 97.4 L 176 95.4 L 178 93.5 L 180 92.0 L 182 92.0 L 184 89.9 L 186 93.4 L 188 99.7 L 190 103.7 L 192 102.0 L 194 99.0 L 196 100.3 L 198 99.1 L 200 104.6 L 202 105.2 L 204 106.9 L 206 104.2 L 208 104.6 L 210 99.7 L 212 93.1 L 214 93.7 L 216 88.7 L 218 85.8 L 220 89.2 L 222 95.5 L 224 95.5 L 226 93.4 L 228 96.3 L 230 100.0 L 232 102.0 L 234 98.1 L 236 95.7 L 238 99.7 L 240 94.8 L 242 94.8 L 244 99.7 L 246 103.7 L 248 100.7 L 250 99.2 L 252 98.0 L 254 93.1 L 256 93.1 L 258 89.3 L 260 91.5 L 262 86.8 L 264 83.8 L 266 81.0 L 268 80.9 L 270 70.3 L 272 74.0 L 274 72.8 L 276 73.0 L 278 78.0 L 280 77.8 L 282 79.3 L 284 79.6 L 286 82.9 L 288 85.5 L 290 90.1 L 292 89.6 L 294 84.9 L 296 85.8 L 298 80.9 L 300 80.6 L 302 79.0 L 304 69.9 L 306 68.2 L 308 63.7 L 310 58.0 L 312 50.3 L 314 51.8 L 316 54.0 L 318 50.0"/>
+        <circle class="end" cx="318" cy="50" r="4"/>
+        <line class="sep" x1="398" y1="53" x2="398" y2="207"/>
+        <text class="lab" x="404" y="136">α</text>
+        <text class="lab" x="380" y="42" text-anchor="end">trail mix bar</text>
+        <text class="lab" x="380" y="232" text-anchor="end">dark chocolate bar</text>
+        <text class="lab" x="56" y="160" text-anchor="middle">τ</text>
+        <text class="lab" x="40" y="242">t = 0</text>
+      </svg><span class="cap">One realization of a drift-diffusion process for the snack choice. Noisy evidence accumulates from the starting point until it reaches a boundary — here the trail mix bar. Boundary separation (α) sets how much evidence is needed; the response time also includes nondecision time (τ). Shaded curves: the predicted response-time distribution for each choice.</span></span> are the simplest process data: the duration between the moment the two snacks appear and the response. They follow robust regularities — choices near indifference tend to be slow, strong preferences are expressed quickly, and limiting decision time can make choices less consistent.</p>
+    <p>Cognitive models turn these latencies into process information. The drift-diffusion model treats the choice as noisy accumulation of evidence — perhaps healthiness against taste — governed by four parameters: drift rate, boundary separation, starting point, and nondecision time. It predicts the distributions of both choices and response times, so experimental manipulations can be traced to distinct parts of the process.</p>
+
+    <h3>Eye-tracking</h3>
+    <p><span class="newthought">Eye-tracking follows</span><label for="mf-eye" class="margin-toggle">&#8853;</label><input type="checkbox" id="mf-eye" class="margin-toggle"><span class="marginnote fig"><svg class="ex" viewBox="0 0 420 330" role="img" aria-label="Snack choice display with fixations and two scan paths">
+        <defs>
+          <marker id="ah-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#e8461b"/></marker>
+          <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#555"/></marker>
+        </defs>
+        <text class="colh" x="210" y="24" text-anchor="middle">Trail mix</text>
+        <text class="colh" x="350" y="24" text-anchor="middle">Dark choc.</text>
+        <g class="rowl"><text x="0" y="79">calories</text><text x="0" y="149">sugar</text><text x="0" y="219">taste</text><text x="0" y="289">price</text></g>
+        <g class="aoi">
+          <rect x="150" y="50" width="120" height="44"/><rect x="290" y="50" width="120" height="44"/>
+          <rect x="150" y="120" width="120" height="44"/><rect x="290" y="120" width="120" height="44"/>
+          <rect x="150" y="190" width="120" height="44"/><rect x="290" y="190" width="120" height="44"/>
+          <rect x="150" y="260" width="120" height="44"/><rect x="290" y="260" width="120" height="44"/>
+        </g>
+        <g class="val"><text x="256" y="66">145</text><text x="396" y="66">284</text><text x="256" y="136">9</text><text x="396" y="136">14</text><text x="256" y="206">5</text><text x="396" y="206">8</text><text x="256" y="276">3.99</text><text x="396" y="276">2.90</text></g>
+        <g class="fixg">
+          <circle cx="196" cy="74" r="7"/><circle cx="350" cy="72" r="14"/>
+          <circle cx="196" cy="144" r="6"/><circle cx="350" cy="142" r="12"/>
+          <circle cx="196" cy="214" r="6"/><circle cx="350" cy="212" r="9"/>
+          <circle cx="210" cy="282" r="12"/><circle cx="350" cy="282" r="5"/>
+        </g>
+        <path class="optw" d="M 190 80 L 190 136" marker-end="url(#ah-sig)"/><path class="optw" d="M 190 150 L 190 206" marker-end="url(#ah-sig)"/><path class="optw" d="M 204 206 L 204 84" marker-end="url(#ah-sig)"/><path class="optw" d="M 214 82 L 214 268" marker-end="url(#ah-sig)"/>
+        <path class="attw" d="M 336 148 L 212 148" marker-end="url(#ah-ink)"/><path class="attw" d="M 212 152 L 336 208" marker-end="url(#ah-ink)"/><path class="attw" d="M 336 218 L 212 218" marker-end="url(#ah-ink)"/><path class="attw" d="M 212 222 L 338 82" marker-end="url(#ah-ink)"/>
+      </svg><span class="cap"><span class="key sig">—</span> option-wise scan path: four transitions within the trail mix bar. <span class="key ink">- -</span> attribute-wise: four transitions between the bars on the same attribute. Circle size reflects fixation duration; mean fixation 250 ms. Relevant AOIs are spaced apart in the real display to avoid covert reading.</span></span> information acquisition from openly displayed information. Fixations and dwell times show where and how long people look; transitions between areas of interest show in which order. A run of transitions within one snack is an <em>option-wise</em> scan path; moving between snacks on the same attribute is <em>attribute-wise</em>.</p>
+    <p>The catch: we observe the eyes but want to draw conclusions about cognition. A fixation is informative about the decision only when we specify what we expect it to represent — and an attribute-wise scan path does not necessarily imply an attribute-wise strategy.</p>
+
+    <h3>Mouse-tracking</h3>
+    <p><span class="newthought">Mouse-tracking records</span><label for="mf-mouse" class="margin-toggle">&#8853;</label><input type="checkbox" id="mf-mouse" class="margin-toggle"><span class="marginnote fig"><svg class="ex" viewBox="0 0 420 270" role="img" aria-label="Cursor trajectory curving toward the dark chocolate bar before reaching the trail mix bar">
+        <rect class="frame" x="1" y="1" width="418" height="268"/>
+        <rect class="opt" x="20" y="18" width="100" height="64"/><text class="lab" x="70" y="100" text-anchor="middle">Trail mix bar</text>
+        <rect class="opt" x="300" y="18" width="100" height="64"/><text class="lab" x="350" y="100" text-anchor="middle">Dark choc. bar</text>
+        <rect class="opt" x="175" y="232" width="70" height="26"/><text class="lab" x="210" y="251" text-anchor="middle">start</text>
+        <line class="direct" x1="210" y1="228" x2="70" y2="50"/>
+        <path class="traj" d="M 210 228 C 235 180, 250 120, 225 100 C 190 75, 120 58, 70 50"/>
+        <circle class="end" cx="70" cy="50" r="5"/>
+        <line class="mad" x1="238" y1="140" x2="181" y2="191"/>
+        <text class="madl" x="232" y="190">MAD = 69 px</text>
+      </svg><span class="cap">One recorded trial: the cursor heads toward the dark chocolate bar before curving to the chosen trail mix bar. Maximum absolute deviation (MAD) from the direct path (dashed): 69 px. Across trials, mean MAD is 58 px in high-conflict and 31 px in low-conflict choices; 37% of trials show two or more x-flips.</span></span> the cursor at high frequency (60 to 100 Hz) while a person moves from a start button to one of the options. It keeps information acquisition to a minimum and targets a different layer: the formation of preference. A trajectory pulled toward the unchosen option indicates competition between the options at that moment.</p>
+    <p>The inference rests on the mapping between process and movement, which is less settled than early work assumed: abrupt changes of direction are better explained by discrete submovements than by a continuous readout, and design choices — start procedure, response mode, device — change both effect sizes and trajectory shapes.</p>
+
+    <h3>Verbal reports</h3>
+    <p><span class="newthought">Think-aloud protocols</span><label for="mn-instr" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-instr" class="margin-toggle"><span class="marginnote"><span class="lbl">instruction, read aloud</span><br>“Choose one of these three snacks to eat after the session. While you decide, please say everything that goes through your mind. Do not explain or justify, just keep talking. If you fall silent, I will remind you to keep talking.”</span> capture what is available to conscious awareness — goals, considered attributes, comparisons, evaluations — as the decision unfolds. Here a third option, a yogurt, joins the set, and the participant is asked to keep talking while choosing. The transcript is segmented into statements and coded:</p>
+    <table class="protocol">
+      <thead><tr><th>Time</th><th>Utterance</th><th>Code</th></tr></thead>
+      <tbody>
+        <tr><td>0:02</td><td>Okay, three snacks. I want something that isn't a sugar bomb.</td><td>goal statement</td></tr>
+        <tr><td>0:07</td><td>Sugar first. Fourteen grams for the chocolate, that's a lot.</td><td>attribute focus</td></tr>
+        <tr><td>0:12</td><td>Yogurt is six, trail mix nine. Both fine.</td><td>comparison</td></tr>
+        <tr><td>0:17</td><td>So the chocolate is basically out on sugar alone.</td><td>elimination</td></tr>
+        <tr><td>0:28</td><td>Although it does taste the best. Hmm, I keep coming back to it.</td><td>affect / conflict</td></tr>
+        <tr><td>0:44</td><td>Trail mix is the compromise: decent taste, middling sugar, middling price.</td><td>comparison</td></tr>
+        <tr><td>0:50</td><td>Going with the trail mix bar.</td><td>decision</td></tr>
+      </tbody>
+    </table>
+    <p>Open-ended reports are easy to collect but costly to code at scale; language models are beginning to remove that bottleneck.</p>
+
+    <h3>Four traces, one stream</h3>
+    <p><span class="newthought">In OpenTrace</span> all four become events on the same timeline, pointing at the same options and attributes — so a fixation on the trail mix bar’s sugar content and a spoken remark about it can be lined up, compared, and pooled across studies.<label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle"><span class="sidenote">The utterance and the 50-second choice are taken from the think-aloud protocol above; the fixation and cursor values are illustrative.</span></p>
+<pre><code>{ "t": <span class="n">0.604</span>, "type": "cursor", "x": <span class="n">0.12</span>, "y": <span class="n">0.68</span> }
+{ "t": <span class="n">0.912</span>, "type": "fixation",
+  "aoi": "trail_mix.sugar", "dur": <span class="n">0.250</span> }
+{ "t": <span class="n">7.000</span>, "type": "utterance", "code": "attribute_focus",
+  "text": "Sugar first. Fourteen grams for the
+           chocolate, that's a lot." }
+{ "t": <span class="n">50.000</span>, "type": "choice",
+  "value": "trail_mix", "rt": <span class="n">50.000</span> }</code></pre>
+  </section>
+
+  <section id="standard">
+    <h2>A common language for traces</h2>
+    <p><span class="newthought">At its core,</span> OpenTrace describes every study as the same three things: stimuli with defined areas of interest, trials linking participants to stimuli, and a stream of timestamped events — fixations, acquisitions, movements, utterances, choices. One schema, regardless of how the trace was recorded.<label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle"><span class="sidenote">The listing is the eye-tracking trial from the snack example above: a first fixation on the trail mix bar’s calories, then an option-wise move to its sugar content.</span></p>
+<pre><code><span class="c">// one trial, OpenTrace event stream</span>
 {
-  <span class="k">"trial_id"</span>:  <span class="s">"S07-T012"</span>,
-  <span class="k">"paradigm"</span>:  <span class="s">"eye_tracking"</span>,
-  <span class="k">"stimulus"</span>:  <span class="s">"gamble_pair_03"</span>,
-  <span class="k">"events"</span>: [
-    { <span class="k">"t"</span>: <span class="n">0.000</span>, <span class="k">"type"</span>: <span class="s">"trial_start"</span> },
-    { <span class="k">"t"</span>: <span class="n">0.184</span>, <span class="k">"type"</span>: <span class="s">"fixation"</span>, <span class="k">"aoi"</span>: <span class="s">"A.outcome_1"</span>, <span class="k">"dur"</span>: <span class="n">0.212</span> },
-    { <span class="k">"t"</span>: <span class="n">0.396</span>, <span class="k">"type"</span>: <span class="s">"transition"</span>,  <span class="k">"from"</span>: <span class="s">"A.outcome_1"</span>, <span class="k">"to"</span>: <span class="s">"B.outcome_1"</span> },
-    { <span class="k">"t"</span>: <span class="n">2.741</span>, <span class="k">"type"</span>: <span class="s">"choice"</span>,   <span class="k">"value"</span>: <span class="s">"B"</span>, <span class="k">"rt"</span>: <span class="n">2.741</span> }
+  "trial_id":  "S07-T012",
+  "paradigm":  "eye_tracking",
+  "stimulus":  "snacks_trailmix_darkchoc",
+  "events": [
+    { "t": <span class="n">0.000</span>, "type": "trial_start" },
+    { "t": <span class="n">0.184</span>, "type": "fixation",
+      "aoi": "trail_mix.calories", "dur": <span class="n">0.250</span> },
+    { "t": <span class="n">0.434</span>, "type": "transition",
+      "from": "trail_mix.calories", "to": "trail_mix.sugar" },
+    { "t": <span class="n">2.741</span>, "type": "choice",
+      "value": "trail_mix", "rt": <span class="n">2.741</span> }
   ]
 }</code></pre>
-        <div class="principles">
-          <div class="principle">
-            <h3>Format-agnostic</h3>
-            <p>The schema is defined independently of storage. Serialise to CSV or JSON — the structure is the same.</p>
-          </div>
-          <div class="principle">
-            <h3>Paradigm-general</h3>
-            <p>Fixations, cell openings, cursor samples, and coded utterances are all events on a shared timeline with shared AOI references.</p>
-          </div>
-          <div class="principle">
-            <h3>Validated</h3>
-            <p>A machine-readable specification with reference validators, so a dataset either conforms or tells you exactly why it doesn't.</p>
-          </div>
-          <div class="principle">
-            <h3>Documented by design</h3>
-            <p>Required metadata — apparatus, sampling rate, preprocessing, task structure — travels with the data, not in a drawer.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <p><span class="newthought">Format-agnostic.</span> The schema is defined independently of storage. Serialise to CSV or JSON — the structure is the same.</p>
+    <p><span class="newthought">Paradigm-general.</span> Fixations, cell openings, cursor samples, and coded utterances are all events on a shared timeline with shared AOI references.</p>
+    <p><span class="newthought">Validated.</span> A machine-readable specification with reference validators, so a dataset either conforms or tells you exactly why it doesn't.</p>
+    <p><span class="newthought">Documented by design.</span> Required metadata — apparatus, sampling rate, preprocessing, task structure — travels with the data, not in a drawer.</p>
+  </section>
 
-    <!-- ============ CORPUS ============ -->
-    <section class="section" id="corpus">
-      <div class="section-label"><span>03</span> The corpus</div>
-      <div class="section-body">
-        <h2>Not just a format — a library.</h2>
-        <p>
-          A standard is only useful if data actually exists in it. Alongside the
-          specification, OpenTrace curates a growing, openly licensed corpus of
-          process-tracing datasets converted to the common schema — spanning
-          paradigms, tasks, and labs.
-        </p>
-        <p>
-          Every corpus entry ships with complete task and apparatus metadata. A reference to the original publication, raw data files and a license that permits reuse. The goal is a body of data large and consistent enough to support questions no single study can answer: cross-task regularities in information search, robust benchmarks for process models, and genuinely cumulative meta-analysis.
-        </p>
-      </div>
-    </section>
+  <section id="corpus">
+    <h2>Not just a format — a library</h2>
+    <p><span class="newthought">A standard is only useful</span> if data actually exists in it. Alongside the specification, OpenTrace curates a growing, openly licensed corpus of process-tracing datasets converted to the common schema — spanning paradigms, tasks, and labs.</p>
+    <p>Every corpus entry ships with complete task and apparatus metadata, a reference to the original publication, raw data files and a license that permits reuse. The goal is a body of data large and consistent enough to support questions no single study can answer.<label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle"><span class="sidenote">For example: cross-task regularities in information search, robust benchmarks for process models, and genuinely cumulative meta-analysis.</span></p>
+  </section>
 
-    <!-- ============ ROADMAP ============ -->
-    <section class="section" id="roadmap">
-      <div class="section-label"><span>04</span> Roadmap</div>
-      <div class="section-body">
-        <h2>Where this is going.</h2>
-        <ol class="milestones">
-          <li>
-            <span class="milestone-tag">m1</span>
-            <div>
-              <h3>Schema draft</h3>
-              <p>A public v0.1 specification of the data model — entities, event taxonomy, metadata requirements — open for community comment.</p>
-            </div>
-          </li>
-          <li>
-            <span class="milestone-tag">m2</span>
-            <div>
-              <h3>Reference converters &amp; validators</h3>
-              <p>Open-source tooling that converts common vendor and experiment-builder outputs into OpenTrace, and validates conformance.</p>
-            </div>
-          </li>
-          <li>
-            <span class="milestone-tag">m3</span>
-            <div>
-              <h3>Seed corpus</h3>
-              <p>An initial set of published datasets across eye-tracking, Mouselab, and mouse-tracing paradigms, fully converted and documented.</p>
-            </div>
-          </li>
-          <li>
-            <span class="milestone-tag">m4</span>
-            <div>
-              <h3>Community governance</h3>
-              <p>A transparent process for evolving the specification and reviewing corpus submissions, owned by the research community.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
+  <section id="roadmap">
+    <h2>Where this is going</h2>
+    <p><span class="newthought">M1 — Schema draft.</span><label for="mf-road" class="margin-toggle">&#8853;</label><input type="checkbox" id="mf-road" class="margin-toggle"><span class="marginnote fig"><svg class="road" viewBox="0 0 300 52" role="img" aria-label="Four milestones, M1 to M4, along a path; M1 is current">
+        <line x1="14" y1="16" x2="286" y2="16"/>
+        <circle class="now" cx="14" cy="16" r="8"/><circle cx="105" cy="16" r="8"/><circle cx="195" cy="16" r="8"/><circle cx="286" cy="16" r="8"/>
+        <text class="k" x="14" y="46" text-anchor="middle">m1</text><text class="k" x="105" y="46" text-anchor="middle">m2</text><text class="k" x="195" y="46" text-anchor="middle">m3</text><text class="k" x="286" y="46" text-anchor="middle">m4</text>
+      </svg><span class="cap">Four milestones as fixations on one path; the filled one is where the project stands.</span></span> A public v0.1 specification of the data model — entities, event taxonomy, metadata requirements — open for community comment.</p>
+    <p><span class="newthought">M2 — Converters &amp; validators.</span> Open-source tooling that converts common vendor and experiment-builder outputs into OpenTrace, and validates conformance.</p>
+    <p><span class="newthought">M3 — Seed corpus.</span> An initial set of published datasets across eye-tracking, Mouselab, and mouse-tracing paradigms, fully converted and documented.</p>
+    <p><span class="newthought">M4 — Community governance.</span> A transparent process for evolving the specification and reviewing corpus submissions, owned by the research community.</p>
+  </section>
 
-    <!-- ============ CONTRIBUTE ============ -->
-    <section class="section section-dark" id="contribute">
-      <div class="section-label"><span>05</span> Get involved</div>
-      <div class="section-body">
-        <h2>Built in the open.</h2>
-        <p>
-          OpenTrace will only work as a community standard. If you collect,
-          analyse, or archive process-tracing data, there is a way in:
-        </p>
-        <div class="contribute-grid">
-          <a class="contribute-card" href="https://github.com/michaelschulte/OpenTrace/issues">
-            <h3>Comment on the schema</h3>
-            <p>Tell us where the draft data model fits your paradigm — and where it breaks.</p>
-            <span class="card-cta">Open an issue&nbsp;→</span>
-          </a>
-          <a class="contribute-card" href="https://github.com/michaelschulte/OpenTrace/issues">
-            <h3>Contribute a dataset</h3>
-            <p>Have published process-tracing data you can share openly? Help us seed the corpus.</p>
-            <span class="card-cta">Get in touch&nbsp;→</span>
-          </a>
-          <a class="contribute-card" href="https://github.com/michaelschulte/OpenTrace">
-            <h3>Build the tooling</h3>
-            <p>Converters, validators, and analysis utilities are all open source and all welcome contributions.</p>
-            <span class="card-cta">See the repo&nbsp;→</span>
-          </a>
-        </div>
-      </div>
-    </section>
+  <section id="contribute">
+    <h2>Built in the open</h2>
+    <p><span class="newthought">OpenTrace will only work</span> as a community standard. If you collect, analyse, or archive process-tracing data, there is a way in:</p>
+    <ul class="ways main">
+      <li><a href="https://github.com/michaelschulte/OpenTrace/issues">Comment on the schema</a> — tell us where the draft data model fits your paradigm, and where it breaks.</li>
+      <li><a href="https://github.com/michaelschulte/OpenTrace/issues">Contribute a dataset</a> — have published process-tracing data you can share openly? Help us seed the corpus.</li>
+      <li><a href="https://github.com/michaelschulte/OpenTrace">Build the tooling</a> — converters, validators, and analysis utilities are all open source and all welcome contributions.</li>
+    </ul>
+  </section>
 
-    <!-- ============ PEOPLE ============ -->
-    <section class="section" id="people">
-      <div class="section-label"><span>06</span> People</div>
-      <div class="section-body">
-        <h2>Who is behind this.</h2>
-        <div class="person">
-          <p class="person-name">Michael Schulte-Mecklenbeck</p>
-          <p class="person-affil">University of Bern · Max Planck Institute for Human Development</p>
-          <p class="person-bio">
-            Decision researcher working on process-tracing methods — how people
-            search for, attend to, and integrate information before they choose.
-          </p>
-          <p class="person-links">
-            <a href="https://schulte-mecklenbeck.com">schulte-mecklenbeck.com</a>
-            <a href="https://github.com/michaelschulte">github.com/michaelschulte</a>
-          </p>
-        </div>
-        <div class="person">
-          <p class="person-name">Dirk U. Wulff</p>
-          <p class="person-affil">Max Planck Institute for Human Development · Vienna University of Economics and Business</p>
-          <p class="person-bio">
-            Cognitive scientist studying search, learning, and decision making,
-            with a focus on computational methods and open tools for behavioral research.
-          </p>
-          <p class="person-links">
-            <a href="https://github.com/dwulff">github.com/dwulff</a>
-          </p>
-        </div>
-      </div>
-    </section>
+  <section id="people">
+    <h2>Who is behind this</h2>
+    <p><span class="newthought">Michael Schulte-Mecklenbeck</span> is a decision researcher working on process-tracing methods — how people search for, attend to, and integrate information before they choose.<label for="mn-msm" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-msm" class="margin-toggle"><span class="marginnote">University of Bern · Max Planck Institute for Human Development<br><a href="https://schulte-mecklenbeck.com">schulte-mecklenbeck.com</a><br><a href="https://github.com/michaelschulte">github.com/michaelschulte</a></span></p>
+    <p><span class="newthought">Dirk U. Wulff</span> is a cognitive scientist studying search, learning, and decision making, with a focus on computational methods and open tools for behavioral research.<label for="mn-duw" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-duw" class="margin-toggle"><span class="marginnote">Max Planck Institute for Human Development · Vienna University of Economics and Business<br><a href="https://github.com/dwulff">github.com/dwulff</a></span></p>
+  </section>
 
-  </main>
-
-  <footer class="footer">
-    <p>OpenTrace — an open data standard and corpus for process-tracing data in decision research.</p>
-    <p>
-      <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a>
-      · MIT License · © 2026 Michael Schulte-Mecklenbeck
-    </p>
+  <footer>
+    OpenTrace — an open data standard and corpus for process-tracing data in decision research.<br>
+    <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a> · MIT License · © 2026 Michael Schulte-Mecklenbeck
   </footer>
+</article>
 
 </body>
 </html>
