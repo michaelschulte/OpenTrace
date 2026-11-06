@@ -2,132 +2,379 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openprocess.org/schemas/study.schema.json",
   "title": "OpenProcess study object",
-  "description": "One JSON document per study (schema 0.2.0-draft). Holds study information plus every participant, session and trial, with what the participant saw (display), what they did (trace, samples) and the outcome (choice). Field names follow TRACE_STANDARD_DRAFT.md (0.4.0-draft) so JSON and the CSV core tables map one to one. Timestamps are trial-relative milliseconds; IDs are strings; participant IDs are pseudonymous. Unknown is written as null, never as a made-up value: absence and ignorance are different states.",
+  "description": "One JSON document per study (schema 0.2.1-draft). Holds study information plus every participant, session and trial, with what the participant saw (display), what they did (trace, samples) and the outcome (choice). Field names follow TRACE_STANDARD_DRAFT.md (0.4.0-draft) so JSON and the CSV core tables map one to one. Timestamps are trial-relative milliseconds; IDs are strings; participant IDs are pseudonymous. Unknown is written as null, never as a made-up value: absence and ignorance are different states.",
   "type": "object",
-  "required": ["schema_version", "study_info", "participants"],
+  "required": [
+    "schema_version",
+    "study_info",
+    "participants"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "type": "string", "examples": ["0.2.0-draft"] },
-    "study_info": { "$ref": "#/$defs/study_info" },
+    "schema_version": {
+      "type": "string",
+      "examples": [
+        "0.2.1-draft"
+      ]
+    },
+    "study_info": {
+      "$ref": "#/$defs/study_info"
+    },
     "layouts": {
       "description": "Optional reusable screen layouts, referenced from trial.display.layout_id. Merge rule: the trial's display inherits the layout's screen, options, attributes, areas, screens and structure. A trial item with the same id (area_id, option_id, attribute_id, screen_id) as a layout item is merged field by field: fields given in the trial replace the layout's; `content` is merged key by key. Items with new ids are added.",
       "type": "array",
-      "items": { "$ref": "#/$defs/layout" }
+      "items": {
+        "$ref": "#/$defs/layout"
+      }
     },
-    "participants": { "type": "array", "items": { "$ref": "#/$defs/participant" } }
+    "participants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/participant"
+      }
+    }
   },
-
   "$defs": {
-    "id": { "type": "string", "minLength": 1 },
-    "nullable_id": { "type": ["string", "null"], "minLength": 1 },
-
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullable_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
     "timing": {
       "description": "What the event times mean. timestamped: onsets measured. duration_only: only durations and order known (onsets, if present, are imputed and flagged). sequence_only: only order known. none: not even reliable order.",
-      "enum": ["timestamped", "duration_only", "sequence_only", "none"]
+      "enum": [
+        "timestamped",
+        "duration_only",
+        "sequence_only",
+        "none"
+      ]
     },
-
     "modality": {
-      "enum": ["mouselab", "mouselabweb", "information_board", "eye_tracking", "mouse_tracking", "decision_moving_window", "verbal", "physio", "mixed", "other"]
+      "enum": [
+        "mouselab",
+        "mouselabweb",
+        "information_board",
+        "eye_tracking",
+        "mouse_tracking",
+        "decision_moving_window",
+        "verbal",
+        "physio",
+        "mixed",
+        "other"
+      ]
     },
-
     "provenance": {
       "description": "How a semantic value was assigned: from the screen layout, hand-coded, model-inferred, instructed, read directly from a source column, or inferred by the converter.",
-      "enum": ["layout", "human", "model", "instructed", "source", "converter_inferred", null]
+      "enum": [
+        "layout",
+        "human",
+        "model",
+        "instructed",
+        "source",
+        "converter_inferred",
+        null
+      ]
     },
-
     "study_info": {
       "description": "Study information and categorization: what researchers filter on.",
       "type": "object",
-      "required": ["study_id", "citation", "task_domain", "task_structure", "modalities", "license", "sharing_status", "ethics_statement"],
+      "required": [
+        "study_id",
+        "citation",
+        "task_domain",
+        "task_structure",
+        "modalities",
+        "license",
+        "sharing_status",
+        "ethics_statement"
+      ],
       "properties": {
-        "study_id": { "$ref": "#/$defs/id", "description": "Stable ID, authorYEAR_shorttitle." },
-        "title": { "type": "string" },
-        "citation": { "type": "string" },
-        "doi_or_url": { "type": "string" },
-        "description": { "type": "string" },
+        "study_id": {
+          "$ref": "#/$defs/id",
+          "description": "Stable ID, authorYEAR_shorttitle."
+        },
+        "title": {
+          "type": "string"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "doi_or_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
         "task_domain": {
           "type": "string",
-          "examples": ["risky_choice", "consumer_choice", "moral_judgment", "intertemporal_choice", "strategic_game", "perceptual_choice", "categorization", "learning", "bandit", "planning", "question_asking", "communication"]
+          "examples": [
+            "risky_choice",
+            "consumer_choice",
+            "moral_judgment",
+            "intertemporal_choice",
+            "strategic_game",
+            "perceptual_choice",
+            "categorization",
+            "learning",
+            "bandit",
+            "planning",
+            "question_asking",
+            "communication"
+          ]
         },
         "task_structure": {
-          "enum": ["grid", "option_set", "payoff_matrix", "perceptual", "categorization", "sequence_tree", "network", "sampling", "other"]
+          "enum": [
+            "grid",
+            "option_set",
+            "payoff_matrix",
+            "perceptual",
+            "categorization",
+            "sequence_tree",
+            "network",
+            "sampling",
+            "other"
+          ]
         },
-        "modalities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/modality" } },
-        "source_tool": { "type": "string" },
-        "n_participants": { "type": "integer", "minimum": 0 },
-        "n_trials": { "type": "integer", "minimum": 0 },
-        "license": { "type": "string" },
-        "sharing_status": { "enum": ["public", "private_archived", "on_request"] },
-        "ethics_statement": { "type": "string" },
-        "contact": { "type": "string" },
-        "timing": { "$ref": "#/$defs/timing", "description": "Default timing for all trials; a trial may override." },
-        "time_zero": { "type": "string", "description": "What onset_ms = 0 means, if not the onset of the main decision screen." },
+        "modalities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/modality"
+          }
+        },
+        "source_tool": {
+          "type": "string"
+        },
+        "n_participants": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_trials": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "license": {
+          "type": "string"
+        },
+        "sharing_status": {
+          "enum": [
+            "public",
+            "private_archived",
+            "on_request"
+          ]
+        },
+        "ethics_statement": {
+          "type": "string"
+        },
+        "contact": {
+          "type": "string"
+        },
+        "timing": {
+          "$ref": "#/$defs/timing",
+          "description": "Default timing for all trials; a trial may override."
+        },
+        "time_zero": {
+          "type": "string",
+          "description": "What onset_ms = 0 means, if not the onset of the main decision screen."
+        },
         "acquisition": {
           "description": "Per-modality acquisition metadata (TRACE_STANDARD_DRAFT.md section 10), keyed by modality, plus granularity. Participant- or session-level acquisition overrides it.",
           "type": "object",
-          "properties": { "granularity": { "enum": ["visit", "fixation"] } },
-          "additionalProperties": { "type": "object" }
+          "properties": {
+            "granularity": {
+              "enum": [
+                "visit",
+                "fixation"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "type": "object"
+          }
         },
         "experiments": {
           "description": "Experiments within the study that have their own participant pools or designs. Participants point here with experiment_id.",
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["experiment_id"],
+            "required": [
+              "experiment_id"
+            ],
             "properties": {
-              "experiment_id": { "$ref": "#/$defs/id" },
-              "label": { "type": "string" },
-              "description": { "type": "string" }
+              "experiment_id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
             },
             "additionalProperties": true
           }
         },
-        "counterbalancing": { "$ref": "#/$defs/counterbalancing" },
+        "counterbalancing": {
+          "$ref": "#/$defs/counterbalancing"
+        },
         "outcome_derived_variables": {
           "description": "Variables computed from the outcomes being predicted (e.g. a participant's own cooperation rate). Benchmarks must hide these from a model that predicts those outcomes.",
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["path", "reason"],
+            "required": [
+              "path",
+              "reason"
+            ],
             "properties": {
-              "path": { "type": "string", "description": "Location in this document, e.g. participants[].other.cooperativeness." },
-              "reason": { "type": "string" }
+              "path": {
+                "type": "string",
+                "description": "Location in this document, e.g. participants[].other.cooperativeness."
+              },
+              "reason": {
+                "type": "string"
+              }
             },
             "additionalProperties": false
           }
         },
-        "keywords": { "type": "array", "items": { "type": "string" } }
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acquisition_rules": {
+          "description": "Structured rules governing when information can be acquired. Areas reference them with availability_rule_ids.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule_id",
+              "type"
+            ],
+            "properties": {
+              "rule_id": {
+                "$ref": "#/$defs/id"
+              },
+              "type": {
+                "type": "string",
+                "examples": [
+                  "click_delay",
+                  "frontier_only",
+                  "transition_delay",
+                  "gaze_contingent",
+                  "max_acquisitions",
+                  "deadline"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": true,
+                "examples": [
+                  {
+                    "delay_ms": 3000
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
       },
       "additionalProperties": true
     },
-
     "counterbalancing": {
       "description": "How positions or response mappings were counterbalanced. mapping_known false states that the source does not record which assignment a participant got.",
       "type": "object",
       "properties": {
-        "scheme": { "type": "string" },
-        "assignment": { "type": ["string", "null"] },
-        "mapping_known": { "type": "boolean" }
+        "scheme": {
+          "type": "string"
+        },
+        "assignment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mapping_known": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": true
     },
-
     "participant": {
       "type": "object",
-      "required": ["participant_id", "sessions"],
+      "required": [
+        "participant_id",
+        "sessions"
+      ],
       "properties": {
-        "participant_id": { "$ref": "#/$defs/id", "description": "Pseudonymous; never a reused source ID." },
-        "experiment_id": { "$ref": "#/$defs/nullable_id" },
-        "group_id": { "$ref": "#/$defs/nullable_id", "description": "Pair or group the participant belonged to (dyads, teams)." },
-        "group_role": { "type": ["string", "null"], "examples": ["teacher", "learner", "sender", "receiver"] },
+        "participant_id": {
+          "$ref": "#/$defs/id",
+          "description": "Pseudonymous; never a reused source ID."
+        },
+        "experiment_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "group_id": {
+          "$ref": "#/$defs/nullable_id",
+          "description": "Pair or group the participant belonged to (dyads, teams)."
+        },
+        "group_role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "teacher",
+            "learner",
+            "sender",
+            "receiver"
+          ]
+        },
         "demography": {
           "type": "object",
           "properties": {
-            "age_years": { "type": ["number", "null"] },
-            "gender": { "type": ["string", "null"] },
-            "education": { "type": ["string", "null"] },
-            "country": { "type": ["string", "null"] },
-            "language": { "type": ["string", "null"] }
+            "age_years": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gender": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "education": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "country": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "language": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           },
           "additionalProperties": true
         },
@@ -136,149 +383,418 @@
           "type": "object",
           "additionalProperties": true
         },
-        "acquisition": { "type": "object", "description": "Participant-specific acquisition settings (recorded eye, calibration result, ...).", "additionalProperties": true },
-        "counterbalancing": { "$ref": "#/$defs/counterbalancing" },
-        "is_excluded": { "type": "boolean" },
-        "exclusion_reason": { "type": ["string", "null"] },
-        "sessions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/session" } }
-      },
-      "additionalProperties": false
-    },
-
-    "session": {
-      "type": "object",
-      "required": ["session_id", "trials"],
-      "properties": {
-        "session_id": { "$ref": "#/$defs/id" },
-        "condition": { "type": ["string", "null"] },
-        "acquisition": { "type": "object", "additionalProperties": true },
-        "counterbalancing": { "$ref": "#/$defs/counterbalancing" },
-        "trials": { "type": "array", "items": { "$ref": "#/$defs/trial" } }
-      },
-      "additionalProperties": false
-    },
-
-    "trial": {
-      "description": "The unit an LLM reads: what was shown, what the participant did, what they chose.",
-      "type": "object",
-      "required": ["trial_id", "trial_order", "display", "trace", "choice"],
-      "properties": {
-        "trial_id": { "$ref": "#/$defs/id" },
-        "source_trial_id": { "type": ["string", "null"], "description": "Trial identifier in the source data, when it differs from trial_id." },
-        "trial_order": { "type": ["integer", "null"], "minimum": 1, "description": "Presentation order; null when unknown." },
-        "trial_order_basis": { "enum": ["presentation", "source_index", "unknown"], "description": "What trial_order reflects. source_index: file order, not known to be presentation order." },
-        "block_id": { "type": ["string", "null"] },
-        "condition": { "type": ["string", "null"] },
-        "timing": { "$ref": "#/$defs/timing" },
-        "time_zero_event": { "type": ["string", "null"], "description": "Per-trial time anchor when it differs from the study's time_zero." },
-        "is_invalid_trial": { "type": "boolean", "default": false },
-        "invalid_reason": { "type": ["string", "null"] },
-        "trace_completeness": {
-          "description": "full: every process event recorded. partial: some events missing (e.g. off-AOI fixations, rejected clicks). aggregate_only: only process_summary exists. none: no process data.",
-          "enum": ["full", "partial", "aggregate_only", "none"]
-        },
-        "display": { "$ref": "#/$defs/display" },
-        "trace": { "type": "array", "items": { "$ref": "#/$defs/event" }, "description": "Events in best-known order; event_index gapless from 1." },
-        "samples": { "type": "array", "items": { "$ref": "#/$defs/samples" }, "description": "Dense sample streams (cursor, gaze, agent position)." },
-        "process_summary": { "$ref": "#/$defs/process_summary" },
-        "choice": { "$ref": "#/$defs/choice" },
-        "source": { "type": "object", "description": "Original source variables kept for traceability, not interpreted.", "additionalProperties": true }
-      },
-      "additionalProperties": false
-    },
-
-    "process_summary": {
-      "description": "Trial-level process measures: the only process data for aggregate-only datasets, or derived measures alongside a trace.",
-      "type": "object",
-      "properties": {
-        "provenance": { "enum": ["source", "recomputed"] },
-        "description": { "type": "string" },
-        "measures": {
+        "acquisition": {
           "type": "object",
-          "description": "Named measures, e.g. n_acquisitions, payne_index, transition_counts, max_deviation, auc, x_flips, initiation_time_ms.",
+          "description": "Participant-specific acquisition settings (recorded eye, calibration result, ...).",
           "additionalProperties": true
+        },
+        "counterbalancing": {
+          "$ref": "#/$defs/counterbalancing"
+        },
+        "is_excluded": {
+          "type": "boolean"
+        },
+        "exclusion_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sessions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/session"
+          }
         }
       },
       "additionalProperties": false
     },
-
+    "session": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "trials"
+      ],
+      "properties": {
+        "session_id": {
+          "$ref": "#/$defs/id"
+        },
+        "condition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "acquisition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "counterbalancing": {
+          "$ref": "#/$defs/counterbalancing"
+        },
+        "trials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trial"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "trial": {
+      "description": "The unit an LLM reads: what was shown, what the participant did, what they chose.",
+      "type": "object",
+      "required": [
+        "trial_id",
+        "trial_order",
+        "display",
+        "trace",
+        "choice"
+      ],
+      "properties": {
+        "trial_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_trial_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Trial identifier in the source data, when it differs from trial_id."
+        },
+        "trial_order": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Presentation order; null when unknown."
+        },
+        "trial_order_basis": {
+          "enum": [
+            "presentation",
+            "source_index",
+            "unknown"
+          ],
+          "description": "What trial_order reflects. source_index: file order, not known to be presentation order."
+        },
+        "block_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "condition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timing": {
+          "$ref": "#/$defs/timing"
+        },
+        "time_zero_event": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Per-trial time anchor when it differs from the study's time_zero."
+        },
+        "is_invalid_trial": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trace_completeness": {
+          "description": "full: every process event recorded. partial: some events missing (e.g. off-AOI fixations, rejected clicks). aggregate_only: only process_summary exists. none: no process data.",
+          "enum": [
+            "full",
+            "partial",
+            "aggregate_only",
+            "none"
+          ]
+        },
+        "display": {
+          "$ref": "#/$defs/display"
+        },
+        "trace": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "description": "Events in best-known order; event_index gapless from 1."
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/samples"
+          },
+          "description": "Dense sample streams (cursor, gaze, agent position)."
+        },
+        "process_summary": {
+          "$ref": "#/$defs/process_summary"
+        },
+        "choice": {
+          "$ref": "#/$defs/choice"
+        },
+        "source": {
+          "type": "object",
+          "description": "Original source variables kept for traceability, not interpreted.",
+          "additionalProperties": true
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code"
+          },
+          "description": "Codes that belong to the trial as a whole or span several events (use target_event_indices), instead of a coded_reference event with an invented position."
+        },
+        "time_zero_event_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Trace event that defines time zero for this trial."
+        }
+      },
+      "additionalProperties": false
+    },
+    "process_summary": {
+      "description": "Trial-level process measures: the only process data for aggregate-only datasets, or derived measures alongside a trace.",
+      "type": "object",
+      "properties": {
+        "provenance": {
+          "enum": [
+            "source",
+            "recomputed"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "measures": {
+          "type": "object",
+          "description": "Named measures, e.g. n_acquisitions, payne_index, transition_counts, max_deviation, auc, x_flips, initiation_time_ms.",
+          "additionalProperties": true
+        },
+        "transition_counts": {
+          "description": "Counts of transitions between areas, checked against the trial's areas.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from_area_id",
+              "to_area_id",
+              "n"
+            ],
+            "properties": {
+              "from_area_id": {
+                "$ref": "#/$defs/id"
+              },
+              "to_area_id": {
+                "$ref": "#/$defs/id"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "display_content": {
       "type": "object",
       "properties": {
-        "layout_id": { "$ref": "#/$defs/id" },
-        "layout_variant": { "type": ["string", "null"], "description": "Variant of the layout (orientation, counterbalanced arrangement)." },
-        "task": { "type": "string", "description": "What the participant was asked to do, in plain words." },
-        "stimulus_id": { "type": ["string", "null"] },
-        "screen": { "$ref": "#/$defs/screen" },
+        "layout_id": {
+          "$ref": "#/$defs/id"
+        },
+        "layout_variant": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Variant of the layout (orientation, counterbalanced arrangement)."
+        },
+        "task": {
+          "type": "string",
+          "description": "What the participant was asked to do, in plain words."
+        },
+        "stimulus_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "screen": {
+          "$ref": "#/$defs/screen"
+        },
         "screens": {
           "description": "Successive screens within the trial (fixation cross, inspection, choice window, feedback). Events point to them with screen_id.",
           "type": "array",
-          "items": { "$ref": "#/$defs/screen_phase" }
+          "items": {
+            "$ref": "#/$defs/screen_phase"
+          }
         },
-        "structure": { "$ref": "#/$defs/structure" },
-        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
-        "attributes": { "type": "array", "items": { "$ref": "#/$defs/attribute" } },
-        "areas": { "type": "array", "items": { "$ref": "#/$defs/area" } }
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/area"
+          }
+        }
       }
     },
-
     "display": {
       "description": "What the participant saw on this trial (merged with layout_id's layout, see /layouts).",
       "type": "object",
-      "allOf": [{ "$ref": "#/$defs/display_content" }],
+      "allOf": [
+        {
+          "$ref": "#/$defs/display_content"
+        }
+      ],
       "unevaluatedProperties": false
     },
-
     "layout": {
       "type": "object",
-      "required": ["layout_id"],
-      "allOf": [{ "$ref": "#/$defs/display_content" }],
-      "properties": { "description": { "type": "string" } },
+      "required": [
+        "layout_id"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/display_content"
+        }
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        }
+      },
       "unevaluatedProperties": false
     },
-
     "screen": {
       "type": "object",
       "properties": {
-        "width_px": { "type": "number", "exclusiveMinimum": 0 },
-        "height_px": { "type": "number", "exclusiveMinimum": 0 },
-        "width_cm": { "type": "number", "exclusiveMinimum": 0 },
-        "height_cm": { "type": "number", "exclusiveMinimum": 0 },
-        "grid_rows": { "type": "integer", "minimum": 1 },
-        "grid_columns": { "type": "integer", "minimum": 1 },
-        "background": { "type": "string" }
+        "width_px": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_px": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "grid_rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grid_columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "background": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },
-
     "screen_phase": {
       "type": "object",
-      "required": ["screen_id"],
+      "required": [
+        "screen_id"
+      ],
       "properties": {
-        "screen_id": { "$ref": "#/$defs/id" },
-        "label": { "type": "string", "examples": ["fixation_cross", "inspection", "choice_window", "feedback"] },
-        "onset_event_index": { "type": ["integer", "null"], "minimum": 1 },
-        "area_ids": { "type": "array", "items": { "type": "string" }, "description": "Areas visible on this screen." }
+        "screen_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "examples": [
+            "fixation_cross",
+            "inspection",
+            "choice_window",
+            "feedback"
+          ]
+        },
+        "onset_event_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "area_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Areas visible on this screen."
+        }
       },
       "additionalProperties": false
     },
-
     "structure": {
       "description": "Graph of information units for sequence_tree / network tasks (e.g. Mouselab-MDP).",
       "type": "object",
-      "required": ["nodes", "edges"],
+      "required": [
+        "nodes",
+        "edges"
+      ],
       "properties": {
-        "root_unit_id": { "$ref": "#/$defs/nullable_id" },
+        "root_unit_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
         "nodes": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["unit_id"],
+            "required": [
+              "unit_id"
+            ],
             "properties": {
-              "unit_id": { "$ref": "#/$defs/id" },
-              "label": { "type": "string" },
-              "depth": { "type": "integer", "minimum": 0 },
-              "area_id": { "$ref": "#/$defs/nullable_id" }
+              "unit_id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string"
+              },
+              "depth": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "area_id": {
+                "$ref": "#/$defs/nullable_id"
+              }
             },
             "additionalProperties": true
           }
@@ -287,11 +803,23 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["from_unit_id", "to_unit_id"],
+            "required": [
+              "from_unit_id",
+              "to_unit_id"
+            ],
             "properties": {
-              "from_unit_id": { "$ref": "#/$defs/id" },
-              "to_unit_id": { "$ref": "#/$defs/id" },
-              "action": { "type": ["string", "null"] }
+              "from_unit_id": {
+                "$ref": "#/$defs/id"
+              },
+              "to_unit_id": {
+                "$ref": "#/$defs/id"
+              },
+              "action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             },
             "additionalProperties": false
           }
@@ -299,260 +827,990 @@
       },
       "additionalProperties": false
     },
-
     "option": {
       "type": "object",
-      "required": ["option_id"],
+      "required": [
+        "option_id"
+      ],
       "properties": {
-        "option_id": { "$ref": "#/$defs/id" },
-        "label": { "type": "string" },
-        "role": { "type": "string", "examples": ["gamble", "product", "food_item", "response_category", "path", "arm"] },
-        "description": { "type": "string", "description": "Plain-language summary for an LLM." },
+        "option_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "examples": [
+            "gamble",
+            "product",
+            "food_item",
+            "response_category",
+            "path",
+            "arm"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Plain-language summary for an LLM."
+        },
         "values": {
           "description": "Values of this option keyed by attribute_id, including values never shown on screen (see attribute.observability).",
           "type": "object",
-          "additionalProperties": { "type": ["number", "string", "boolean", "null"] }
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          }
         },
-        "position_known": { "type": "boolean", "description": "false when the screen side/position of this option is not recorded." }
-      },
-      "additionalProperties": true
-    },
-
-    "attribute": {
-      "type": "object",
-      "required": ["attribute_id"],
-      "properties": {
-        "attribute_id": { "$ref": "#/$defs/id" },
-        "label": { "type": "string" },
-        "role": { "type": "string", "examples": ["outcome", "probability", "price", "delay", "rating", "reward_mean"] },
-        "scale": { "type": "string" },
-        "unit": { "type": "string" },
-        "higher_is_better": { "type": ["boolean", "null"] },
-        "observability": {
-          "description": "displayed: shown on screen. pre_rated: elicited from the participant before the task. hidden_generative: never shown; generates outcomes. instructed: told to the participant but not displayed per trial.",
-          "enum": ["displayed", "pre_rated", "hidden_generative", "instructed"]
+        "position_known": {
+          "type": "boolean",
+          "description": "false when the screen side/position of this option is not recorded."
         },
-        "distribution": {
-          "description": "Distribution values are drawn from, when known (e.g. node rewards uniform over {-10,-5,5,10}).",
+        "distributions": {
+          "description": "Per-option generating distributions keyed by attribute_id, when each option has its own (e.g. each bandit arm).",
           "type": "object",
-          "properties": {
-            "type": { "type": "string", "examples": ["discrete_uniform", "normal", "empirical"] },
-            "support": { "type": "array", "items": { "type": "number" } },
-            "probabilities": { "type": "array", "items": { "type": "number" } },
-            "parameters": { "type": "object", "additionalProperties": true },
-            "known_to_participant": { "type": "boolean" }
-          },
-          "additionalProperties": false
+          "additionalProperties": {
+            "$ref": "#/$defs/distribution"
+          }
         }
       },
       "additionalProperties": true
     },
-
+    "attribute": {
+      "type": "object",
+      "required": [
+        "attribute_id"
+      ],
+      "properties": {
+        "attribute_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "examples": [
+            "outcome",
+            "probability",
+            "price",
+            "delay",
+            "rating",
+            "reward_mean"
+          ]
+        },
+        "scale": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "higher_is_better": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "observability": {
+          "description": "displayed: shown on screen. pre_rated: elicited from the participant before the task. hidden_generative: never shown; generates outcomes. instructed: told to the participant but not displayed per trial.",
+          "enum": [
+            "displayed",
+            "pre_rated",
+            "hidden_generative",
+            "instructed"
+          ]
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution"
+        }
+      },
+      "additionalProperties": true
+    },
     "area": {
       "description": "One region of the screen (AOI): a Mouselab box, an eye-tracking AOI, a response button, a stimulus image, a tree node.",
       "type": "object",
-      "required": ["area_id"],
+      "required": [
+        "area_id"
+      ],
       "properties": {
-        "area_id": { "$ref": "#/$defs/id", "description": "Same as aoi_id in the CSV standard." },
-        "label": { "type": "string", "description": "Source/raw AOI name, preserved." },
+        "area_id": {
+          "$ref": "#/$defs/id",
+          "description": "Same as aoi_id in the CSV standard."
+        },
+        "label": {
+          "type": "string",
+          "description": "Source/raw AOI name, preserved."
+        },
         "role": {
           "type": "string",
-          "examples": ["cell", "option", "attribute_header", "stimulus", "choice_button", "response_button", "start_button", "fixation_cross", "instruction", "feedback", "node", "item", "other"]
+          "examples": [
+            "cell",
+            "option",
+            "attribute_header",
+            "stimulus",
+            "choice_button",
+            "response_button",
+            "start_button",
+            "fixation_cross",
+            "instruction",
+            "feedback",
+            "node",
+            "item",
+            "other"
+          ]
         },
-        "option_id": { "$ref": "#/$defs/nullable_id" },
-        "option_ids": { "type": "array", "items": { "type": "string" }, "description": "When the area belongs to several options (a node on several paths)." },
-        "attribute_id": { "$ref": "#/$defs/nullable_id" },
-        "unit_id": { "$ref": "#/$defs/nullable_id" },
+        "option_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "option_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "When the area belongs to several options (a node on several paths)."
+        },
+        "attribute_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "unit_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
         "content": {
           "type": "object",
           "properties": {
-            "text": { "type": "string" },
-            "value_numeric": { "type": "number" },
-            "image_ref": { "type": "string" }
+            "text": {
+              "type": "string"
+            },
+            "value_numeric": {
+              "type": "number"
+            },
+            "image_ref": {
+              "type": "string"
+            }
           },
           "additionalProperties": true
         },
         "visibility": {
           "description": "always: visible from trial/screen start. on_acquisition: hidden until opened. after_event: shown later (feedback). rule_based: governed by availability.",
-          "enum": ["always", "on_acquisition", "after_event", "rule_based"]
+          "enum": [
+            "always",
+            "on_acquisition",
+            "after_event",
+            "rule_based"
+          ]
         },
-        "availability": { "type": ["string", "null"], "description": "Plain-language rule for when the area can be acquired (e.g. 'only frontier nodes; 3 s delay between clicks')." },
-        "visible_to": { "type": "array", "items": { "type": "string" }, "description": "Group roles that see this area; omit when everyone does." },
-        "position": { "$ref": "#/$defs/rect" },
-        "shape": { "$ref": "#/$defs/shape" }
+        "availability": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Plain-language rule for when the area can be acquired (e.g. 'only frontier nodes; 3 s delay between clicks')."
+        },
+        "visible_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Group roles that see this area; omit when everyone does."
+        },
+        "position": {
+          "$ref": "#/$defs/rect"
+        },
+        "shape": {
+          "$ref": "#/$defs/shape"
+        },
+        "decode_provenance": {
+          "$ref": "#/$defs/provenance",
+          "description": "How the area's option/attribute/unit assignment was made (e.g. converter_inferred when the screen side is assumed)."
+        },
+        "availability_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Rules from study_info.acquisition_rules that apply to this area."
+        },
+        "content_visible_to": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "Field-level visibility: content key -> group roles that see it (e.g. {\"value\": [\"teacher\"]} while the shape is visible to all)."
+        }
       },
       "additionalProperties": false
     },
-
     "rect": {
       "description": "Top-left origin, x rightward, y downward. Use px or norm; when no geometry is known, use row/column, slot or anchor.",
       "type": "object",
       "properties": {
-        "x_px": { "type": "number" }, "y_px": { "type": "number" },
-        "width_px": { "type": "number", "minimum": 0 }, "height_px": { "type": "number", "minimum": 0 },
-        "x_norm": { "type": "number", "minimum": 0, "maximum": 1 }, "y_norm": { "type": "number", "minimum": 0, "maximum": 1 },
-        "width_norm": { "type": "number", "minimum": 0, "maximum": 1 }, "height_norm": { "type": "number", "minimum": 0, "maximum": 1 },
-        "row": { "type": "integer" },
-        "column": { "type": "integer" },
-        "slot": { "type": "string", "description": "Ordinal/named screen slot from the source (e.g. pos3)." },
-        "anchor": { "enum": ["top_left", "top_center", "top_right", "center_left", "center", "center_right", "bottom_left", "bottom_center", "bottom_right"] }
+        "x_px": {
+          "type": "number"
+        },
+        "y_px": {
+          "type": "number"
+        },
+        "width_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "x_norm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_norm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "width_norm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "height_norm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "row": {
+          "type": "integer"
+        },
+        "column": {
+          "type": "integer"
+        },
+        "slot": {
+          "type": "string",
+          "description": "Ordinal/named screen slot from the source (e.g. pos3)."
+        },
+        "anchor": {
+          "enum": [
+            "top_left",
+            "top_center",
+            "top_right",
+            "center_left",
+            "center",
+            "center_right",
+            "bottom_left",
+            "bottom_center",
+            "bottom_right"
+          ]
+        }
       },
       "additionalProperties": false
     },
-
     "shape": {
       "description": "Exact area geometry when it is not a rectangle. Coordinates in px (top-left origin) unless unit says norm.",
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "properties": {
-        "type": { "enum": ["rect", "circle", "ellipse", "polygon"] },
-        "unit": { "enum": ["px", "norm"] },
-        "cx": { "type": "number" }, "cy": { "type": "number" },
-        "r": { "type": "number", "minimum": 0 },
-        "rx": { "type": "number", "minimum": 0 }, "ry": { "type": "number", "minimum": 0 },
-        "points": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } }
+        "type": {
+          "enum": [
+            "rect",
+            "circle",
+            "ellipse",
+            "polygon"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "px",
+            "norm"
+          ]
+        },
+        "cx": {
+          "type": "number"
+        },
+        "cy": {
+          "type": "number"
+        },
+        "r": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ry": {
+          "type": "number",
+          "minimum": 0
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
       },
       "additionalProperties": false
     },
-
     "event": {
       "description": "One event in the trace. Method-specific detail goes in payload.",
       "type": "object",
-      "required": ["event_index", "event_type", "onset_ms"],
+      "required": [
+        "event_index",
+        "event_type",
+        "onset_ms"
+      ],
       "properties": {
-        "event_index": { "type": "integer", "minimum": 1 },
-        "event_type": { "$ref": "#/$defs/event_type" },
-        "source_modality": { "$ref": "#/$defs/modality" },
-        "screen_id": { "$ref": "#/$defs/nullable_id" },
-        "onset_ms": { "type": ["number", "null"], "description": "Trial-relative onset; null when unknown." },
-        "is_onset_imputed": { "type": "boolean", "description": "true when onset_ms was reconstructed (e.g. cumulative durations)." },
-        "is_order_imputed": { "type": "boolean", "description": "true when the event's position in the sequence is a guess (e.g. untimed chat interleaved with timed actions)." },
-        "duration_ms": { "type": ["number", "null"], "minimum": 0 },
-        "offset_ms": { "type": ["number", "null"] },
-        "area_id": { "$ref": "#/$defs/nullable_id" },
-        "aoi_label": { "type": ["string", "null"], "description": "Raw source AOI label, preserved even when it disagrees with the decoded area." },
-        "option_id": { "$ref": "#/$defs/nullable_id" },
-        "option_ids": { "type": "array", "items": { "type": "string" } },
-        "attribute_id": { "$ref": "#/$defs/nullable_id" },
-        "unit_id": { "$ref": "#/$defs/nullable_id" },
-        "unit_role": { "type": ["string", "null"] },
-        "from_unit_id": { "$ref": "#/$defs/nullable_id", "description": "For move events." },
-        "to_unit_id": { "$ref": "#/$defs/nullable_id", "description": "For move events." },
-        "decode_provenance": { "$ref": "#/$defs/provenance" },
-        "x_px": { "type": ["number", "null"] }, "y_px": { "type": ["number", "null"] },
-        "x_norm": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
-        "y_norm": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
-        "value_raw": { "type": ["string", "null"] },
-        "value_numeric": { "type": ["number", "null"] },
-        "text": { "type": ["string", "null"], "description": "Redacted written text for utterance events." },
-        "speaker_role": { "type": ["string", "null"], "description": "Who produced the utterance: participant, partner, experimenter, or a group_role." },
-        "speaker_participant_id": { "$ref": "#/$defs/nullable_id" },
-        "codes": { "type": "array", "items": { "$ref": "#/$defs/code" } },
-        "quality_flag": { "type": ["string", "null"] },
-        "payload": { "type": "object", "additionalProperties": true }
+        "event_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_type": {
+          "$ref": "#/$defs/event_type"
+        },
+        "source_modality": {
+          "$ref": "#/$defs/modality"
+        },
+        "screen_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "onset_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Trial-relative onset; null when unknown."
+        },
+        "is_onset_imputed": {
+          "type": "boolean",
+          "description": "true when onset_ms was reconstructed (e.g. cumulative durations)."
+        },
+        "is_order_imputed": {
+          "type": "boolean",
+          "description": "true when the event's position in the sequence is a guess (e.g. untimed chat interleaved with timed actions)."
+        },
+        "duration_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "offset_ms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "area_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "aoi_label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Raw source AOI label, preserved even when it disagrees with the decoded area."
+        },
+        "option_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "option_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attribute_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "unit_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "unit_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_unit_id": {
+          "$ref": "#/$defs/nullable_id",
+          "description": "For move events."
+        },
+        "to_unit_id": {
+          "$ref": "#/$defs/nullable_id",
+          "description": "For move events."
+        },
+        "decode_provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "x_px": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Always top-left origin, x rightward, y downward, in the coordinate space of the recorded display, even when a sample stream uses another frame."
+        },
+        "y_px": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "x_norm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_norm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "value_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value_numeric": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Redacted written text for utterance events."
+        },
+        "speaker_role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Who produced the utterance: participant, partner, experimenter, or a group_role."
+        },
+        "speaker_participant_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code"
+          }
+        },
+        "quality_flag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "is_suspect_transcription": {
+          "type": "boolean",
+          "description": "true when the text is likely a transcription error (e.g. speech-to-text hallucination)."
+        }
       },
       "additionalProperties": false
     },
-
     "code": {
       "description": "A human or model code attached to an event (usually an utterance or coded_reference).",
       "type": "object",
-      "required": ["code_type", "code_value"],
+      "required": [
+        "code_type",
+        "code_value"
+      ],
       "properties": {
-        "code_type": { "type": "string" },
-        "code_value": { "type": "string" },
-        "option_id": { "$ref": "#/$defs/nullable_id" },
-        "attribute_id": { "$ref": "#/$defs/nullable_id" },
-        "area_id": { "$ref": "#/$defs/nullable_id" },
-        "unit_id": { "$ref": "#/$defs/nullable_id" },
-        "target_event_indices": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "description": "Events the code applies to, when not just the event it sits on." },
-        "coder_id": { "type": "string" },
-        "coding_method": { "enum": ["human", "model"] },
-        "model_id": { "type": "string" },
-        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
-        "score": { "type": "number", "description": "Model score that is not a probability (e.g. similarity)." }
+        "code_type": {
+          "type": "string"
+        },
+        "code_value": {
+          "type": "string"
+        },
+        "option_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "attribute_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "area_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "unit_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "target_event_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Events the code applies to, when not just the event it sits on."
+        },
+        "coder_id": {
+          "type": "string"
+        },
+        "coding_method": {
+          "enum": [
+            "human",
+            "model"
+          ]
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "score": {
+          "type": "number",
+          "description": "Model score that is not a probability (e.g. similarity)."
+        },
+        "decode_provenance": {
+          "$ref": "#/$defs/provenance",
+          "description": "How the code's option/attribute/area/unit link was made."
+        }
       },
       "additionalProperties": false
     },
-
     "event_type": {
       "enum": [
-        "trial_start", "trial_end", "stimulus_onset", "stimulus_offset",
-        "aoi_visit", "aoi_fixation", "reveal", "sample_draw",
-        "box_open", "box_close",
-        "fixation", "saccade", "blink", "pupil_summary",
-        "cursor_move", "cursor_hover", "cursor_enter_aoi", "cursor_exit_aoi", "cursor_click", "cursor_drag", "trajectory_segment",
+        "trial_start",
+        "trial_end",
+        "stimulus_onset",
+        "stimulus_offset",
+        "aoi_visit",
+        "aoi_fixation",
+        "reveal",
+        "sample_draw",
+        "box_open",
+        "box_close",
+        "fixation",
+        "saccade",
+        "blink",
+        "pupil_summary",
+        "cursor_move",
+        "cursor_hover",
+        "cursor_enter_aoi",
+        "cursor_exit_aoi",
+        "cursor_click",
+        "cursor_drag",
+        "trajectory_segment",
         "move",
-        "utterance", "coded_reference",
-        "choice", "response", "intervention", "feedback"
+        "utterance",
+        "coded_reference",
+        "choice",
+        "response",
+        "intervention",
+        "feedback"
       ]
     },
-
     "samples": {
       "description": "A dense sample stream, stored column-wise inline (rows) or in an external file (source_file + source_filter). Recommended column names: timestamp_ms, step, x, y, pupil, button_state, velocity, acceleration.",
       "type": "object",
-      "required": ["kind", "time_base", "coordinate_space", "columns"],
-      "oneOf": [{ "required": ["rows"] }, { "required": ["source_file"] }],
+      "required": [
+        "kind",
+        "time_base",
+        "coordinate_space",
+        "columns"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "rows"
+          ]
+        },
+        {
+          "required": [
+            "source_file"
+          ]
+        }
+      ],
       "properties": {
-        "kind": { "enum": ["cursor", "gaze", "agent_position", "other"] },
-        "eye": { "enum": ["left", "right", "both", "averaged", null] },
+        "kind": {
+          "enum": [
+            "cursor",
+            "gaze",
+            "agent_position",
+            "other"
+          ]
+        },
+        "eye": {
+          "enum": [
+            "left",
+            "right",
+            "both",
+            "averaged",
+            null
+          ]
+        },
         "time_base": {
           "description": "ms: trial-relative milliseconds. sample_index: raw sample counter. normalized_step: time-normalized steps (e.g. 101 MouseTracker steps).",
-          "enum": ["ms", "sample_index", "normalized_step"]
+          "enum": [
+            "ms",
+            "sample_index",
+            "normalized_step"
+          ]
         },
-        "n_steps": { "type": "integer", "minimum": 1, "description": "Number of steps when time_base is normalized_step." },
-        "sampling_rate_hz": { "type": "number", "exclusiveMinimum": 0, "description": "Rate of the rows as stored." },
-        "original_rate_hz": { "type": "number", "exclusiveMinimum": 0, "description": "Recording rate before any downsampling." },
+        "n_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of steps when time_base is normalized_step."
+        },
+        "sampling_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Rate of the rows as stored."
+        },
+        "original_rate_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Recording rate before any downsampling."
+        },
         "window": {
           "description": "Part of the trial the stream covers.",
           "type": "object",
           "properties": {
-            "from_event_index": { "type": ["integer", "null"] },
-            "to_event_index": { "type": ["integer", "null"] },
-            "screen_id": { "type": ["string", "null"] }
+            "from_event_index": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "to_event_index": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "screen_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "from_ms": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Trial-relative ms where the stream starts; required to align normalized_step streams with events."
+            },
+            "to_ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
           },
           "additionalProperties": false
         },
         "coordinate_space": {
           "type": "object",
-          "required": ["unit", "origin", "y_direction"],
+          "required": [
+            "unit",
+            "y_direction"
+          ],
           "properties": {
-            "unit": { "enum": ["px", "norm", "cm", "deg", "mousetracker", "grid", "other"] },
-            "origin": { "enum": ["top_left", "center", "bottom_left", "start_position", "other"] },
-            "y_direction": { "enum": ["down", "up"] },
-            "remapped": { "enum": ["none", "left", "right"], "description": "Trajectories flipped so the chosen/target response is on this side. Remapping leaks the choice." },
-            "transform": { "type": "string", "description": "Any other transformation applied, in plain words." }
+            "unit": {
+              "enum": [
+                "px",
+                "norm",
+                "cm",
+                "deg",
+                "mousetracker",
+                "grid",
+                "other"
+              ]
+            },
+            "origin": {
+              "enum": [
+                "top_left",
+                "center",
+                "bottom_left",
+                "start_position",
+                "screen_edge",
+                "other",
+                "unknown"
+              ],
+              "description": "Origin of both axes. Use origin_x/origin_y when the axes differ."
+            },
+            "y_direction": {
+              "enum": [
+                "down",
+                "up",
+                "unknown"
+              ]
+            },
+            "remapped": {
+              "enum": [
+                "none",
+                "left",
+                "right"
+              ],
+              "description": "Trajectories flipped so the chosen/target response is on this side. Remapping leaks the choice."
+            },
+            "transform": {
+              "type": "string",
+              "description": "Any other transformation applied, in plain words."
+            },
+            "origin_x": {
+              "enum": [
+                "left_edge",
+                "center",
+                "start_position",
+                "other",
+                "unknown"
+              ]
+            },
+            "origin_y": {
+              "enum": [
+                "top_edge",
+                "bottom_edge",
+                "center",
+                "start_position",
+                "other",
+                "unknown"
+              ]
+            },
+            "offset": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Position of the stream's origin in display px (top-left frame), when known."
+            }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "origin"
+              ]
+            },
+            {
+              "required": [
+                "origin_x",
+                "origin_y"
+              ]
+            }
+          ]
         },
-        "columns": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "rows": { "type": "array", "items": { "type": "array", "items": { "type": ["number", "string", "boolean", "null"] } } },
-        "n_rows": { "type": "integer", "minimum": 0 },
-        "source_file": { "type": "string", "description": "Relative path of an external file (e.g. gaze_samples.parquet)." },
-        "source_filter": { "type": "object", "description": "Keys selecting this trial's rows in source_file, e.g. {participant_id, trial_id}.", "additionalProperties": true }
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "n_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Path of an external file, relative to the study JSON file."
+        },
+        "source_filter": {
+          "type": "object",
+          "description": "Keys selecting this trial's rows in source_file, e.g. {participant_id, trial_id}.",
+          "additionalProperties": true
+        },
+        "column_units": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Unit per column, e.g. {\"timestamp_ms\": \"ms\", \"x\": \"px\", \"pupil\": \"arbitrary (EyeLink area)\"}."
+        },
+        "source_format": {
+          "enum": [
+            "csv",
+            "tsv",
+            "parquet",
+            "jsonl"
+          ],
+          "description": "Format of source_file; inferred from the extension if omitted."
+        }
       },
       "additionalProperties": false
     },
-
     "choice": {
       "description": "The outcome of the trial.",
       "type": "object",
       "properties": {
-        "option_id": { "$ref": "#/$defs/nullable_id" },
-        "response": { "type": ["string", "number", "boolean", "null"] },
-        "response_type": { "enum": ["option", "rating", "numeric", "free_text", "sequence", "none"] },
-        "response_event_index": { "type": ["integer", "null"], "minimum": 1, "description": "Trace event that is the response (e.g. the utterance that is the free-text answer), to avoid duplicating it." },
-        "rt_ms": { "type": ["number", "null"], "minimum": 0 },
-        "rt_anchor": { "type": ["string", "null"], "description": "What rt_ms is measured from when not trial time zero: a screen_id or event type." },
-        "rt_definition": { "type": ["string", "null"], "description": "What ends the RT (click, last move, key press, last sample)." },
-        "accuracy": { "type": ["boolean", "number", "null"] },
-        "confidence": { "type": ["number", "null"] },
-        "outcome_value": { "type": ["number", "string", "null"], "description": "Payoff or reward received." },
-        "score": { "type": ["number", "null"] },
-        "max_score": { "type": ["number", "null"] },
-        "decode_provenance": { "$ref": "#/$defs/provenance" },
-        "quality_flag": { "type": ["string", "null"] },
-        "payload": { "type": "object", "additionalProperties": true }
+        "option_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "response": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "response_type": {
+          "enum": [
+            "option",
+            "rating",
+            "numeric",
+            "free_text",
+            "sequence",
+            "none"
+          ]
+        },
+        "response_event_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Trace event that is the response (e.g. the utterance that is the free-text answer), to avoid duplicating it."
+        },
+        "rt_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "rt_anchor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What rt_ms is measured from when not trial time zero: a screen_id or event type."
+        },
+        "rt_definition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What ends the RT (click, last move, key press, last sample)."
+        },
+        "accuracy": {
+          "type": [
+            "boolean",
+            "number",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "outcome_value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "description": "Payoff or reward received."
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "decode_provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "quality_flag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "distribution": {
+      "description": "Distribution values are drawn from, when known (e.g. node rewards uniform over {-10,-5,5,10}; a bandit arm's normal(mean, sd)).",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "examples": [
+            "discrete_uniform",
+            "normal",
+            "empirical"
+          ]
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "probabilities": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "known_to_participant": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": false
     }

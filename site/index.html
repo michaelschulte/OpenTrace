@@ -18,7 +18,7 @@
   <header class="topbar">
     <a class="wordmark" href="#top">open<span>trace</span><span class="cursor">_</span></a>
     <nav aria-label="Page sections">
-      <a href="#why">Why</a>
+      <a href="#why">Status</a>
       <a href="#goals">Goals</a>
       <a href="#standard">Standard</a>
       <a href="#scope">Scope</a>
@@ -40,7 +40,7 @@
         <h1>One database for every trace of a&nbsp;decision.</h1>
         <p class="lede">
           OpenTrace is a community-driven effort to compile
-          <strong>process-tracing data</strong> from decision research —
+          <strong>process-tracing data</strong>  —
           eye movements, cursor paths, information acquisitions, and verbal
           protocols — in <strong>one unified, open format</strong>, and to
           describe it together in a jointly authored paper.
@@ -79,18 +79,19 @@
       </figure>
     </section>
 
-    <!-- ============ WHY ============ -->
+    <!-- ============ Status ============ -->
     <section class="section" id="why">
-      <div class="section-label"><span>01</span> Why</div>
+      <div class="section-label"><span>01</span> Status</div>
       <div class="section-body">
-        <h2>Rich data, locked in a thousand formats.</h2>
+        <h2>One dataset to rule them all.</h2>
         <p>
-          Process-tracing methods open a window onto <em>how</em> decisions are made, not just their outcomes. Decades of studies have recorded eye-tracking fixations, information acquisitions, cursor trajectories, and verbal reports — yet almost every dataset lives in a lab- and technology-specific format shaped by a vendor's hardware, an experiment builder, or an analysis script.
+          Process-tracing methods open a window onto <em>how</em> decisions are made, not just their outcomes. Decades of studies have recorded eye-tracking fixations, information acquisitions, mouse trajectories, 
+          and verbal reports — yet almost every dataset lives in a technology-specific format shaped by a vendor's hardware, an experiment builder, or an analysis script.
         </p>
         <p>
-          The result: data that cannot move. Reuse, replication, cross-paradigm
+          This means data cannot move. Reuse, replication, cross-paradigm
           comparison, and cumulative meta-analysis all stall at the file format.
-          OpenTrace exists to remove that barrier.
+          OpenTrace wants to remove this barrier.
         </p>
         <ul class="paradigm-list" aria-label="Process-tracing paradigms covered">
           <li>eye-tracking</li>
@@ -144,7 +145,6 @@
           board, or a think-aloud protocol. The <strong>trial</strong> is the
           unit: it says <strong>what the participant saw</strong>,
           <strong>what they did</strong>, and <strong>what they chose</strong>.
-          Studies, participants and sessions are wrappers around trials.
         </p>
 
         <figure class="schema-tree">
@@ -242,7 +242,7 @@
 <rect x="615.6" y="574" width="14" height="14" rx="3" fill="#fdf0e4" stroke="#c76a1c"/>
 <text class="n" x="635.6" y="585.5">outcome</text>
 </svg>
-          <figcaption>The OpenTrace study schema, version 0.2.0-draft.</figcaption>
+          <figcaption>The OpenTrace study schema, version 0.2.1-draft.</figcaption>
         </figure>
 
         <div class="trial-parts">
@@ -302,12 +302,6 @@
           </div>
         </div>
 
-        <p class="note">
-          Tested on 11 open datasets across Mouselab, eye-tracking,
-          mouse-tracking and verbal protocols. Read the
-          <a href="https://schultem.pages.imucb.ch/OpenTrace_Backend/?doc=STUDY_JSON_SCHEMA">full schema reference</a>, or download the
-          <a href="schema/study.schema.json">JSON Schema</a>.
-        </p>
       </div>
     </section>
 
@@ -394,8 +388,8 @@
           <li>
             <span class="file-num">2</span>
             <h4>Transformed data</h4>
-            <p class="file-path"><code>processed_data/*.csv</code></p>
-            <p>The same data in the OpenTrace format: one row per event or trial, every column named as in <code>CODEBOOK.csv</code>, participant IDs anonymised. Nothing is dropped or aggregated — exclusions are flagged in a column, not deleted.</p>
+            <p class="file-path"><code>processed_data/</code></p>
+            <p>The same data in the OpenTrace format — a study JSON that validates against the <a href="schema/study.schema.json">schema</a>, or the equivalent CSV tables — with participant IDs pseudonymised. Nothing is dropped or aggregated: exclusions are flagged, not deleted.</p>
           </li>
           <li>
             <span class="file-num">3</span>
