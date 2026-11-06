@@ -509,6 +509,36 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 .steps h3 { font-size: 1rem; color: #fff; margin-bottom: .4rem; }
 .steps p { font-size: .88rem; color: var(--dark-soft); margin: 0; }
 
+.section-dark .subhead { font-size: 1.15rem; color: #fff; margin: 2.5rem 0 .5rem; }
+
+.required-files {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0 2.5rem;
+}
+.required-files li {
+  border: 1px solid var(--dark-line);
+  border-radius: 10px;
+  padding: 1.3rem 1.2rem;
+}
+.file-num {
+  display: inline-grid; place-items: center;
+  width: 1.8rem; height: 1.8rem;
+  border-radius: 50%;
+  background: var(--dark-line);
+  color: #8fa3ff;
+  font-family: var(--font-mono);
+  font-size: .9rem;
+  margin-bottom: .8rem;
+}
+.required-files h4 { font-size: 1rem; color: #fff; margin-bottom: .35rem; }
+.required-files p { font-size: .86rem; color: var(--dark-soft); margin: 0 0 .6rem; }
+.required-files p:last-child { margin-bottom: 0; }
+.required-files em { color: #fff; }
+.required-files .file-path code { font-size: .8rem; }
+
 .tree-wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -544,11 +574,11 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
   .principles { grid-template-columns: 1fr; }
   .contribute-grid { grid-template-columns: 1fr; }
   .goal-list, .checklists, .people-grid, .tree-wrap { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps, .required-files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
-  .steps { grid-template-columns: 1fr; }
+  .steps, .required-files { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -557,3 +587,48 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
   .repo-link { margin-left: auto; }
   .hero-meta { flex-wrap: wrap; gap: .8rem 1.4rem; }
 }
+
+/* ---------- schema tree & trial parts ---------- */
+
+.schema-tree {
+  margin: 2rem 0 1.6rem;
+  padding: 1.4rem 1.4rem 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.schema-tree svg { display: block; margin: 0 auto; min-width: 560px; }
+.schema-tree figcaption {
+  margin-top: .6rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.trial-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 .4rem;
+}
+.trial-part {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+}
+.trial-part h3 { font-family: var(--font-mono); font-size: .9rem; font-weight: 500; margin-bottom: .35rem; }
+.trial-part p { font-size: .9rem; margin: 0; }
+.trial-part.seen { border-top-color: #2f8f63; }
+.trial-part.seen h3 { color: #1d5e41; }
+.trial-part.done h3 { color: var(--accent-ink); }
+.trial-part.out { border-top-color: #c76a1c; }
+.trial-part.out h3 { color: #8a4510; }
+
+@media (max-width: 760px) {
+  .trial-parts { grid-template-columns: 1fr; }
+}
+.principles + .note { margin-top: 1.2rem; }

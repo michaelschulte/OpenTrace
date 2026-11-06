@@ -139,42 +139,175 @@
       <div class="section-body">
         <h2>A common language for traces.</h2>
         <p>
-          Every study is described as the same three things:
-          <strong>stimuli</strong> with defined areas of interest,
-          <strong>trials</strong> linking participants to stimuli, and a stream of
-          <strong>timestamped events</strong> — fixations, acquisitions, movements,
-          utterances, choices. One schema, regardless of how the trace was recorded.
+          Every study becomes one JSON document with the same shape, whether
+          the trace was recorded with an eye tracker, a mouse, an information
+          board, or a think-aloud protocol. The <strong>trial</strong> is the
+          unit: it says <strong>what the participant saw</strong>,
+          <strong>what they did</strong>, and <strong>what they chose</strong>.
+          Studies, participants and sessions are wrappers around trials.
         </p>
-        <pre class="schema-example"><code><span class="c">// one trial, OpenTrace event stream</span>
-{
-  <span class="k">"trial_id"</span>:  <span class="s">"S07-T012"</span>,
-  <span class="k">"paradigm"</span>:  <span class="s">"eye_tracking"</span>,
-  <span class="k">"stimulus"</span>:  <span class="s">"option_pair_03"</span>,
-  <span class="k">"events"</span>: [
-    { <span class="k">"t"</span>: <span class="n">0.000</span>, <span class="k">"type"</span>: <span class="s">"trial_start"</span> },
-    { <span class="k">"t"</span>: <span class="n">0.184</span>, <span class="k">"type"</span>: <span class="s">"fixation"</span>, <span class="k">"aoi"</span>: <span class="s">"A.attribute_1"</span>, <span class="k">"dur"</span>: <span class="n">0.212</span> },
-    { <span class="k">"t"</span>: <span class="n">0.396</span>, <span class="k">"type"</span>: <span class="s">"transition"</span>,  <span class="k">"from"</span>: <span class="s">"A.attribute_1"</span>, <span class="k">"to"</span>: <span class="s">"B.attribute_1"</span> },
-    { <span class="k">"t"</span>: <span class="n">2.741</span>, <span class="k">"type"</span>: <span class="s">"choice"</span>,   <span class="k">"value"</span>: <span class="s">"B"</span>, <span class="k">"rt"</span>: <span class="n">2.741</span> }
-  ]
-}</code></pre>
-        <div class="principles">
-          <div class="principle">
-            <h3>Format-agnostic</h3>
-            <p>The schema is defined independently of storage. Serialise to CSV or JSON — the structure is the same.</p>
+
+        <figure class="schema-tree">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 600" width="100%" style="max-width:708px" role="img" aria-labelledby="st-title st-desc">
+<title id="st-title">OpenTrace study JSON schema tree</title>
+<desc id="st-desc">A study holds study_info, layouts and participants; participants hold demography, other and sessions; sessions hold trials; each trial holds display (options, attributes, areas, screens, structure), trace, samples, process_summary and choice.</desc>
+<style>.l{font:500 13px "IBM Plex Mono",ui-monospace,monospace}.n{font:400 12.5px "Schibsted Grotesk",system-ui,sans-serif;fill:#5a5f6b}.e{stroke:#b9b5aa;stroke-width:1.2;fill:none}</style>
+<path class="e" d="M30 42 V63.0 H50"/>
+<path class="e" d="M30 42 V97.0 H50"/>
+<path class="e" d="M30 42 V131.0 H50"/>
+<path class="e" d="M64 144 V165.0 H84"/>
+<path class="e" d="M64 144 V199.0 H84"/>
+<path class="e" d="M64 144 V233.0 H84"/>
+<path class="e" d="M98 246 V267.0 H118"/>
+<path class="e" d="M132 280 V301.0 H152"/>
+<path class="e" d="M166 314 V335.0 H186"/>
+<path class="e" d="M166 314 V369.0 H186"/>
+<path class="e" d="M166 314 V403.0 H186"/>
+<path class="e" d="M132 280 V437.0 H152"/>
+<path class="e" d="M132 280 V471.0 H152"/>
+<path class="e" d="M132 280 V505.0 H152"/>
+<path class="e" d="M132 280 V539.0 H152"/>
+<rect x="16" y="16" width="200" height="26" rx="5" fill="#15171b" stroke="#15171b" stroke-width="1.2"/>
+<text class="l" x="26" y="33.5" fill="#ffffff">study</text>
+<line x1="222" y1="29.0" x2="400" y2="29.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="33.5">one JSON document per study</text>
+<rect x="50" y="50" width="200" height="26" rx="5" fill="#f2eefb" stroke="#6b4fc4" stroke-width="1.2"/>
+<text class="l" x="60" y="67.5" fill="#4a3399">study_info</text>
+<line x1="256" y1="63.0" x2="400" y2="63.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="67.5">method, task, license, timing, experiments</text>
+<rect x="50" y="84" width="200" height="26" rx="5" fill="#f2eefb" stroke="#6b4fc4" stroke-width="1.2"/>
+<text class="l" x="60" y="101.5" fill="#4a3399">layouts[]</text>
+<line x1="256" y1="97.0" x2="400" y2="97.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="101.5">reusable screens, merged into trials</text>
+<rect x="50" y="118" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="60" y="135.5" fill="#15171b">participants[]</text>
+<line x1="256" y1="131.0" x2="400" y2="131.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="135.5">pseudonymous IDs, pairs/groups</text>
+<rect x="84" y="152" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="94" y="169.5" fill="#15171b">demography</text>
+<line x1="290" y1="165.0" x2="400" y2="165.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="169.5">age, gender, language, ...</text>
+<rect x="84" y="186" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="94" y="203.5" fill="#15171b">other</text>
+<line x1="290" y1="199.0" x2="400" y2="199.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="203.5">surveys, trait scores, non-process data</text>
+<rect x="84" y="220" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="94" y="237.5" fill="#15171b">sessions[]</text>
+<line x1="290" y1="233.0" x2="400" y2="233.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="237.5">one or more per participant</text>
+<rect x="118" y="254" width="200" height="26" rx="5" fill="#1d3fe3" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="128" y="271.5" fill="#ffffff">trials[]</text>
+<line x1="324" y1="267.0" x2="400" y2="267.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="271.5">the unit an LLM reads</text>
+<rect x="152" y="288" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="162" y="305.5" fill="#1d5e41">display</text>
+<line x1="358" y1="301.0" x2="400" y2="301.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="305.5">what the participant saw</text>
+<rect x="186" y="322" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="196" y="339.5" fill="#1d5e41">options · attributes</text>
+<line x1="392" y1="335.0" x2="400" y2="335.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="339.5">what is chosen between, and on what</text>
+<rect x="186" y="356" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="196" y="373.5" fill="#1d5e41">areas[]</text>
+<line x1="392" y1="369.0" x2="400" y2="369.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="373.5">AOIs: content, position, visibility</text>
+<rect x="186" y="390" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="196" y="407.5" fill="#1d5e41">screens · structure</text>
+<line x1="392" y1="403.0" x2="400" y2="403.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="407.5">screen sequence; task tree / graph</text>
+<rect x="152" y="424" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="162" y="441.5" fill="#142cb0">trace[]</text>
+<line x1="358" y1="437.0" x2="400" y2="437.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="441.5">what they did: ordered events</text>
+<rect x="152" y="458" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="162" y="475.5" fill="#142cb0">samples[]</text>
+<line x1="358" y1="471.0" x2="400" y2="471.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="475.5">dense cursor / gaze streams</text>
+<rect x="152" y="492" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="162" y="509.5" fill="#142cb0">process_summary</text>
+<line x1="358" y1="505.0" x2="400" y2="505.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="509.5">trial-level process measures</text>
+<rect x="152" y="526" width="200" height="26" rx="5" fill="#fdf0e4" stroke="#c76a1c" stroke-width="1.2"/>
+<text class="l" x="162" y="543.5" fill="#8a4510">choice</text>
+<line x1="358" y1="539.0" x2="400" y2="539.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="543.5">the outcome: option, response, RT</text>
+<rect x="16" y="574" width="14" height="14" rx="3" fill="#f2eefb" stroke="#6b4fc4"/>
+<text class="n" x="36" y="585.5">study level</text>
+<rect x="147.4" y="574" width="14" height="14" rx="3" fill="#ffffff" stroke="#8a8f9c"/>
+<text class="n" x="167.4" y="585.5">participant level</text>
+<rect x="323.20000000000005" y="574" width="14" height="14" rx="3" fill="#e6f4ee" stroke="#2f8f63"/>
+<text class="n" x="343.20000000000005" y="585.5">what was seen</text>
+<rect x="469.40000000000003" y="574" width="14" height="14" rx="3" fill="#eef1fd" stroke="#1d3fe3"/>
+<text class="n" x="489.40000000000003" y="585.5">what was done</text>
+<rect x="615.6" y="574" width="14" height="14" rx="3" fill="#fdf0e4" stroke="#c76a1c"/>
+<text class="n" x="635.6" y="585.5">outcome</text>
+</svg>
+          <figcaption>The OpenTrace study schema, version 0.2.0-draft.</figcaption>
+        </figure>
+
+        <div class="trial-parts">
+          <div class="trial-part seen">
+            <h3>display</h3>
+            <p>The options and attributes, and every area of interest with its content, position and visibility (e.g. hidden until opened in Mouselab). Values the participant never saw, like a bandit arm's true mean, are marked as hidden.</p>
           </div>
-          <div class="principle">
-            <h3>Paradigm-general</h3>
-            <p>Fixations, cell openings, cursor samples, and coded utterances are all events on a shared timeline with shared AOI references.</p>
+          <div class="trial-part done">
+            <h3>trace &amp; samples</h3>
+            <p>An ordered list of events: fixations, box openings, cursor moves, utterances. Each one points to an area. Dense cursor and gaze streams sit next to it, with their time base and coordinate frame declared.</p>
           </div>
-          <div class="principle">
-            <h3>One codebook</h3>
-            <p>A shared <code>CODEBOOK.csv</code> defines every standard column name. New variables are added to it, with a description, as datasets come in.</p>
-          </div>
-          <div class="principle">
-            <h3>Documented by design</h3>
-            <p>Required metadata — apparatus, sampling rate, preprocessing, task structure, original publication — travels with the data.</p>
+          <div class="trial-part out">
+            <h3>choice</h3>
+            <p>The chosen option or free response, response time and what it was measured from, accuracy, and payoff.</p>
           </div>
         </div>
+
+        <pre class="schema-example"><code><span class="c">// one Mouselab trial (Johnson et al., 2008), abbreviated</span>
+{
+  <span class="k">"trial_id"</span>: <span class="s">"T001"</span>, <span class="k">"timing"</span>: <span class="s">"timestamped"</span>,
+  <span class="k">"display"</span>: {
+    <span class="k">"task"</span>: <span class="s">"Choose the gamble you prefer."</span>,
+    <span class="k">"options"</span>: [
+      { <span class="k">"option_id"</span>: <span class="s">"A"</span>, <span class="k">"description"</span>: <span class="s">"6000 with p = .2, otherwise 3000"</span> },
+      { <span class="k">"option_id"</span>: <span class="s">"B"</span>, <span class="k">"description"</span>: <span class="s">"4000 with p = .5, otherwise 1200"</span> } ],
+    <span class="k">"areas"</span>: [
+      { <span class="k">"area_id"</span>: <span class="s">"A.outcome.1"</span>, <span class="k">"role"</span>: <span class="s">"cell"</span>, <span class="k">"option_id"</span>: <span class="s">"A"</span>,
+        <span class="k">"attribute_id"</span>: <span class="s">"outcome"</span>, <span class="k">"content"</span>: { <span class="k">"text"</span>: <span class="s">"6000"</span> },
+        <span class="k">"visibility"</span>: <span class="s">"on_acquisition"</span> } ]
+  },
+  <span class="k">"trace"</span>: [
+    { <span class="k">"event_index"</span>: <span class="n">1</span>, <span class="k">"event_type"</span>: <span class="s">"aoi_visit"</span>, <span class="k">"onset_ms"</span>: <span class="n">5270</span>, <span class="k">"duration_ms"</span>: <span class="n">60</span>,
+      <span class="k">"area_id"</span>: <span class="s">"A.outcome.1"</span>, <span class="k">"value_raw"</span>: <span class="s">"6000"</span> },
+    <span class="c">// ... 26 more box visits ...</span>
+    { <span class="k">"event_index"</span>: <span class="n">28</span>, <span class="k">"event_type"</span>: <span class="s">"choice"</span>, <span class="k">"onset_ms"</span>: <span class="n">36690</span>, <span class="k">"option_id"</span>: <span class="s">"B"</span> }
+  ],
+  <span class="k">"choice"</span>: { <span class="k">"option_id"</span>: <span class="s">"B"</span>, <span class="k">"rt_ms"</span>: <span class="n">36690</span>,
+              <span class="k">"rt_definition"</span>: <span class="s">"first click on a choice button"</span> }
+}</code></pre>
+
+        <div class="principles">
+          <div class="principle">
+            <h3>Paradigm-general</h3>
+            <p>Fixations, cell openings, cursor events and coded utterances share one event vocabulary and point to the same kind of area. One query works across methods.</p>
+          </div>
+          <div class="principle">
+            <h3>Unknown stays unknown</h3>
+            <p>Missing onsets, unrecorded trial order or an unknown left/right mapping are written as <code>null</code> and flagged, never filled with made-up values.</p>
+          </div>
+          <div class="principle">
+            <h3>Ready for models</h3>
+            <p>Each trial reads on its own. Hidden values, inferred labels and variables computed from the outcome are marked, so prediction benchmarks don't leak the answer.</p>
+          </div>
+          <div class="principle">
+            <h3>JSON and CSV</h3>
+            <p>Field names match the tabular standard (<code>trace_events_core.csv</code>, <code>trials_core.csv</code>), so a dataset converts between the two without loss.</p>
+          </div>
+        </div>
+
+        <p class="note">
+          Tested on 11 open datasets across Mouselab, eye-tracking,
+          mouse-tracking and verbal protocols. Read the
+          <a href="https://schultem.pages.imucb.ch/OpenTrace_Backend/?doc=STUDY_JSON_SCHEMA">full schema reference</a>, or download the
+          <a href="schema/study.schema.json">JSON Schema</a>.
+        </p>
       </div>
     </section>
 
@@ -237,7 +370,7 @@
           <li>
             <span class="step-num">3</span>
             <h3>Check</h3>
-            <p>The script runs from a clean clone, column names match <code>CODEBOOK.csv</code>, and the README cites the original source.</p>
+            <p>The script runs from a clean clone, the reproduction test passes, column names match <code>CODEBOOK.csv</code>, and the README cites the original source.</p>
           </li>
           <li>
             <span class="step-num">4</span>
@@ -246,15 +379,48 @@
           </li>
         </ol>
 
+        <h3 class="subhead">Four required files</h3>
+        <p>
+          Every submission must contain these four parts. Together they let anyone
+          check that the converted data still tell the same story as the original study.
+        </p>
+        <ol class="required-files">
+          <li>
+            <span class="file-num">1</span>
+            <h4>Raw data</h4>
+            <p class="file-path"><code>original_data/</code></p>
+            <p>The data as originally recorded or published, unaltered: trial-level files from the experiment software, eye-tracker, or the original OSF / repository deposit. Use open formats (CSV, TXT, JSON) where possible, and say in the README where the files came from.</p>
+          </li>
+          <li>
+            <span class="file-num">2</span>
+            <h4>Transformed data</h4>
+            <p class="file-path"><code>processed_data/*.csv</code></p>
+            <p>The same data in the OpenTrace format: one row per event or trial, every column named as in <code>CODEBOOK.csv</code>, participant IDs anonymised. Nothing is dropped or aggregated — exclusions are flagged in a column, not deleted.</p>
+          </li>
+          <li>
+            <span class="file-num">3</span>
+            <h4>Transformation code</h4>
+            <p class="file-path"><code>preprocess_data.py</code> or <code>.R</code></p>
+            <p>A script that reads <em>only</em> the raw data and writes the transformed data, with no manual steps in between. It runs from a clean clone, uses relative paths, lists its package dependencies, and is commented where recoding decisions are made.</p>
+          </li>
+          <li>
+            <span class="file-num">4</span>
+            <h4>Reproduction test</h4>
+            <p class="file-path"><code>test_reproduction.py</code> or <code>.R</code></p>
+            <p>A test that computes the original paper's key effects — e.g. choice proportions, mean acquisition times per condition, a reported test statistic — once from the raw data and once from the transformed data. It passes only if both match each other and the published values within a stated tolerance.</p>
+          </li>
+        </ol>
+
         <div class="tree-wrap">
           <pre class="schema-example tree"><code><span class="c"># one study, one folder</span>
 <span class="k">smith2020_mouselab/</span>
 ├── README.md              <span class="c"># citation, data source, notes</span>
-├── <span class="k">original_data/</span>         <span class="c"># raw files, open formats</span>
-├── <span class="k">processed_data/</span>
+├── <span class="k">original_data/</span>         <span class="c"># 1 · raw files, open formats</span>
+├── <span class="k">processed_data/</span>        <span class="c"># 2 · transformed data</span>
 │   ├── exp1.csv
 │   └── exp2.csv
-└── preprocess_data.py     <span class="c"># or .R — original → processed</span>
+├── preprocess_data.py     <span class="c"># 3 · raw → transformed (or .R)</span>
+└── test_reproduction.py   <span class="c"># 4 · effects reproduce (or .R)</span>
 
 CODEBOOK.csv               <span class="c"># shared standard column names</span></code></pre>
           <div class="contribute-grid two">
