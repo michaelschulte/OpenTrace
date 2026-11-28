@@ -29,14 +29,14 @@
   <main id="main" class="wrap doc">
 
     <h1>Data standard</h1>
-    <p class="subtitle">Schema version 0.2.1 (draft)</p>
+    <p class="subtitle">Schema version 0.3.0 (draft)</p>
 
     <p>
       Each study is stored as one JSON document. The structure is the same for
       all methods: eye-tracking, mouse-tracking, information boards, verbal
       protocols, physiological measures, and response times. The unit of description is the trial. A trial
-      records what the participant saw, what the participant did, and what
-      the participant chose.
+      records what was presented to the participant, what the participant
+      did, and how the participant responded.
     </p>
     <p>
       The formal definition is the
@@ -104,8 +104,12 @@
         </thead>
         <tbody>
           <tr>
+            <td><code>factors</code></td>
+            <td>The design variables of the trial, by name: manipulated variables and stimulus parameters, for example set size, frame, or delay.</td>
+          </tr>
+          <tr>
             <td><code>display</code></td>
-            <td>What the participant saw: the options, the attributes, and every area of interest with its content, position, and visibility (for example, hidden until opened in Mouselab). Values that the participant never saw, such as the true mean of a bandit arm, are marked as hidden.</td>
+            <td>What was presented: the options, the attributes, and every area of interest with its content, position, and visibility (for example, hidden until opened in Mouselab). Content can be text, a number, an image, a sound, or a video. Values that the participant never saw, such as the true mean of a bandit arm, are marked as hidden.</td>
           </tr>
           <tr>
             <td><code>trace</code></td>
@@ -113,19 +117,58 @@
           </tr>
           <tr>
             <td><code>samples</code></td>
-            <td>Dense cursor or gaze recordings, with their time base and coordinate frame declared.</td>
+            <td>Dense recordings over time. Cursor and gaze positions declare their time base and coordinate frame. Physiological signals (pupil size, skin conductance, heart rate, EEG) and binned looks to areas declare each channel with its signal type and unit.</td>
           </tr>
           <tr>
             <td><code>process_summary</code></td>
-            <td>Trial-level process measures. This is the only process information for datasets that were published in aggregated form.</td>
+            <td>Trial-level process measures: measures for the whole trial, such as the maximum deviation of a cursor trajectory, and measures per area, such as dwell time, number of fixations, and time to first fixation. This is the only process information for datasets that were published in aggregated form.</td>
           </tr>
           <tr>
             <td><code>choice</code></td>
-            <td>The outcome: the chosen option or free response, the response time and its definition, accuracy, and payoff.</td>
+            <td>The outcome: the chosen option or other response, the response time and its definition, the correct response and accuracy where the task has a correct answer, confidence, and payoff. If a trial has several responses, this is the final one; earlier responses are events in the trace.</td>
           </tr>
         </tbody>
       </table>
     </div>
+
+    <h2 id="events">Event types</h2>
+    <p>
+      The same behaviour is recorded with the same event type in every
+      study. The most common cases:
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Event type</th><th>Use</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>aoi_visit</code></td>
+            <td>One completed stay of gaze or cursor on an area, or one opening of an information-board box, with onset and duration.</td>
+          </tr>
+          <tr>
+            <td><code>aoi_fixation</code><br><code>fixation</code></td>
+            <td>A single fixation: <code>aoi_fixation</code> if it is assigned to an area, <code>fixation</code> otherwise.</td>
+          </tr>
+          <tr>
+            <td><code>box_open</code><br><code>box_close</code></td>
+            <td>Only when openings and closings were logged separately and cannot be paired into visits.</td>
+          </tr>
+          <tr>
+            <td><code>stimulus_onset</code><br><code>feedback</code></td>
+            <td>What the experiment did: a stimulus appeared or started playing, or feedback was given.</td>
+          </tr>
+          <tr>
+            <td><code>choice</code><br><code>response</code></td>
+            <td><code>choice</code> is the final response of the trial. <code>response</code> is any other response, such as an initial choice or a confidence report.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Raw cursor and gaze positions are stored in <code>samples</code>, not
+      as events. The schema file lists all event types.
+    </p>
 
     <h2 id="example">Example</h2>
     <p>One Mouselab trial (Johnson et al., 2008), abbreviated.</p>

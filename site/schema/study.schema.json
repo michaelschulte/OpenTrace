@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openprocess.org/schemas/study.schema.json",
   "title": "Trace-101 study object",
-  "description": "One JSON document per study (schema 0.2.1-draft). Holds study information plus every participant, session and trial, with what the participant saw (display), what they did (trace, samples) and the outcome (choice). Field names follow TRACE_STANDARD_DRAFT.md (0.4.0-draft) so JSON and the CSV core tables map one to one. Timestamps are trial-relative milliseconds; IDs are strings; participant IDs are pseudonymous. Unknown is written as null, never as a made-up value: absence and ignorance are different states.",
+  "description": "One JSON document per study (schema 0.3.0-draft). Holds study information plus every participant, session and trial, with what the participant saw (display), what they did (trace, samples) and the outcome (choice). Field names follow TRACE_STANDARD_DRAFT.md (0.4.0-draft) so JSON and the CSV core tables map one to one. Timestamps are trial-relative milliseconds; IDs are strings; participant IDs are pseudonymous. Unknown is written as null, never as a made-up value: absence and ignorance are different states.",
   "type": "object",
   "required": [
     "schema_version",
@@ -14,7 +14,7 @@
     "schema_version": {
       "type": "string",
       "examples": [
-        "0.2.1-draft"
+        "0.3.0-draft"
       ]
     },
     "study_info": {
@@ -442,7 +442,7 @@
       "additionalProperties": false
     },
     "trial": {
-      "description": "The unit an LLM reads: what was shown, what the participant did, what they chose.",
+      "description": "The unit of description: what was presented, what the participant did, what they responded.",
       "type": "object",
       "required": [
         "trial_id",
@@ -488,7 +488,20 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Short label of the experimental condition, if the study has a single condition variable. Designs with several variables use factors."
+        },
+        "factors": {
+          "type": "object",
+          "description": "Design variables of the trial, keyed by variable name, for example {\"set_size\": 4, \"retention_interval_ms\": 1000, \"frame\": \"gain\"}. Include manipulated variables and stimulus parameters that the analysis of the study uses. Variables that were only logged go in source.",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          }
         },
         "timing": {
           "$ref": "#/$defs/timing"
@@ -580,7 +593,7 @@
         },
         "measures": {
           "type": "object",
-          "description": "Named measures, e.g. n_acquisitions, payne_index, transition_counts, max_deviation, auc, x_flips, initiation_time_ms.",
+          "description": "Named trial-level measures that do not refer to a single area, e.g. n_acquisitions, payne_index, max_deviation, auc, x_flips, initiation_time_ms. Measures per area go in area_measures.",
           "additionalProperties": true
         },
         "transition_counts": {
@@ -606,6 +619,108 @@
               }
             },
             "additionalProperties": false
+          }
+        },
+        "area_measures": {
+          "type": "array",
+          "description": "Summary measures per area of the display, as exported by interest-area or AOI reports. One entry per area, or per area and time window.",
+          "items": {
+            "type": "object",
+            "required": [
+              "area_id"
+            ],
+            "properties": {
+              "area_id": {
+                "$ref": "#/$defs/id"
+              },
+              "window": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Label of the part of the trial the entry covers (e.g. first_third, pre_cue), if the measures are reported per time window. Null or absent for the whole trial."
+              },
+              "window_from_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "window_to_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "dwell_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "Total time on the area."
+              },
+              "dwell_proportion": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "n_fixations": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "n_visits": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "Number of separate visits (runs, openings, hovers)."
+              },
+              "first_onset_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Onset of the first fixation or visit (time to first fixation)."
+              },
+              "first_fixation_duration_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "first_visit_dwell_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "visit_order": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "description": "Rank of the area in the order of first visits."
+              }
+            },
+            "additionalProperties": {
+              "type": [
+                "number",
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
           }
         }
       },
@@ -668,7 +783,7 @@
       }
     },
     "display": {
-      "description": "What the participant saw on this trial (merged with layout_id's layout, see /layouts).",
+      "description": "What was presented to the participant on this trial, visually or auditorily (merged with layout_id's layout, see /layouts).",
       "type": "object",
       "allOf": [
         {
@@ -930,7 +1045,7 @@
       "additionalProperties": true
     },
     "area": {
-      "description": "One region of the screen (AOI): a Mouselab box, an eye-tracking AOI, a response button, a stimulus image, a tree node.",
+      "description": "One element of the display: a Mouselab box, an eye-tracking AOI, a response button, a stimulus image, a tree node. An auditory stimulus is an area with role stimulus and no position.",
       "type": "object",
       "required": [
         "area_id"
@@ -989,9 +1104,23 @@
             },
             "image_ref": {
               "type": "string"
+            },
+            "audio_ref": {
+              "type": "string",
+              "description": "Sound file of an auditory stimulus."
+            },
+            "video_ref": {
+              "type": "string",
+              "description": "Video file of a dynamic stimulus."
+            },
+            "duration_ms": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Duration of an auditory or dynamic stimulus."
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "What the area contains. Files are referenced by a path relative to the study JSON file or by a stable URL."
         },
         "visibility": {
           "description": "always: visible from trial/screen start. on_acquisition: hidden until opened. after_event: shown later (feedback). rule_based: governed by availability.",
@@ -1284,6 +1413,13 @@
           "minimum": 0,
           "maximum": 1
         },
+        "pupil": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Mean pupil size during the event, in the unit stated in the acquisition metadata."
+        },
         "value_raw": {
           "type": [
             "string",
@@ -1428,15 +1564,15 @@
         "response",
         "intervention",
         "feedback"
-      ]
+      ],
+      "description": "Use the most specific type that the source data support. A completed stay of gaze or cursor on an area, or one opening of an information-board box, is one aoi_visit with onset and duration; box_open and box_close are used only when openings and closings are logged separately and cannot be paired; reveal is used when content becomes visible and stays visible. A single fixation is aoi_fixation if it is assigned to an area and fixation otherwise. cursor_hover, cursor_enter_aoi and cursor_exit_aoi are used only for cursor events that are not stays on an area of the display; raw cursor and gaze positions go in samples, not in cursor_move events. choice is the final response of the trial; response is any other overt response, including an earlier choice and a confidence report."
     },
     "samples": {
-      "description": "A dense sample stream, stored column-wise inline (rows) or in an external file (source_file + source_filter). Recommended column names: timestamp_ms, step, x, y, pupil, button_state, velocity, acceleration.",
+      "description": "A dense sample stream, stored column-wise inline (rows) or in an external file (source_file + source_filter). Recommended column names: timestamp_ms, step, x, y, pupil, button_state, velocity, acceleration. Streams of positions (cursor, gaze, agent_position) declare a coordinate_space. Physiological streams and area time courses declare channels instead.",
       "type": "object",
       "required": [
         "kind",
         "time_base",
-        "coordinate_space",
         "columns"
       ],
       "oneOf": [
@@ -1457,9 +1593,11 @@
             "cursor",
             "gaze",
             "physiological",
+            "area_timecourse",
             "agent_position",
             "other"
-          ]
+          ],
+          "description": "cursor, gaze, agent_position: positions over time. physiological: pupil size, skin conductance, heart rate, EEG and similar signals. area_timecourse: time bins that state, per area, whether or how much it was looked at or hovered (e.g. binned looks to target and competitor)."
         },
         "eye": {
           "enum": [
@@ -1673,12 +1811,91 @@
             "jsonl"
           ],
           "description": "Format of source_file; inferred from the extension if omitted."
+        },
+        "channels": {
+          "type": "array",
+          "description": "One entry per signal column of a physiological stream or area time course.",
+          "items": {
+            "type": "object",
+            "required": [
+              "column"
+            ],
+            "properties": {
+              "column": {
+                "type": "string",
+                "description": "Name of the column in columns."
+              },
+              "signal": {
+                "enum": [
+                  "pupil",
+                  "eda",
+                  "ecg",
+                  "heart_rate",
+                  "respiration",
+                  "emg",
+                  "eeg",
+                  "eog",
+                  "area_indicator",
+                  "area_proportion",
+                  "other"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "area_id": {
+                "$ref": "#/$defs/nullable_id",
+                "description": "For area time courses: the area the column refers to."
+              },
+              "location": {
+                "type": "string",
+                "description": "Electrode or sensor site, e.g. Pz, left eye, non-dominant hand."
+              },
+              "reference": {
+                "type": "string",
+                "description": "Reference or baseline, e.g. linked mastoids, 200 ms pre-stimulus baseline."
+              },
+              "processing": {
+                "type": "string",
+                "description": "Filtering, artefact handling and derivation, in plain words."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "bin_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Width of a time bin, for binned streams."
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "cursor",
+                  "gaze",
+                  "agent_position"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "coordinate_space"
+            ]
+          }
+        }
+      ]
     },
     "choice": {
-      "description": "The outcome of the trial.",
+      "description": "The outcome of the trial: the final response. Earlier responses in the same trial (an initial choice before advice, a choice that is later revised) are response events in the trace.",
       "type": "object",
       "properties": {
         "option_id": {
@@ -1736,13 +1953,42 @@
             "boolean",
             "number",
             "null"
-          ]
+          ],
+          "description": "Whether the response was correct (boolean), or a graded score where higher is better. An error magnitude goes in response_error."
+        },
+        "response_error": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Signed or absolute deviation of the response from correct_response, in the unit of the response (e.g. degrees on a colour wheel)."
+        },
+        "correct_option_id": {
+          "$ref": "#/$defs/nullable_id",
+          "description": "The option that counts as correct, if the task has a correct answer."
+        },
+        "correct_response": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "description": "The correct response when it is not an option: a target value, a key, a category label."
         },
         "confidence": {
           "type": [
             "number",
             "null"
-          ]
+          ],
+          "description": "Confidence in the response, on the scale of the study."
+        },
+        "confidence_rt_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Response time of the confidence report, measured from the response."
         },
         "outcome_value": {
           "type": [
