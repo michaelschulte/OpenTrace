@@ -89,7 +89,14 @@ li { margin-bottom: .35rem; }
 
 /* ---------- front page ---------- */
 
-.hero { padding: 0 0 1rem; max-width: 44rem; }
+.hero { padding: 0 0 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+.hero > div { flex: 1 1 28rem; max-width: 44rem; }
+.countdown { flex: none; padding-top: .7rem; border-top: 2px solid var(--text); min-width: 11rem; }
+.countdown p { margin: 0; }
+.countdown .days { font-size: var(--fs-display); font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.countdown .days:has(span:empty), .countdown .days-label:empty { display: none; }
+.countdown .days-label { font-weight: 700; }
+.countdown .deadline { font-size: var(--fs-small); color: var(--muted); margin-top: .3rem; }
 .hero h1 { font-size: var(--fs-display); }
 .lede { font-size: var(--fs-large); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1.5rem 0 1rem; }
@@ -166,6 +173,20 @@ th, td { text-align: left; vertical-align: top; padding: .55rem .9rem .55rem 0; 
 th { font-weight: 600; border-bottom: 1px solid var(--text); }
 td:first-child, th:first-child { white-space: nowrap; }
 td.empty, td.empty:first-child { color: var(--muted); white-space: normal; font-weight: 400; }
+
+table.datasets td:first-child { white-space: normal; }
+table.datasets td:not(:first-child), table.datasets th:not(:first-child) { white-space: nowrap; }
+tr[hidden] { display: none; }
+td.claim a { font-weight: 700; }
+tr.claimed, tr.claimed a { color: #999; text-decoration-color: var(--rule); }
+tr.claimed td.claim { white-space: normal; }
+tr.claimed td.claim a { color: var(--muted); font-weight: 400; }
+
+.filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1.5rem; margin: 0 0 1rem; font-size: var(--fs-small); }
+.filter label { display: flex; flex-direction: column; gap: .2rem; font-weight: 700; }
+.filter select { font: inherit; font-weight: 400; color: var(--text); background: #fff; border: 1px solid var(--text); border-radius: 0; padding: .3rem .4rem; }
+.filter label.check { flex-direction: row; align-items: center; gap: .4rem; font-weight: 400; margin-bottom: .3rem; }
+.filter .shown { margin: 0 0 .3rem auto; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- code ---------- */
 

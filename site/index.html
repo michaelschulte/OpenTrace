@@ -69,6 +69,12 @@
           <a href="standard.html">Read the data standard</a>
         </p>
       </div>
+      <!-- Countdown to the contribution deadline. Change the date in data-deadline and in the text. -->
+      <aside class="countdown" data-deadline="2027-04-30" aria-label="Contribution deadline">
+        <p class="days"><span id="days-left"></span></p>
+        <p class="days-label" id="days-label"></p>
+        <p class="deadline">Contributions close on 30&nbsp;April&nbsp;2027.</p>
+      </aside>
     </section>
 
     <section id="methods">
@@ -173,6 +179,7 @@
           <li><strong>Open data</strong> under CC BY-NC-SA 4.0 once merged.</li>
           <li><strong>Embargo</strong> on analyses of the combined database until the article is released. You remain free to use your own data.</li>
           <li><strong>Contact first</strong>, so that no work is duplicated.</li>
+          <li><strong>Deadline</strong>: submissions are accepted until 30&nbsp;April&nbsp;2027.</li>
         </ul>
       </div>
       </div>
@@ -194,7 +201,7 @@
           <img src="images/dirk-wulff.jpg" alt="" width="64" height="64" loading="lazy">
           <div>
           <strong>Dirk U. Wulff</strong>
-          <span class="affil">Max Planck Institute for Human Development; Vienna University of Economics and Business</span>
+          <span class="affil">Vienna University of Economics and Business; Max Planck Institute for Human Development</span>
           <a href="https://github.com/dwulff">github.com/dwulff</a>
           </div>
         </li>
@@ -219,6 +226,20 @@
       </p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var box = document.querySelector('.countdown');
+      var d = box.dataset.deadline.split('-');
+      var deadline = new Date(+d[0], d[1] - 1, +d[2]);
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((deadline - today) / 86400000);
+      if (days < 0) { box.querySelector('.deadline').textContent = 'Contributions closed on 30 April 2027.'; return; }
+      document.getElementById('days-left').textContent = days;
+      document.getElementById('days-label').textContent = days === 1 ? 'day left to contribute' : 'days left to contribute';
+    })();
+  </script>
 
 </body>
 </html>

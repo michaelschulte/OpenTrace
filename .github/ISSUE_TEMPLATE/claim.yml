@@ -1,0 +1,43 @@
+name: Claim a dataset
+description: State that you will convert a dataset from the list of open datasets.
+title: "Claim: "
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submitting this issue marks the dataset as claimed on the project website, with your name and GitHub handle. Close the issue to release the dataset again.
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset
+      description: Title of the dataset, as on the list of open datasets.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Link to the data. Please do not change it; the website uses it to find the dataset.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Your name as it should appear on the website.
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation
+    validations:
+      required: false
+  - type: textarea
+    id: comments
+    attributes:
+      label: Comments
+      description: Optional, for example co-contributors or questions.
+    validations:
+      required: false

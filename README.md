@@ -8,6 +8,8 @@ Trace-101 collects existing process-tracing datasets (eye-tracking, mouse-tracki
 - Data standard: [`site/schema/study.schema.json`](site/schema/study.schema.json)
 - Contribution guide: https://michaelschulte.github.io/OpenTrace/contribute.html
 
+Contributions are accepted until 30 April 2027.
+
 Contributed data are licensed under CC BY-NC-SA 4.0. Code is licensed under the MIT License.
 
-The project is led by Michael Schulte-Mecklenbeck (University of Bern; Max Planck Institute for Human Development) and Dirk U. Wulff (Max Planck Institute for Human Development; Vienna University of Economics and Business).
+The project is led by Michael Schulte-Mecklenbeck (University of Bern; Max Planck Institute for Human Development) and Dirk U. Wulff (Vienna University of Economics and Business; Max Planck Institute for Human Development).
