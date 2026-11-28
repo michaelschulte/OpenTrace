@@ -176,6 +176,7 @@ td.empty, td.empty:first-child { color: var(--muted); white-space: normal; font-
 
 table.datasets td:first-child { white-space: normal; }
 table.datasets td:not(:first-child), table.datasets th:not(:first-child) { white-space: nowrap; }
+table.contributors td:nth-child(3) { white-space: normal; }
 tr[hidden] { display: none; }
 td.claim a { font-weight: 700; }
 tr.claimed, tr.claimed a { color: #999; text-decoration-color: var(--rule); }

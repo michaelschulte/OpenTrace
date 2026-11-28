@@ -32,15 +32,19 @@
     <p class="subtitle">Who is taking part in Trace-101</p>
 
     <p>
-      Contributors are listed once a maintainer has confirmed their dataset
-      proposal. Contributors whose submission is merged are co-authors of
-      the database article.
+      Everyone who has claimed one of the
+      <a href="datasets.html">open datasets</a> is listed here
+      automatically. Contributors with data of their own are added once a
+      maintainer has confirmed their proposal. Contributors whose submission
+      is merged are co-authors of the database article.
     </p>
 
     <h2 id="list">Contributors</h2>
-    <!-- One row per contributor, in alphabetical order by family name. Status is "In progress" or "Merged". -->
+    <!-- Claims are added by the script at the end of the page. Add other contributors as rows by hand:
+         <tr><td>Name</td><td>Affiliation</td><td>Dataset</td><td>In progress | Merged</td></tr>
+         and keep the "empty" row as the last row. -->
     <div class="table-scroll">
-      <table>
+      <table class="contributors">
         <thead>
           <tr><th>Name</th><th>Affiliation</th><th>Dataset</th><th>Status</th></tr>
         </thead>
@@ -73,6 +77,72 @@
       </p>
     </div>
   </footer>
+
+  <script>
+    // Adds one row per claimed dataset, read from the open GitHub issues of the repository.
+    var REPO = 'michaelschulte/OpenTrace';
+    var tbody = document.querySelector('table.contributors tbody');
+
+    function field(body, label) {
+      var m = new RegExp('### ' + label + '\\s+([^\\n]+)').exec(body || '');
+      var v = m ? m[1].trim() : '';
+      return v === '_No response_' ? '' : v;
+    }
+    function cell(row, text, href) {
+      var td = document.createElement('td');
+      if (href) { var a = document.createElement('a'); a.href = href; a.textContent = text; td.appendChild(a); }
+      else td.textContent = text;
+      row.appendChild(td);
+      return td;
+    }
+
+    // A claim is an open issue with the label "claim" or a title starting with "Claim".
+    // The earliest issue for a dataset counts.
+    function listClaims(issues) {
+      var seen = {}, claims = [];
+      issues.sort(function (a, b) { return a.number - b.number; }).forEach(function (issue) {
+        if (issue.pull_request) return;
+        var labelled = (issue.labels || []).some(function (l) { return l.name === 'claim'; });
+        if (!labelled && !/^claim\b/i.test(issue.title)) return;
+        var m = /https:\/\/osf\.io\/([a-z0-9]+)\/?/i.exec(issue.body || '');
+        if (!m || seen[m[1].toLowerCase()]) return;
+        seen[m[1].toLowerCase()] = true;
+        claims.push({
+          name: field(issue.body, 'Name') || issue.user.login, login: issue.user.login,
+          affiliation: field(issue.body, 'Affiliation'),
+          dataset: field(issue.body, 'Dataset') || issue.title.replace(/^claim:?\s*/i, ''),
+          link: 'https://osf.io/' + m[1].toLowerCase() + '/', issue: issue.html_url
+        });
+      });
+      if (!claims.length) return;
+      claims.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      var empty = tbody.querySelector('td.empty');
+      if (empty) empty.parentNode.remove();
+      claims.forEach(function (c) {
+        var row = document.createElement('tr');
+        var name = cell(row, c.name + ' ');
+        var h = document.createElement('a');
+        h.href = 'https://github.com/' + encodeURIComponent(c.login);
+        h.textContent = '@' + c.login;
+        name.appendChild(h);
+        cell(row, c.affiliation);
+        cell(row, c.dataset, c.link);
+        cell(row, 'Claimed', c.issue);
+        tbody.appendChild(row);
+      });
+    }
+
+    function loadClaims(page, all) {
+      fetch('https://api.github.com/repos/' + REPO + '/issues?state=open&per_page=100&page=' + page)
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (list) {
+          all = all.concat(list);
+          if (list.length === 100 && page < 10) loadClaims(page + 1, all); else listClaims(all);
+        })
+        .catch(function () { listClaims(all); });
+    }
+    loadClaims(1, []);
+  </script>
 
 </body>
 </html>

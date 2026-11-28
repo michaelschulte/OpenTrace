@@ -94,7 +94,7 @@
       "properties": {
         "study_id": {
           "$ref": "#/$defs/id",
-          "description": "Stable ID, authorYEAR_shorttitle."
+          "description": "Stable ID, authorYEAR_keyword, identical to the name of the study folder."
         },
         "title": {
           "type": "string"

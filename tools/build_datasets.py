@@ -8,8 +8,8 @@ from urllib.parse import urlencode
 NEW_ISSUE = "https://github.com/michaelschulte/OpenTrace/issues/new?"
 
 METHODS = [("eye_tracking", "Eye-tracking"), ("mouse_tracking", "Mouse-tracking"),
-           ("information_board", "Information board"), ("verbal_protocol", "Verbal protocol"),
-           ("physiological", "Physiological"), ("response_time", "Response times")]
+           ("information_board", "Information boards"), ("verbal_protocol", "Verbal protocols"),
+           ("physiological", "Physiological measures"), ("response_time", "Response times")]
 TASKS = {"preferential": "Preferential choice", "judgment_estimation": "Judgment",
          "social_strategic": "Social and strategic", "perceptual": "Perceptual",
          "categorisation": "Categorisation", "memory": "Memory",
