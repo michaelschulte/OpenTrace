@@ -29,7 +29,7 @@
   <main id="main" class="wrap doc">
 
     <h1>Data standard</h1>
-    <p class="subtitle">Schema version 0.3.0 (draft)</p>
+    <p class="subtitle">Schema version 0.4.1</p>
 
     <p>
       Each study is stored as one JSON document. The structure is the same for
@@ -41,7 +41,7 @@
     <p>
       The formal definition is the
       <a href="schema/study.schema.json">JSON Schema file</a>
-      (JSON Schema, draft 2020-12). The standard is a draft and may change.
+      (JSON Schema, draft 2020-12).
       Each study document records the schema version it was written for.
       Comments are welcome as
       <a href="https://github.com/michaelschulte/OpenTrace/issues">GitHub issues</a>.
@@ -85,12 +85,16 @@
             <td>How the task was laid out: for example an option-by-attribute grid, a set of options, a payoff matrix, or a sequence of sampled outcomes.</td>
           </tr>
           <tr>
+            <td><code>time_zero</code></td>
+            <td>What time 0 means in every trial, and whether this is documented by the source or assumed by the converter.</td>
+          </tr>
+          <tr>
             <td><code>citation</code></td>
             <td>The reference of the study, or a description if it is unpublished.</td>
           </tr>
           <tr>
-            <td><code>license</code><br><code>sharing_status</code><br><code>ethics_statement</code></td>
-            <td>The terms under which the data are shared and the ethical basis for sharing them.</td>
+            <td><code>license</code><br><code>source_license</code><br><code>ethics_statement</code></td>
+            <td>The licence of the converted data, the licence of the raw data as stated at their source, and what the original study reports about ethics approval and consent. Unknown values are <code>null</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -113,7 +117,7 @@
           </tr>
           <tr>
             <td><code>trace</code></td>
-            <td>What the participant did: an ordered list of events, such as fixations, box openings, cursor movements, and utterances. Each event refers to an area of the display.</td>
+            <td>What the participant did: an ordered list of events, such as fixations, box openings, and utterances. Each event refers to an area of the display. The trace contains only events that the source data record for the single trial, and one <code>choice</code> event for the final response.</td>
           </tr>
           <tr>
             <td><code>samples</code></td>
@@ -121,11 +125,11 @@
           </tr>
           <tr>
             <td><code>process_summary</code></td>
-            <td>Trial-level process measures: measures for the whole trial, such as the maximum deviation of a cursor trajectory, and measures per area, such as dwell time, number of fixations, and time to first fixation. This is the only process information for datasets that were published in aggregated form.</td>
+            <td>Trial-level process measures as provided by the source: measures for the whole trial, such as the maximum deviation of a cursor trajectory, and measures per area, such as dwell time, number of fixations, and time to first fixation. This is the only process information for datasets that were published in aggregated form.</td>
           </tr>
           <tr>
             <td><code>choice</code></td>
-            <td>The outcome: the chosen option or other response, the response time and its definition, the correct response and accuracy where the task has a correct answer, confidence, and payoff. If a trial has several responses, this is the final one; earlier responses are events in the trace.</td>
+            <td>The outcome: the chosen option or other response as recorded, the response time and its definition, the correct response and accuracy where the task has a correct answer, confidence, and payoff. If a trial has several responses, this is the last one in time; earlier responses are events in the trace.</td>
           </tr>
         </tbody>
       </table>
@@ -155,43 +159,127 @@
             <td>Only when openings and closings were logged separately and cannot be paired into visits.</td>
           </tr>
           <tr>
+            <td><code>pupil_summary</code></td>
+            <td>A summary of the pupil signal over one window, when the source provides window summaries and no samples.</td>
+          </tr>
+          <tr>
             <td><code>stimulus_onset</code><br><code>feedback</code></td>
-            <td>What the experiment did: a stimulus appeared or started playing, or feedback was given.</td>
+            <td>What the experiment did: a stimulus appeared or started playing, or feedback was given. Only when the source logs the time for the single trial.</td>
           </tr>
           <tr>
             <td><code>choice</code><br><code>response</code></td>
-            <td><code>choice</code> is the final response of the trial. <code>response</code> is any other response, such as an initial choice or a confidence report.</td>
+            <td><code>choice</code> is the final response of the trial; every trial with a response has exactly one. <code>response</code> is any other response, such as an initial choice, a rating before the final response, or a confidence report.</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p>
       Raw cursor and gaze positions are stored in <code>samples</code>, not
-      as events. The schema file lists all event types.
+      as events. The schema file defines all 28 event types.
     </p>
+
+    <h2 id="rules">Conversion rules</h2>
+    <p>
+      Two people who convert the same dataset should arrive at the same
+      document. These rules settle the decisions that are otherwise left to
+      the converter. The schema file states them at the fields concerned.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>What is a trial?</td>
+            <td>What the source data and the article count as one trial. Rows that are parts of a trial (analysis windows, fixations) are merged into it. A trial with several stages or responses stays one trial.</td>
+          </tr>
+          <tr>
+            <td>What is time zero?</td>
+            <td>The point from which the source data measure time within a trial. Recorded times are not shifted by nominal durations. <code>time_zero</code> is always stated, with <code>time_zero_basis</code> set to <code>documented</code> or <code>assumed</code>.</td>
+          </tr>
+          <tr>
+            <td>Events the data do not contain</td>
+            <td>Are not added. The planned sequence of screens, with nominal durations, is described in <code>display.screens</code>. The one exception is the <code>choice</code> event.</td>
+          </tr>
+          <tr>
+            <td>Rows and events</td>
+            <td>One row of process data in the source becomes one event. A row that logs a click on a response button is one <code>choice</code> or <code>response</code> event; it is not split into a visit and a response.</td>
+          </tr>
+          <tr>
+            <td>Which response is the choice?</td>
+            <td>The last response of the trial in time. A trial without a response has <code>response_type</code> <code>none</code> and no <code>choice</code> event; if the source does not show whether a response was given, it is <code>unknown</code>.</td>
+          </tr>
+          <tr>
+            <td>Raw or recoded response?</td>
+            <td><code>choice.response</code> holds the response as recorded. <code>option_id</code> is filled only when the response selects one of the options; ratings, prices, and estimates have none, and the statements at the ends of a rating scale are not options.</td>
+          </tr>
+          <tr>
+            <td>Design variables</td>
+            <td>Every design variable is in <code>factors</code>, between-subject variables included. Counterbalanced positions, variables computed from other factors, and groups defined from the participants' own responses are not factors. <code>condition</code> is filled only when the source has a column that labels the design cell.</td>
+          </tr>
+          <tr>
+            <td>Names</td>
+            <td>Names of factors, levels, areas, options, attributes, and measures are taken from the source data or its codebook, in lower case, wherever they can be understood. Only otherwise the converter chooses a name, and the README lists the mapping.</td>
+          </tr>
+          <tr>
+            <td>Identifiers</td>
+            <td>Participants are <code>P001</code>, <code>P002</code>, … in source order; the source ID is kept in <code>source_participant_id</code> if it does not identify the person. Trials are <code>T001</code>, <code>T002</code>, … per participant, with the same number of digits throughout the study. No identifier, column name, or file name reveals the correct answer or the response.</td>
+          </tr>
+          <tr>
+            <td>Text and positions</td>
+            <td>Display text is given verbatim or not at all; a description can be given in its place. Positions are given only where the source documents them. Probabilities are stored as proportions between 0 and 1.</td>
+          </tr>
+          <tr>
+            <td>Exclusions</td>
+            <td>Only exclusions that the authors document are flagged. A trial excluded from all analyses is invalid; a trial excluded from some analyses stays valid and lists them in <code>analysis_exclusions</code>. The absence of a trial or participant from one of several source files is not an exclusion.</td>
+          </tr>
+          <tr>
+            <td>Summary measures of the source</td>
+            <td>Are stored unchanged in <code>process_summary</code>, also when they disagree with the trace. Converters do not add measures of their own where a trace exists.</td>
+          </tr>
+          <tr>
+            <td>Contradicting source files</td>
+            <td>Follow the authors' analysis script if it shows how they resolved the conflict. Otherwise keep the value of the file closest to the recording, or <code>null</code> if it cannot be decided. If the keys that link two files are inconsistent but the records match unambiguously by content, link them by content. Describe each case in the <code>note</code> of the trial or participant; a problem that affects most trials is described once for the study.</td>
+          </tr>
+          <tr>
+            <td>Methods</td>
+            <td><code>methods</code> lists the methods whose data are in the document, not those that were recorded and not shared. <code>response_time</code> is listed whenever the document contains response times.</td>
+          </tr>
+          <tr>
+            <td>Inferred values</td>
+            <td>Anything the converter inferred is marked <code>converter_inferred</code> or explained in a <code>note</code>.</td>
+          </tr>
+          <tr>
+            <td>Layouts and optional fields</td>
+            <td>A layout is used whenever two or more trials share the same areas. Fields that do not apply are omitted; <code>null</code> means that a value exists but is unknown.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2 id="example">Example</h2>
     <p>One Mouselab trial (Johnson et al., 2008), abbreviated.</p>
 <pre><code>{
-  "trial_id": "T001", "trial_order": 1, "timing": "timestamped",
+  "trial_id": "T001", "trial_order": 1, "trial_order_basis": "presentation",
   "display": {
     "task": "Choose the gamble you prefer.",
     "options": [
-      { "option_id": "A", "description": "6000 with p = .2, otherwise 3000" },
-      { "option_id": "B", "description": "4000 with p = .5, otherwise 1200" } ],
+      { "option_id": "a", "description": "6000 with p = .2, otherwise 3000" },
+      { "option_id": "b", "description": "4000 with p = .5, otherwise 1200" } ],
     "areas": [
-      { "area_id": "A.outcome.1", "role": "cell", "option_id": "A",
-        "attribute_id": "outcome", "content": { "text": "6000" },
+      { "area_id": "a.outcome_1", "role": "cell", "option_id": "a",
+        "attribute_id": "outcome_1", "content": { "text": "6000" },
         "visibility": "on_acquisition" } ]
   },
   "trace": [
     { "event_index": 1, "event_type": "aoi_visit", "onset_ms": 5270,
-      "duration_ms": 60, "area_id": "A.outcome.1", "value_raw": "6000" },
+      "duration_ms": 60, "area_id": "a.outcome_1", "value_raw": "6000" },
     ... 26 further box visits ...
     { "event_index": 28, "event_type": "choice", "onset_ms": 36690,
-      "option_id": "B" }
+      "option_id": "b" }
   ],
-  "choice": { "option_id": "B", "rt_ms": 36690,
+  "choice": { "option_id": "b", "response": "B", "rt_ms": 36690,
               "rt_definition": "first click on a choice button" }
 }</code></pre>
 
@@ -209,7 +297,12 @@ study = json.load(open("processed_data/study.json"))
 
 for error in Draft202012Validator(schema).iter_errors(study):
     print(list(error.path), error.message)</code></pre>
-    <p>The file is valid if nothing is printed.</p>
+    <p>
+      The file is valid if nothing is printed. The tool
+      <code>tools/check_study.py</code> in the repository runs this
+      validation together with the other checks of the
+      <a href="contribute.html#procedure">contribution guide</a>.
+    </p>
 
     <h2 id="principles">Design principles</h2>
     <ul>
@@ -227,7 +320,7 @@ for error in Draft202012Validator(schema).iter_errors(study):
         Data: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·
         Code: MIT License ·
         <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a> ·
-        © 2026 Michael Schulte-Mecklenbeck
+        © 2026 Michael Schulte-Mecklenbeck and Dirk U. Wulff
       </p>
     </div>
   </footer>

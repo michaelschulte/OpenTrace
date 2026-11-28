@@ -1,0 +1,62 @@
+name: Announce a dataset
+description: Announce a dataset that you want to contribute and that is not on the list of open datasets.
+title: "Dataset: "
+labels: ["dataset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for your own data or for a dataset that is not on the [list of open datasets](https://michaelschulte.github.io/OpenTrace/datasets.html). To convert a dataset from the list, use the Claim link in its row.
+  - type: input
+    id: study
+    attributes:
+      label: Study
+      description: Reference of the article, or a short description if the study is unpublished.
+    validations:
+      required: true
+  - type: dropdown
+    id: methods
+    attributes:
+      label: Methods
+      multiple: true
+      options:
+        - Eye-tracking
+        - Mouse-tracking
+        - Information board
+        - Verbal protocol
+        - Physiological measures
+        - Response times
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where are the raw data?
+      description: Link to the repository (OSF, Zenodo, ...), or "not yet public".
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence of the raw data
+      description: For example CC BY 4.0, "own data", or "none stated".
+  - type: input
+    id: size
+    attributes:
+      label: Approximate size of the raw data
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: As it should appear in the list of contributors.
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation
+  - type: textarea
+    id: comments
+    attributes:
+      label: Comments
+      description: For example variables that the data standard may not cover.

@@ -35,7 +35,8 @@
       You do not need data of your own to contribute. The datasets listed
       here are publicly available and have not yet been converted. Whoever
       converts one becomes a co-author of the database article, under the
-      same <a href="index.html#terms">terms</a> as any other contributor.
+      same <a href="index.html#terms">terms</a> as any other contributor,
+      once the converted dataset has been <a href="contribute.html#acceptance">accepted</a>.
     </p>
 
     <h2 id="list">List</h2>
@@ -77,7 +78,7 @@
           <option value="ask">Ask authors</option>
         </select>
       </label>
-      <label class="check"><input type="checkbox" id="f-open"> Hide claimed</label>
+      <label class="check"><input type="checkbox" id="f-open"> Open only</label>
       <p class="shown"><span id="shown">537</span> datasets</p>
     </form>
     <!-- The rows are generated: python3 tools/build_datasets.py path/to/final_include.csv -->
@@ -634,7 +635,7 @@
     <ol>
       <li>Click <strong>Claim</strong> in the row of the dataset. This opens a GitHub issue with the dataset filled in. A GitHub account is required.</li>
       <li>Add your name and submit the issue. The row then shows your name and GitHub handle, and the dataset is marked as claimed.</li>
-      <li>If the licence column says "Ask authors", obtain the authors' agreement to CC BY-NC-SA 4.0.</li>
+      <li>If the licence column says "Ask authors", obtain the authors' agreement (see <a href="#licences">licences</a>).</li>
       <li>Follow the <a href="contribute.html">contribution guide</a> and submit by 30&nbsp;April&nbsp;2027.</li>
     </ol>
     <p>
@@ -642,6 +643,11 @@
       close the issue on GitHub. Only the person who claimed the dataset and
       the maintainers can close it. The dataset is open again as soon as the
       issue is closed.
+    </p>
+    <p>
+      When a converted dataset has been accepted, the maintainers close the
+      issue with the label "included". The row then shows
+      <strong>Included</strong> with the name of the contributor.
     </p>
 
     <h3 id="licences">Licences</h3>
@@ -652,7 +658,7 @@
     </p>
     <ul>
       <li><strong>Compatible</strong>: the dataset has a licence that allows publication under CC BY-NC-SA 4.0, for example CC BY 4.0 or CC0. No permission is needed. Cite the original authors as their licence requires.</li>
-      <li><strong>Ask authors</strong>: the dataset states no licence, or a licence that does not allow republication under other terms. Write to the authors and ask them to agree to publication under CC BY-NC-SA 4.0. Start converting only after they have agreed, and note their agreement in your pull request.</li>
+      <li><strong>Ask authors</strong>: the dataset states no licence, or a licence that does not allow republication under other terms. Write to the authors and ask them to agree to two things: that the converted data are published under CC BY-NC-SA 4.0, and that a copy of the raw data is stored with them on Zenodo. If they agree only to the first, the raw data stay where they are and are linked. Start converting only after they have agreed. Their written agreement is published with the converted data (see <a href="contribute.html#permission">agreement of the authors</a>).</li>
     </ul>
     <p>
       The licence column is the result of an automated check. Confirm the
@@ -677,13 +683,13 @@
         Data: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·
         Code: MIT License ·
         <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a> ·
-        © 2026 Michael Schulte-Mecklenbeck
+        © 2026 Michael Schulte-Mecklenbeck and Dirk U. Wulff
       </p>
     </div>
   </footer>
 
   <script>
-    // Filters, and claims read from the open GitHub issues of the repository.
+    // Filters, and claims and included datasets read from the GitHub issues of the repository.
     var REPO = 'michaelschulte/OpenTrace';
     var rows = document.querySelectorAll('table.datasets tbody tr');
     var fm = document.getElementById('f-method'), ft = document.getElementById('f-task'),
@@ -709,15 +715,25 @@
       return m ? m[1].toLowerCase() : null;
     }
 
-    // A claim is an open issue with the label "claim" or a title starting with "Claim".
-    // The earliest issue for a dataset counts.
+    function hasLabel(issue, name) {
+      return (issue.labels || []).some(function (l) { return l.name === name; });
+    }
+    // Included: a closed issue with the label "included". Claimed: an open issue with the
+    // label "claim" or a title starting with "Claim". Included issues come first, then the
+    // earliest claim counts.
+    function relevant(issues) {
+      return issues.filter(function (issue) {
+        if (issue.pull_request) return false;
+        issue.included = issue.state === 'closed' && hasLabel(issue, 'included');
+        return issue.included ||
+               (issue.state !== 'closed' && (hasLabel(issue, 'claim') || /^claim\b/i.test(issue.title)));
+      }).sort(function (a, b) { return (b.included - a.included) || (a.number - b.number); });
+    }
+
     function markClaims(issues) {
       var byId = {};
       rows.forEach(function (r) { byId[osfId(r.querySelector('a').href)] = r; });
-      issues.sort(function (a, b) { return a.number - b.number; }).forEach(function (issue) {
-        if (issue.pull_request) return;
-        var labelled = (issue.labels || []).some(function (l) { return l.name === 'claim'; });
-        if (!labelled && !/^claim\b/i.test(issue.title)) return;
+      relevant(issues).forEach(function (issue) {
         var row = byId[osfId(issue.body)];
         if (!row || row.classList.contains('claimed')) return;
         var name = /### Name\s+([^\n]+)/.exec(issue.body || '');
@@ -727,27 +743,37 @@
         var cell = row.querySelector('.claim');
         cell.textContent = '';
         cell.appendChild(a);
-        var rel = document.createElement('a');
-        rel.href = issue.html_url;
-        rel.className = 'release';
-        rel.textContent = 'Release';
-        rel.title = 'Close the issue to release the dataset';
-        cell.appendChild(rel);
+        var state;
+        if (issue.included) {
+          state = document.createElement('span');
+          state.textContent = 'Included';
+          row.classList.add('included');
+        } else {
+          state = document.createElement('a');
+          state.href = issue.html_url;
+          state.textContent = 'Release';
+          state.title = 'Close the issue to release the dataset';
+        }
+        state.className = 'release';
+        cell.appendChild(state);
         row.classList.add('claimed');
       });
       applyFilter();
     }
 
-    function loadClaims(page, all) {
-      fetch('https://api.github.com/repos/' + REPO + '/issues?state=open&per_page=100&page=' + page)
+    // Open issues, and closed issues with the label "included".
+    function loadIssues(query, page, all, done) {
+      fetch('https://api.github.com/repos/' + REPO + '/issues?' + query + '&per_page=100&page=' + page)
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (list) {
           all = all.concat(list);
-          if (list.length === 100 && page < 10) loadClaims(page + 1, all); else markClaims(all);
+          if (list.length === 100 && page < 10) loadIssues(query, page + 1, all, done); else done(all);
         })
-        .catch(function () { markClaims(all); });
+        .catch(function () { done(all); });
     }
-    loadClaims(1, []);
+    loadIssues('state=open', 1, [], function (open) {
+      loadIssues('state=closed&labels=included', 1, open, markClaims);
+    });
   </script>
 
 </body>

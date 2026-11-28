@@ -47,3 +47,12 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Study folders: only README.md and sample.json are committed.
+# Data and scripts go into the Zenodo record of the study (see the contribution guide).
+studies/*/*
+!studies/*/README.md
+!studies/*/sample.json
+
+# Local working notes for agents; not published
+CLAUDE.md

@@ -34,15 +34,16 @@
     <p>
       Everyone who has claimed one of the
       <a href="datasets.html">open datasets</a> is listed here
-      automatically. Contributors with data of their own are added once a
-      maintainer has confirmed their proposal. Contributors whose submission
-      is merged are co-authors of the database article.
+      automatically, with the status "Claimed". When a converted dataset
+      has been accepted, the status changes to "Included"; this applies to
+      contributors' own data as well. Everyone who adds a dataset, whether
+      claimed from the list or their own, is a co-author of the database
+      article.
     </p>
 
     <h2 id="list">Contributors</h2>
-    <!-- Claims are added by the script at the end of the page. Add other contributors as rows by hand:
-         <tr><td>Name</td><td>Affiliation</td><td>Dataset</td><td>In progress | Merged</td></tr>
-         and keep the "empty" row as the last row. -->
+    <!-- Rows are added by the script at the end of the page, from the GitHub issues:
+         open claims ("Claimed") and closed issues with the label "included" ("Included"). -->
     <div class="table-scroll">
       <table class="contributors">
         <thead>
@@ -73,13 +74,13 @@
         Data: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·
         Code: MIT License ·
         <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a> ·
-        © 2026 Michael Schulte-Mecklenbeck
+        © 2026 Michael Schulte-Mecklenbeck and Dirk U. Wulff
       </p>
     </div>
   </footer>
 
   <script>
-    // Adds one row per claimed dataset, read from the open GitHub issues of the repository.
+    // Adds one row per claimed or included dataset, read from the GitHub issues of the repository.
     var REPO = 'michaelschulte/OpenTrace';
     var tbody = document.querySelector('table.contributors tbody');
 
@@ -96,26 +97,39 @@
       return td;
     }
 
-    // A claim is an open issue with the label "claim" or a title starting with "Claim".
-    // The earliest issue for a dataset counts.
+    function hasLabel(issue, name) {
+      return (issue.labels || []).some(function (l) { return l.name === name; });
+    }
+    // Included: a closed issue with the label "included". Claimed: an open issue with the
+    // label "claim" or a title starting with "Claim". Included issues come first, then the
+    // earliest claim counts.
+    function relevant(issues) {
+      return issues.filter(function (issue) {
+        if (issue.pull_request) return false;
+        issue.included = issue.state === 'closed' && hasLabel(issue, 'included');
+        return issue.included ||
+               (issue.state !== 'closed' && (hasLabel(issue, 'claim') || /^claim\b/i.test(issue.title)));
+      }).sort(function (a, b) { return (b.included - a.included) || (a.number - b.number); });
+    }
+
     function listClaims(issues) {
       var seen = {}, claims = [];
-      issues.sort(function (a, b) { return a.number - b.number; }).forEach(function (issue) {
-        if (issue.pull_request) return;
-        var labelled = (issue.labels || []).some(function (l) { return l.name === 'claim'; });
-        if (!labelled && !/^claim\b/i.test(issue.title)) return;
+      relevant(issues).forEach(function (issue) {
         var m = /https:\/\/osf\.io\/([a-z0-9]+)\/?/i.exec(issue.body || '');
-        if (!m || seen[m[1].toLowerCase()]) return;
-        seen[m[1].toLowerCase()] = true;
+        var key = m ? m[1].toLowerCase() : (issue.included ? '#' + issue.number : null);
+        if (!key || seen[key]) return;
+        seen[key] = true;
         claims.push({
           name: field(issue.body, 'Name') || issue.user.login, login: issue.user.login,
           affiliation: field(issue.body, 'Affiliation'),
-          dataset: field(issue.body, 'Dataset') || issue.title.replace(/^claim:?\s*/i, ''),
-          link: 'https://osf.io/' + m[1].toLowerCase() + '/', issue: issue.html_url
+          dataset: field(issue.body, 'Dataset') || field(issue.body, 'Study') ||
+                   issue.title.replace(/^(claim|dataset):?\s*/i, ''),
+          link: m ? 'https://osf.io/' + m[1].toLowerCase() + '/' : null,
+          status: issue.included ? 'Included' : 'Claimed', issue: issue.html_url
         });
       });
       if (!claims.length) return;
-      claims.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      claims.sort(function (a, b) { return a.name.localeCompare(b.name) || a.dataset.localeCompare(b.dataset); });
       var empty = tbody.querySelector('td.empty');
       if (empty) empty.parentNode.remove();
       claims.forEach(function (c) {
@@ -127,21 +141,24 @@
         name.appendChild(h);
         cell(row, c.affiliation);
         cell(row, c.dataset, c.link);
-        cell(row, 'Claimed', c.issue);
+        cell(row, c.status, c.issue);
         tbody.appendChild(row);
       });
     }
 
-    function loadClaims(page, all) {
-      fetch('https://api.github.com/repos/' + REPO + '/issues?state=open&per_page=100&page=' + page)
+    // Open issues, and closed issues with the label "included".
+    function loadIssues(query, page, all, done) {
+      fetch('https://api.github.com/repos/' + REPO + '/issues?' + query + '&per_page=100&page=' + page)
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (list) {
           all = all.concat(list);
-          if (list.length === 100 && page < 10) loadClaims(page + 1, all); else listClaims(all);
+          if (list.length === 100 && page < 10) loadIssues(query, page + 1, all, done); else done(all);
         })
-        .catch(function () { listClaims(all); });
+        .catch(function () { done(all); });
     }
-    loadClaims(1, []);
+    loadIssues('state=open', 1, [], function (open) {
+      loadIssues('state=closed&labels=included', 1, open, listClaims);
+    });
   </script>
 
 </body>

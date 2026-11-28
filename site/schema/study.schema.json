@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openprocess.org/schemas/study.schema.json",
   "title": "Trace-101 study object",
-  "description": "One JSON document per study (schema 0.3.0-draft). Holds study information plus every participant, session and trial, with what the participant saw (display), what they did (trace, samples) and the outcome (choice). Field names follow TRACE_STANDARD_DRAFT.md (0.4.0-draft) so JSON and the CSV core tables map one to one. Timestamps are trial-relative milliseconds; IDs are strings; participant IDs are pseudonymous. Unknown is written as null, never as a made-up value: absence and ignorance are different states.",
+  "description": "One JSON document per study (schema 0.4.1). It holds the study information and every participant, session and trial, with what the participant saw (display), what the participant did (trace, samples) and the outcome (choice). General rules. (1) Times are in milliseconds relative to the time zero of the trial. (2) IDs are strings; see the conventions at study_id, participant_id, trial_id, area_id and option_id. (3) Unknown is written as null, never as an assumed value. A field that does not apply to a study is omitted, not written as null. The flags is_excluded and is_invalid_trial are always written. (4) The document contains what the source data record: converters do not add events, positions, texts or values that are only implied by the design, except where a field says so. (5) A value that the converter inferred is marked with provenance converter_inferred or explained in a note field. (6) Naming. Names of factors, levels, areas, options, attributes and measures are taken from the source data or its codebook, in lower case with other characters replaced by underscores, whenever the source name can be understood on its own or is explained there. Only otherwise the converter chooses a descriptive name, and the README lists the mapping. A source name that reveals the correct answer or the response is always replaced. (7) One row of process data in the source becomes one event (or one sample row). Rows are not split into several events, and several rows are not merged into one. (8) Contradictions. A rule stated at a field takes precedence over this rule. When source files or documentation contradict each other, follow the authors' own analysis script if it shows how they resolved it; otherwise keep the value of the file closest to the recording, or null if it cannot be decided. If the keys that link two files are inconsistent but the records match unambiguously by their content, link them by content; if the match is not unique, do not link them. A derived variable of the source that disagrees with its raw values is kept unchanged. Describe every such case in the note of the trial or participant; a problem that affects most trials is described once in study_info.note and the README instead. (9) Columns of the source that are exact recodings of other columns may be left out; the README lists them. All other variables are converted or kept in source.",
   "type": "object",
   "required": [
     "schema_version",
@@ -13,8 +13,9 @@
   "properties": {
     "schema_version": {
       "type": "string",
+      "description": "Version of this schema that the document was written for.",
       "examples": [
-        "0.3.0-draft"
+        "0.4.1"
       ]
     },
     "study_info": {
@@ -47,7 +48,7 @@
       "minLength": 1
     },
     "timing": {
-      "description": "What the event times mean. timestamped: onsets measured. duration_only: only durations and order known (onsets, if present, are imputed and flagged). sequence_only: only order known. none: not even reliable order.",
+      "description": "What the times of the process data mean (trace events other than the choice, and sample streams). timestamped: onsets are measured. duration_only: durations and order are known, onsets are not (onsets, if given, are imputed and flagged). sequence_only: only the order is known. none: not even the order is reliable. For a trial without process events and samples: timestamped if the response time is measured, otherwise none.",
       "enum": [
         "timestamped",
         "duration_only",
@@ -88,37 +89,49 @@
         "task_structure",
         "methods",
         "license",
+        "source_license",
         "sharing_status",
-        "ethics_statement"
+        "ethics_statement",
+        "time_zero"
       ],
       "properties": {
         "study_id": {
           "$ref": "#/$defs/id",
-          "description": "Stable ID, authorYEAR_keyword, identical to the name of the study folder."
+          "description": "Stable ID of the form authorYEAR_keyword, identical to the name of the study folder: family name of the first author, year of publication of the article in citation (year of data collection if unpublished), and one keyword: the name of the task or paradigm as the authors call it, written as one lower-case word without underscores (taxevasion, contextualcueing), not the method or tool. Example: smith2020_gambles. Propose the ID in the issue of the dataset; the maintainers confirm it.",
+          "pattern": "^[a-z][a-z0-9]*[0-9]{4}[a-z]?_[a-z0-9]+$"
         },
         "title": {
-          "type": "string"
+          "type": "string",
+          "description": "Title of the original article or study."
         },
         "citation": {
-          "type": "string"
+          "type": "string",
+          "description": "Full reference of the original study: the journal article if there is one, also when only the preprint could be read (say so in the README); otherwise the preprint; otherwise authors, year and title."
         },
         "doi_or_url": {
-          "type": "string"
+          "type": "string",
+          "description": "DOI or URL of the publication in citation."
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "description": "Two to four sentences on what participants did and what was recorded."
         },
         "task_domain": {
           "type": "string",
-          "description": "Task domain: the kind of task the participants performed. Use one of the example values where it applies; otherwise a short lower-case label.",
+          "description": "The kind of decision the participants made. Name the decision problem, not the cover story or the method: a tax-evasion gamble is risky_choice. Use one of the example values where it applies; otherwise a short lower-case label. For a study with several tasks, name the task that the process data were recorded for.",
           "examples": [
             "risky_choice",
-            "consumer_choice",
-            "moral_judgment",
             "intertemporal_choice",
+            "consumer_choice",
+            "valuation",
             "strategic_game",
+            "moral_judgment",
+            "social_judgment",
             "perceptual_choice",
+            "visual_search",
             "categorization",
+            "recognition_memory",
+            "language_comprehension",
             "learning",
             "bandit",
             "planning",
@@ -137,42 +150,56 @@
             "network",
             "sampling",
             "other"
-          ]
+          ],
+          "description": "How the display of a trial is organised, whether or not the trial has options. grid: a table or board of boxes with single values: options described on the same attributes, or the parameters of one decision problem. option_set: one or more items shown as wholes (pictures, gambles, statements) to choose among, or a single item to rate or price. payoff_matrix: outcomes depend on the choices of two or more players. perceptual: a stimulus is judged on a perceptual property, or searched for a target. categorization: a stimulus is assigned to one of a fixed set of categories. sequence_tree: information is revealed along paths of a tree or in a fixed sequence of stages. network: information units are linked in a graph that is not a tree. sampling: the participant draws outcomes from options before or while choosing. other: none of these."
         },
         "methods": {
           "type": "array",
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/method"
-          }
+          },
+          "description": "The methods whose process data are contained in this document. A method that was used in the study but whose data are not shared is not listed; describe it in acquisition under not_shared. List response_time whenever the document contains a response time per trial."
         },
         "source_tool": {
-          "description": "The specific tool or device used to record the process data, for example MouselabWEB, a decision moving window, or an eye-tracker model.",
+          "description": "The tool or device that recorded the process data, for example MouselabWEB or an eye-tracker model. Presentation and preprocessing software belong in acquisition. Omit if not reported.",
           "type": "string"
         },
         "n_participants": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Number of participants in this document, including excluded ones."
         },
         "n_trials": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Number of trials in this document across all participants, including invalid ones."
         },
         "license": {
-          "type": "string"
+          "type": "string",
+          "description": "Licence of the converted data in this document. For Trace-101: CC-BY-NC-SA-4.0.",
+          "examples": [
+            "CC-BY-NC-SA-4.0"
+          ]
         },
         "sharing_status": {
           "enum": [
             "public",
             "private_archived",
             "on_request"
-          ]
+          ],
+          "description": "Accessibility of the raw data, independent of their licence. public: anyone can download them. on_request: available from the authors on request. private_archived: archived, not accessible."
         },
         "ethics_statement": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What the original study reports about ethics approval and consent, in one or two sentences. null if the study reports nothing."
         },
         "contact": {
-          "type": "string"
+          "type": "string",
+          "description": "Corresponding author of the original study."
         },
         "timing": {
           "$ref": "#/$defs/timing",
@@ -180,17 +207,22 @@
         },
         "time_zero": {
           "type": "string",
-          "description": "What onset_ms = 0 means, if not the onset of the main decision screen."
+          "description": "What onset_ms = 0 means in every trial. Always state it. Time zero is the point from which the source data measure time within a trial, usually the onset of the display on which the process data are recorded. Recorded times are not shifted by assumed or nominal durations to move time zero. If the source does not document its reference point, state the most plausible one and set time_zero_basis to assumed."
         },
         "acquisition": {
-          "description": "Per-method acquisition metadata (TRACE_STANDARD_DRAFT.md section 10), keyed by method, plus granularity. Participant- or session-level acquisition overrides it.",
           "type": "object",
+          "description": "How the process data were recorded and prepared. One object per method (keys are method names), plus the keys below. A method that is not in methods may have an object only to carry not_shared. Participant- and session-level acquisition override it. Recommended keys inside a method object: device, software, sampling_rate_hz, eye (left, right, both, dominant), calibration, pupil_unit, aoi_definition (how areas were defined, and by whom), min_duration_ms (shortest acquisition or fixation kept by the source), preprocessing (filtering, binning, smoothing, in plain words), not_shared (process data that were recorded but are not in the source files).",
           "properties": {
             "granularity": {
               "enum": [
                 "visit",
-                "fixation"
-              ]
+                "fixation",
+                "sample",
+                "bin",
+                "window",
+                null
+              ],
+              "description": "The finest unit of the process data in this document. visit: stays on areas. fixation: single fixations. sample: raw samples. bin: fixed time bins. window: one summary per analysis window."
             }
           },
           "additionalProperties": {
@@ -198,7 +230,7 @@
           }
         },
         "experiments": {
-          "description": "Experiments within the study that have their own participant pools or designs. Participants point here with experiment_id.",
+          "description": "Experiments within the study that the article reports separately, each with its own sample. Participants point here with experiment_id. Groups compared within one experiment (for example children and adults) are not experiments; they are a variable in factors.",
           "type": "array",
           "items": {
             "type": "object",
@@ -220,10 +252,15 @@
           }
         },
         "counterbalancing": {
-          "$ref": "#/$defs/counterbalancing"
+          "allOf": [
+            {
+              "$ref": "#/$defs/counterbalancing"
+            }
+          ],
+          "description": "Counterbalancing that applies to the whole study."
         },
         "outcome_derived_variables": {
-          "description": "Variables computed from the outcomes being predicted (e.g. a participant's own cooperation rate). Benchmarks must hide these from a model that predicts those outcomes.",
+          "description": "Variables that are computed from the responses to be predicted, or that reveal the response or the correct answer (for example a participant's own cooperation rate, an accuracy-based group label, a score recoded from the response). Benchmarks hide these from a model that predicts the responses. List every such variable outside trial.choice. trial.source, participant.source and choice.payload are always hidden and need not be listed. event.payload is visible process data.",
           "type": "array",
           "items": {
             "type": "object",
@@ -234,7 +271,11 @@
             "properties": {
               "path": {
                 "type": "string",
-                "description": "Location in this document, e.g. participants[].other.cooperativeness."
+                "description": "Location in this document. A path names a field, not single elements of an array; filters are not used.",
+                "examples": [
+                  "participants[].other.bias_group",
+                  "participants[].sessions[].trials[].factors.accuracy_group"
+                ]
               },
               "reason": {
                 "type": "string"
@@ -247,7 +288,8 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Free keywords for searching."
         },
         "acquisition_rules": {
           "description": "Structured rules governing when information can be acquired. Areas reference them with availability_rule_ids.",
@@ -288,25 +330,69 @@
             },
             "additionalProperties": false
           }
+        },
+        "data_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the raw data were obtained (repository URL or DOI)."
+        },
+        "source_license": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Licence of the raw data as stated at their source, as an SPDX identifier where one exists. null when the source states no licence.",
+          "examples": [
+            "CC-BY-4.0",
+            "CC0-1.0",
+            "CC-BY-NC-4.0",
+            null
+          ]
+        },
+        "time_zero_basis": {
+          "enum": [
+            "documented",
+            "assumed"
+          ],
+          "description": "documented: the article, the codebook, the data or the authors' analysis script state the reference point of the times. assumed: the converter inferred it, for example from a figure."
+        },
+        "missing_data": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Participants or trials that the article reports but that are in none of the source files, in plain words. They are not added as empty entries."
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Converter's note on a problem in the source data that affects the whole study or most trials."
         }
       },
       "additionalProperties": true
     },
     "counterbalancing": {
-      "description": "How positions or response mappings were counterbalanced. mapping_known false states that the source does not record which assignment a participant got.",
+      "description": "How positions, response mappings or stimulus assignments were counterbalanced. scheme: what was varied. assignment: the version this participant, session or study got, as coded in the source. mapping_known: false when the source does not record the assignment, or records a code whose meaning is not documented.",
       "type": "object",
       "properties": {
         "scheme": {
-          "type": "string"
+          "type": "string",
+          "description": "What was counterbalanced, in plain words (for example side of the risky option)."
         },
         "assignment": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "The version assigned, as coded in the source; null if not recorded."
         },
         "mapping_known": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "false when the assignment is not recorded or its code is not documented."
         }
       },
       "additionalProperties": true
@@ -320,10 +406,11 @@
       "properties": {
         "participant_id": {
           "$ref": "#/$defs/id",
-          "description": "Pseudonymous; never a reused source ID."
+          "description": "Pseudonymous ID: P001, P002, ... in the order in which participants first appear in the source data. The order is that of the file with the trial-level responses."
         },
         "experiment_id": {
-          "$ref": "#/$defs/nullable_id"
+          "$ref": "#/$defs/nullable_id",
+          "description": "The experiment the participant took part in (study_info.experiments)."
         },
         "group_id": {
           "$ref": "#/$defs/nullable_id",
@@ -339,7 +426,8 @@
             "learner",
             "sender",
             "receiver"
-          ]
+          ],
+          "description": "The participant's role in a pair or group."
         },
         "demography": {
           "type": "object",
@@ -375,7 +463,8 @@
               ]
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "Known characteristics of the participant. Omit the block if nothing is known; use null for single unknown fields. age_years in years (use age_months as well if the source records months). gender as female, male, nonbinary or other; null if the coding of the source is not documented or contradictory."
         },
         "other": {
           "description": "Catch-all for non-process data: surveys, questionnaires, trait scores, payment. Keyed by instrument name. Outcome-derived entries must be listed in study_info.outcome_derived_variables.",
@@ -388,23 +477,50 @@
           "additionalProperties": true
         },
         "counterbalancing": {
-          "$ref": "#/$defs/counterbalancing"
+          "allOf": [
+            {
+              "$ref": "#/$defs/counterbalancing"
+            }
+          ],
+          "description": "The counterbalancing version this participant got."
         },
         "is_excluded": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "true if the original authors excluded the participant from all analyses and this is documented in the article, the codebook or the data. Do not infer exclusions. Excluded participants stay in the document. A participant who is merely absent from one of several source files is not excluded."
         },
         "exclusion_reason": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "The authors' reason, as documented."
         },
         "sessions": {
           "type": "array",
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/session"
-          }
+          },
+          "description": "The sessions of the participant, in temporal order."
+        },
+        "source_participant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The participant's ID in the source files, kept so that the conversion can be traced. Include it only if it is a number or code that does not identify the person; never a name, an e-mail address, or a platform account ID. If several source files number the participants, use the ID of the file with the trial-level responses; other IDs go in source."
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Converter's note on a known or suspected problem in the source data of this participant."
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Further identifiers and codes of the participant in the source files that have no field here, kept unchanged for traceability. Never shown to a model."
         }
       },
       "additionalProperties": false
@@ -417,32 +533,42 @@
       ],
       "properties": {
         "session_id": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/id",
+          "description": "S1, S2, ... in temporal order."
         },
         "condition": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Filled only when the source data have a column that labels a condition holding for the whole session; its value is copied. The variables are written into factors of every trial in any case."
         },
         "acquisition": {
           "type": "object",
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "Acquisition settings specific to this session (for example calibration result)."
         },
         "counterbalancing": {
-          "$ref": "#/$defs/counterbalancing"
+          "allOf": [
+            {
+              "$ref": "#/$defs/counterbalancing"
+            }
+          ],
+          "description": "The counterbalancing version of this session."
         },
         "trials": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/trial"
-          }
+          },
+          "description": "The trials of the session, in the order of trial_order where it is known, otherwise in source order."
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "One visit or sitting of a participant. Parts of one sitting (phases, blocks) are not sessions; they are marked with block_id or a variable in factors. If the source does not record sessions, use a single session S1."
     },
     "trial": {
-      "description": "The unit of description: what was presented, what the participant did, what they responded.",
+      "description": "The unit of description. A trial is what the source data and the article count as one trial: one presentation of a stimulus or decision problem with its responses. Source rows that are parts of one trial (analysis windows, single fixations, events) are merged into one trial. A trial with several stages or responses stays one trial: the last response is the choice, the others are response events. If response data and process data come from different files, a trial that is in only one of them is still included; state in the README how the files were joined.",
       "type": "object",
       "required": [
         "trial_id",
@@ -453,14 +579,15 @@
       ],
       "properties": {
         "trial_id": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/id",
+          "description": "T followed by the position of the trial in trial_order, padded with zeros to at least three digits and to the same length for all trials of the study (T001, or T0001 if a participant has more than 999 trials). Unique within the participant, not across the study."
         },
         "source_trial_id": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Trial identifier in the source data, when it differs from trial_id."
+          "description": "The source's identifier of this presentation (a trial number or row key). An identifier of the stimulus or problem goes in display.stimulus_id. null if the source has none."
         },
         "trial_order": {
           "type": [
@@ -468,32 +595,34 @@
             "null"
           ],
           "minimum": 1,
-          "description": "Presentation order; null when unknown."
+          "description": "Position of the trial in the participant's sequence: the documented order of presentation, otherwise the order of rows in the source (see trial_order_basis). null only if the source has no order at all. Gaps are kept when the source numbering has gaps."
         },
         "trial_order_basis": {
           "enum": [
             "presentation",
+            "block_presentation",
             "source_index",
             "unknown"
           ],
-          "description": "What trial_order reflects. source_index: file order, not known to be presentation order."
+          "description": "What trial_order reflects. presentation: the documented order of presentation. block_presentation: the order within blocks is documented, the order of blocks is not. source_index: the order of rows in the source file, or an index column whose meaning is not documented. unknown: trial_order is null."
         },
         "block_id": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Block or phase within the session, as coded in the source. null if the source does not code blocks; blocks are not inferred."
         },
         "condition": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Short label of the experimental condition, if the study has a single condition variable. Designs with several variables use factors."
+          "description": "Filled only when the source data have a column that labels the design cell of the trial; its value is copied. Otherwise omitted. It never replaces factors."
         },
         "factors": {
           "type": "object",
-          "description": "Design variables of the trial, keyed by variable name, for example {\"set_size\": 4, \"retention_interval_ms\": 1000, \"frame\": \"gain\"}. Include manipulated variables and stimulus parameters that the analysis of the study uses. Variables that were only logged go in source.",
+          "description": "The design variables of the trial, keyed by variable name, for example {\"set_size\": 4, \"frame\": \"gain\", \"age_group\": \"children\"}. Include every manipulated variable, between-subject variables included, and stimulus parameters that the study's analysis uses and that are not already stored in the options or areas of the display. Names and levels follow the naming rule (6): source names where they can be understood; codebook labels in place of numeric codes; quantities stay numbers. Use only values that the source data or the documented design state. Not factors: counterbalanced positions and orders (these go in counterbalancing and layout_variant); dummy codes and variables computed from other factors, also when the article's analysis uses them (these stay in source); anything computed from responses, including a group that is defined from the participants' own responses in the task (this goes in participant.other and study_info.outcome_derived_variables). Variables that were only logged go in source.",
           "additionalProperties": {
             "type": [
               "number",
@@ -504,27 +633,34 @@
           }
         },
         "timing": {
-          "$ref": "#/$defs/timing"
+          "allOf": [
+            {
+              "$ref": "#/$defs/timing"
+            }
+          ],
+          "description": "Timing quality of this trial, if it differs from study_info.timing."
         },
         "time_zero_event": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Per-trial time anchor when it differs from the study's time_zero."
+          "description": "Deprecated; use study_info.time_zero. Per-trial reference point in words, if it differs from the study's."
         },
         "is_invalid_trial": {
           "type": "boolean",
-          "default": false
+          "default": false,
+          "description": "true if the trial cannot be used at all: a technical failure, or excluded by the original authors from all analyses. A trial that the authors excluded from some analyses only stays valid and is listed in analysis_exclusions. A trial that is merely absent from one of several source files is not invalid."
         },
         "invalid_reason": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Why the trial is invalid, as documented by the authors; say so if the reason is the converter's inference."
         },
         "trace_completeness": {
-          "description": "full: every process event recorded. partial: some events missing (e.g. off-AOI fixations, rejected clicks). aggregate_only: only process_summary exists. none: no process data.",
+          "description": "How complete the process data of the trial are, counting trace events and sample streams together. full: everything the method recorded for this trial is present at the recorded resolution. partial: process data are present but reduced: filtered by the authors (short acquisitions removed, off-area fixations dropped), cut off, summarised in windows or bins, or one recorded stream is not shared. aggregate_only: the only process data are trial-level measures in process_summary. none: no process data; the trace may still contain the choice event.",
           "enum": [
             "full",
             "partial",
@@ -533,7 +669,12 @@
           ]
         },
         "display": {
-          "$ref": "#/$defs/display"
+          "allOf": [
+            {
+              "$ref": "#/$defs/display"
+            }
+          ],
+          "description": "What was presented on this trial."
         },
         "trace": {
           "type": "array",
@@ -547,17 +688,27 @@
           "items": {
             "$ref": "#/$defs/samples"
           },
-          "description": "Dense sample streams (cursor, gaze, agent position)."
+          "description": "Dense recordings over time: cursor or gaze positions, physiological signals, binned looks to areas."
         },
         "process_summary": {
-          "$ref": "#/$defs/process_summary"
+          "allOf": [
+            {
+              "$ref": "#/$defs/process_summary"
+            }
+          ],
+          "description": "Trial-level process measures provided by the source."
         },
         "choice": {
-          "$ref": "#/$defs/choice"
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            }
+          ],
+          "description": "The final response of the trial."
         },
         "source": {
           "type": "object",
-          "description": "Original source variables kept for traceability, not interpreted.",
+          "description": "Variables of the source data that have no field in this schema, kept unchanged for traceability. Never shown to a model. Not a place for converter notes (use note).",
           "additionalProperties": true
         },
         "codes": {
@@ -573,23 +724,47 @@
             "null"
           ],
           "minimum": 1,
-          "description": "Trace event that defines time zero for this trial."
+          "description": "Optional. The trace event that marks time zero, if the source logs such an event."
+        },
+        "analysis_exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Analyses from which the original authors excluded this trial, in short labels. Only when the authors document the exclusion for the single trial or by a criterion that can be applied exactly (for example response times above 20 s). Not inferred from the absence of a trial in a source file.",
+          "examples": [
+            [
+              "rt_analysis"
+            ],
+            [
+              "gaze_analysis"
+            ]
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Converter's note on a known or suspected problem in the source data of this trial, for example contradicting source files. Not used for a problem that affects most trials (see study_info.note)."
         }
       },
       "additionalProperties": false
     },
     "process_summary": {
-      "description": "Trial-level process measures: the only process data for aggregate-only datasets, or derived measures alongside a trace.",
+      "description": "Trial-level process measures as provided by the source data, under their source names (naming rule 6). Values are stored unchanged, also when they disagree with the trace; missing-value codes of the source become null. Converters compute measures themselves only when the source provides none and there is no trace; these are marked recomputed.",
       "type": "object",
       "properties": {
         "provenance": {
           "enum": [
             "source",
             "recomputed"
-          ]
+          ],
+          "description": "source: values taken from the source data. recomputed: computed by the converter."
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "description": "What the measures are and how the source computed them."
         },
         "measures": {
           "type": "object",
@@ -730,27 +905,38 @@
       "type": "object",
       "properties": {
         "layout_id": {
-          "$ref": "#/$defs/id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/id"
+            }
+          ],
+          "description": "The layout this display is based on (see layouts)."
         },
         "layout_variant": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Variant of the layout (orientation, counterbalanced arrangement)."
+          "description": "The arrangement of the layout shown on this trial when the layout was counterbalanced (for example mirrored), as coded in the source."
         },
         "task": {
           "type": "string",
-          "description": "What the participant was asked to do, in plain words."
+          "description": "What the participant was asked to do, in the converter's plain words. Not the verbatim instruction."
         },
         "stimulus_id": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Identifier of the stimulus or decision problem, the same across participants, taken from the source data (an item number, or a file name without the part that reveals the answer). null if the source has none; not invented."
         },
         "screen": {
-          "$ref": "#/$defs/screen"
+          "allOf": [
+            {
+              "$ref": "#/$defs/screen"
+            }
+          ],
+          "description": "Size of the screen or of the presentation window."
         },
         "screens": {
           "description": "Successive screens within the trial (fixation cross, inspection, choice window, feedback). Events point to them with screen_id.",
@@ -760,25 +946,33 @@
           }
         },
         "structure": {
-          "$ref": "#/$defs/structure"
+          "allOf": [
+            {
+              "$ref": "#/$defs/structure"
+            }
+          ],
+          "description": "Graph of information units, for tree and network tasks."
         },
         "options": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/option"
-          }
+          },
+          "description": "What the participant could choose between."
         },
         "attributes": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/attribute"
-          }
+          },
+          "description": "The dimensions on which the options are described."
         },
         "areas": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/area"
-          }
+          },
+          "description": "The elements of the display."
         }
       }
     },
@@ -804,40 +998,49 @@
       ],
       "properties": {
         "description": {
-          "type": "string"
+          "type": "string",
+          "description": "What the layout is used for."
         }
       },
-      "unevaluatedProperties": false
+      "unevaluatedProperties": false,
+      "description": "A display that several trials share. Use a layout whenever two or more trials have the same areas; a trial then gives only what differs. A display used by one trial is written into the trial."
     },
     "screen": {
       "type": "object",
       "properties": {
         "width_px": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "Width in pixels."
         },
         "height_px": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "Height in pixels."
         },
         "width_cm": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "Physical width in cm."
         },
         "height_cm": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "Physical height in cm."
         },
         "grid_rows": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "Number of rows, when areas are placed by row and column."
         },
         "grid_columns": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "Number of columns, when areas are placed by row and column."
         },
         "background": {
-          "type": "string"
+          "type": "string",
+          "description": "Background colour or image, in plain words."
         }
       },
       "additionalProperties": false
@@ -849,14 +1052,24 @@
       ],
       "properties": {
         "screen_id": {
-          "$ref": "#/$defs/id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/id"
+            }
+          ],
+          "description": "lower_snake_case name of the screen, unique within the trial."
         },
         "label": {
           "type": "string",
+          "description": "What the screen is. Use an example value where it applies; otherwise a short lower_snake_case label. inspection: information is shown and no final response can be given. choice_window: the screen on which the final response is given, also when information is inspected on it.",
           "examples": [
             "fixation_cross",
+            "baseline",
+            "preview",
+            "stimulus",
             "inspection",
             "choice_window",
+            "response",
             "feedback"
           ]
         },
@@ -865,7 +1078,8 @@
             "integer",
             "null"
           ],
-          "minimum": 1
+          "minimum": 1,
+          "description": "The trace event that logs the onset of this screen; null or omitted if none was logged."
         },
         "area_ids": {
           "type": "array",
@@ -873,9 +1087,18 @@
             "type": "string"
           },
           "description": "Areas visible on this screen."
+        },
+        "nominal_duration_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Planned duration of the screen according to the article; null if the participant ends it or it is not reported."
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "One screen in the planned sequence of a trial. The sequence is described here, also when no onset was logged; events are added to the trace only for logged onsets. A screen shown between two trials belongs to the following trial."
     },
     "structure": {
       "description": "Graph of information units for sequence_tree / network tasks (e.g. Mouselab-MDP).",
@@ -886,7 +1109,12 @@
       ],
       "properties": {
         "root_unit_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The unit where the participant starts."
         },
         "nodes": {
           "type": "array",
@@ -911,7 +1139,8 @@
               }
             },
             "additionalProperties": true
-          }
+          },
+          "description": "The information units."
         },
         "edges": {
           "type": "array",
@@ -936,7 +1165,8 @@
               }
             },
             "additionalProperties": false
-          }
+          },
+          "description": "The links between units."
         }
       },
       "additionalProperties": false
@@ -948,28 +1178,34 @@
       ],
       "properties": {
         "option_id": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/id",
+          "description": "Name of the option, following the naming rule (6): the source name where it can be understood, otherwise what the option is (car, gamble_1, pay) or its fixed position (left, right). Never a name that reveals the correct answer or the response."
         },
         "label": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the option as shown to the participant or used in the source."
         },
         "role": {
           "type": "string",
+          "description": "What kind of thing the option is. Use an example value where it applies; otherwise a short lower_snake_case label.",
           "examples": [
             "gamble",
             "product",
             "food_item",
+            "picture",
+            "statement",
             "response_category",
+            "action",
             "path",
             "arm"
           ]
         },
         "description": {
           "type": "string",
-          "description": "Plain-language summary for an LLM."
+          "description": "Plain-language summary of the option, including parts that are implied and not shown (\"6000 with p = .2, otherwise 0\")."
         },
         "values": {
-          "description": "Values of this option keyed by attribute_id, including values never shown on screen (see attribute.observability).",
+          "description": "Values of this option keyed by attribute_id, including values never shown on screen (see attribute.observability). Probabilities as proportions between 0 and 1.",
           "type": "object",
           "additionalProperties": {
             "type": [
@@ -992,7 +1228,8 @@
           }
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "description": "Something the participant can choose. Tasks without alternatives to choose from (ratings, estimates, searches) have no options, whatever the task_structure. The statements or labels at the two ends of a rating scale or slider are not options; they are areas."
     },
     "attribute": {
       "type": "object",
@@ -1001,13 +1238,20 @@
       ],
       "properties": {
         "attribute_id": {
-          "$ref": "#/$defs/id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/id"
+            }
+          ],
+          "description": "lower_snake_case name of the dimension (outcome, probability, price)."
         },
         "label": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the attribute as shown to the participant or used in the source."
         },
         "role": {
           "type": "string",
+          "description": "What kind of dimension it is. Use an example value where it applies; otherwise a short lower_snake_case label.",
           "examples": [
             "outcome",
             "probability",
@@ -1018,16 +1262,19 @@
           ]
         },
         "scale": {
-          "type": "string"
+          "type": "string",
+          "description": "Level of measurement: nominal, ordinal, or numeric."
         },
         "unit": {
-          "type": "string"
+          "type": "string",
+          "description": "Unit of the values: a currency or points, probability, ms, and so on."
         },
         "higher_is_better": {
           "type": [
             "boolean",
             "null"
-          ]
+          ],
+          "description": "Whether larger values are more desirable; null if neither."
         },
         "observability": {
           "description": "displayed: shown on screen. pre_rated: elicited from the participant before the task. hidden_generative: never shown; generates outcomes. instructed: told to the participant but not displayed per trial.",
@@ -1039,13 +1286,19 @@
           ]
         },
         "distribution": {
-          "$ref": "#/$defs/distribution"
+          "allOf": [
+            {
+              "$ref": "#/$defs/distribution"
+            }
+          ],
+          "description": "The distribution the values were drawn from, if known."
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "description": "A dimension on which options are described. Declare an attribute in a trial only if it applies to that trial."
     },
     "area": {
-      "description": "One element of the display: a Mouselab box, an eye-tracking AOI, a response button, a stimulus image, a tree node. An auditory stimulus is an area with role stimulus and no position.",
+      "description": "One element of the display: an information-board box, an eye-tracking area of interest, a response button, a stimulus image, a tree node. An auditory stimulus is an area with role stimulus and no position. Describe only areas that the source data or the article document. Use a layout when many trials share the same areas.",
       "type": "object",
       "required": [
         "area_id"
@@ -1053,54 +1306,69 @@
       "properties": {
         "area_id": {
           "$ref": "#/$defs/id",
-          "description": "Same as aoi_id in the CSV standard."
+          "description": "Name of the area, following the naming rule (6): the source name where it can be understood, otherwise a lower_snake_case name that says what the area contains or does (income, button_pay, scene, rating_3). A cell that belongs to one option is named option.attribute (a.outcome). An ID never reveals the correct answer or the response: not target, competitor, correct or chosen. If the source names areas that way, name them by content, or by position if the content is not known, and identify the correct one in choice.correct_option_id. The same holds for the names and the order of sample columns, for stimulus_id and for file_name: the revealing part is removed and the full value is kept in trial.source."
         },
         "label": {
           "type": "string",
-          "description": "Source/raw AOI name, preserved."
+          "description": "Area name in the source data, if it differs from area_id. Omitted if it reveals the correct answer."
         },
         "role": {
           "type": "string",
+          "description": "What kind of element the area is. Use one of these values; otherwise a short lower_snake_case label. cell: one value shown in a box of a table or board; it belongs to an option where the value describes one option. option: an option shown as a whole (a picture, a gamble). attribute_header: a row or column label. stimulus: something presented that is not an option (a scene, a sentence, a sound, a baseline image, a spoken question). item: an object within a stimulus (a search target, a distractor). choice_button: a button that selects an option. response_button: a button or key for another response. response_scale: a rating scale or slider. start_button: clicked to start the trial. fixation_cross, instruction, feedback: as named. node: a unit of a structure. other: none of these.",
           "examples": [
             "cell",
             "option",
             "attribute_header",
             "stimulus",
+            "item",
             "choice_button",
             "response_button",
+            "response_scale",
             "start_button",
             "fixation_cross",
             "instruction",
             "feedback",
             "node",
-            "item",
             "other"
           ]
         },
         "option_id": {
-          "$ref": "#/$defs/nullable_id"
+          "$ref": "#/$defs/nullable_id",
+          "description": "The option the area belongs to. null for areas that belong to no single option, such as information shared by all options."
         },
         "option_ids": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "When the area belongs to several options (a node on several paths)."
+          "description": "Only for structures in which an area lies on several paths. Not used for information shared by all options."
         },
         "attribute_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The attribute the area shows a value of; null if none."
         },
         "unit_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The unit of display.structure that the area shows."
         },
         "content": {
           "type": "object",
           "properties": {
             "text": {
-              "type": "string"
+              "type": "string",
+              "description": "The text exactly as shown to the participant, in the original language. Omit if the exact wording is not known; use description."
             },
             "value_numeric": {
-              "type": "number"
+              "type": "number",
+              "description": "The shown value as a number. Probabilities as proportions between 0 and 1, also when shown as percentages."
             },
             "image_ref": {
               "type": "string"
@@ -1117,13 +1385,45 @@
               "type": "number",
               "minimum": 0,
               "description": "Duration of an auditory or dynamic stimulus."
+            },
+            "description": {
+              "type": "string",
+              "description": "What the area showed, in plain words, when text or a file cannot be given."
+            },
+            "cover_text": {
+              "type": "string",
+              "description": "The label shown on an information-board box while it is closed."
+            },
+            "file_name": {
+              "type": "string",
+              "description": "Name of the stimulus file in the experiment, when the file itself is not shared."
+            },
+            "landmarks": {
+              "type": "array",
+              "description": "Time points within an auditory or dynamic stimulus, for example word onsets, relative to its start.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "onset_ms"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "onset_ms": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           },
           "additionalProperties": true,
-          "description": "What the area contains. Files are referenced by a path relative to the study JSON file or by a stable URL."
+          "description": "What the area contains. Files are referenced by a path relative to the study JSON file or by a stable URL, and only if the file can be resolved."
         },
         "visibility": {
-          "description": "always: visible from trial/screen start. on_acquisition: hidden until opened. after_event: shown later (feedback). rule_based: governed by availability.",
+          "description": "Relative to the screen the area is on. always: visible or audible from the onset of that screen. on_acquisition: hidden until opened or looked at. after_event: appears or starts later on the same screen. rule_based: governed by availability.",
           "enum": [
             "always",
             "on_acquisition",
@@ -1146,14 +1446,24 @@
           "description": "Group roles that see this area; omit when everyone does."
         },
         "position": {
-          "$ref": "#/$defs/rect"
+          "allOf": [
+            {
+              "$ref": "#/$defs/rect"
+            }
+          ],
+          "description": "Position on the screen, only if the source data or the article document it. Not guessed."
         },
         "shape": {
-          "$ref": "#/$defs/shape"
+          "allOf": [
+            {
+              "$ref": "#/$defs/shape"
+            }
+          ],
+          "description": "Exact geometry when the area is not a rectangle."
         },
         "decode_provenance": {
           "$ref": "#/$defs/provenance",
-          "description": "How the area's option/attribute/unit assignment was made (e.g. converter_inferred when the screen side is assumed)."
+          "description": "How the area's option, attribute, position or content was determined. converter_inferred if any of them is the converter's inference (for example a position taken from a schematic figure)."
         },
         "availability_rule_ids": {
           "type": "array",
@@ -1176,48 +1486,58 @@
       "additionalProperties": false
     },
     "rect": {
-      "description": "Top-left origin, x rightward, y downward. Use px or norm; when no geometry is known, use row/column, slot or anchor.",
+      "description": "Top-left origin, x rightward, y downward. Use px or norm where coordinates are documented; row and column where only the arrangement in a grid is documented; anchor where only the rough position is documented.",
       "type": "object",
       "properties": {
         "x_px": {
-          "type": "number"
+          "type": "number",
+          "description": "Left edge in pixels."
         },
         "y_px": {
-          "type": "number"
+          "type": "number",
+          "description": "Top edge in pixels."
         },
         "width_px": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Width in pixels."
         },
         "height_px": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Height in pixels."
         },
         "x_norm": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Left edge as a proportion of the screen width."
         },
         "y_norm": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Top edge as a proportion of the screen height."
         },
         "width_norm": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Width as a proportion of the screen width."
         },
         "height_norm": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Height as a proportion of the screen height."
         },
         "row": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Row in the grid, counted from 1 at the top."
         },
         "column": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Column in the grid, counted from 1 at the left."
         },
         "slot": {
           "type": "string",
@@ -1234,7 +1554,8 @@
             "bottom_left",
             "bottom_center",
             "bottom_right"
-          ]
+          ],
+          "description": "Coarse position when neither coordinates nor row and column are known (see the allowed values)."
         }
       },
       "additionalProperties": false
@@ -1252,31 +1573,38 @@
             "circle",
             "ellipse",
             "polygon"
-          ]
+          ],
+          "description": "Kind of shape."
         },
         "unit": {
           "enum": [
             "px",
             "norm"
-          ]
+          ],
+          "description": "Unit of the coordinates; px by default."
         },
         "cx": {
-          "type": "number"
+          "type": "number",
+          "description": "Centre, x."
         },
         "cy": {
-          "type": "number"
+          "type": "number",
+          "description": "Centre, y."
         },
         "r": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Radius of a circle."
         },
         "rx": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Horizontal radius of an ellipse."
         },
         "ry": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Vertical radius of an ellipse."
         },
         "points": {
           "type": "array",
@@ -1287,7 +1615,8 @@
             },
             "minItems": 2,
             "maxItems": 2
-          }
+          },
+          "description": "Corner points of a polygon."
         }
       },
       "additionalProperties": false
@@ -1303,27 +1632,39 @@
       "properties": {
         "event_index": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "1, 2, 3, ... without gaps, in the best known temporal order."
         },
         "event_type": {
-          "$ref": "#/$defs/event_type"
+          "allOf": [
+            {
+              "$ref": "#/$defs/event_type"
+            }
+          ],
+          "description": "What happened (see the list of event types)."
         },
         "source_method": {
-          "$ref": "#/$defs/method"
+          "$ref": "#/$defs/method",
+          "description": "The method that produced the event. Omit for responses and for events generated by the experiment."
         },
         "screen_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The screen on which the event happened."
         },
         "onset_ms": {
           "type": [
             "number",
             "null"
           ],
-          "description": "Trial-relative onset; null when unknown."
+          "description": "Onset relative to time zero; negative for events before time zero; null when unknown."
         },
         "is_onset_imputed": {
           "type": "boolean",
-          "description": "true when onset_ms was reconstructed (e.g. cumulative durations)."
+          "description": "true when onset_ms rests on an assumption: cumulated durations assuming no gaps, or a nominal schedule. false when it follows exactly from recorded numbers (for example recorded onset plus recorded duration)."
         },
         "is_order_imputed": {
           "type": "boolean",
@@ -1334,44 +1675,68 @@
             "number",
             "null"
           ],
-          "minimum": 0
+          "minimum": 0,
+          "description": "Duration as recorded; null when unknown."
         },
         "offset_ms": {
           "type": [
             "number",
             "null"
-          ]
+          ],
+          "description": "Optional; only if the source records an offset. Not computed from onset and duration."
         },
         "area_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The area the event refers to; null for events that refer to no area or to an area that is not known."
         },
         "aoi_label": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Raw source AOI label, preserved even when it disagrees with the decoded area."
+          "description": "Area name of the source for this event, kept when it differs from area_id. Omitted if the source name reveals the correct answer (see area_id)."
         },
         "option_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The option the event refers to, if the area or response belongs to one."
         },
         "option_ids": {
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Several options, when the event refers to more than one."
         },
         "attribute_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The attribute the event refers to."
         },
         "unit_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The unit of display.structure the event refers to."
         },
         "unit_role": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Role of unit_id in the display.structure, for example node, leaf or goal."
         },
         "from_unit_id": {
           "$ref": "#/$defs/nullable_id",
@@ -1382,7 +1747,12 @@
           "description": "For move events."
         },
         "decode_provenance": {
-          "$ref": "#/$defs/provenance"
+          "allOf": [
+            {
+              "$ref": "#/$defs/provenance"
+            }
+          ],
+          "description": "How area_id, option_id or attribute_id of the event was determined."
         },
         "x_px": {
           "type": [
@@ -1395,7 +1765,8 @@
           "type": [
             "number",
             "null"
-          ]
+          ],
+          "description": "Vertical position in pixels, same frame as x_px."
         },
         "x_norm": {
           "type": [
@@ -1403,7 +1774,8 @@
             "null"
           ],
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Horizontal position as a proportion of the screen width."
         },
         "y_norm": {
           "type": [
@@ -1411,26 +1783,29 @@
             "null"
           ],
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Vertical position as a proportion of the screen height."
         },
         "pupil": {
           "type": [
             "number",
             "null"
           ],
-          "description": "Mean pupil size during the event, in the unit stated in the acquisition metadata."
+          "description": "Mean pupil size during the event, in the unit stated in acquisition (pupil_unit)."
         },
         "value_raw": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "For acquisitions: the content of the area as shown to the participant (\"30%\"). For responses: the response as recorded in the source. Always a string."
         },
         "value_numeric": {
           "type": [
             "number",
             "null"
-          ]
+          ],
+          "description": "The same value as a number, where it is one."
         },
         "text": {
           "type": [
@@ -1447,27 +1822,52 @@
           "description": "Who produced the utterance: participant, partner, experimenter, or a group_role."
         },
         "speaker_participant_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The participant who produced the utterance, in group tasks."
         },
         "codes": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/code"
-          }
+          },
+          "description": "Codes assigned to the event by human coders or a model."
         },
         "quality_flag": {
           "type": [
             "string",
             "null"
+          ],
+          "description": "A known problem with this event that is visible in the data or documented by the authors. Use one of the example values where it applies; otherwise a short lower_snake_case label. A problem of the final response is flagged in choice, not also in its event.",
+          "examples": [
+            "missing_timestamp",
+            "duplicate_event",
+            "after_final_response",
+            "deadline_exceeded",
+            "no_response",
+            "short_duration",
+            "source_conflict",
+            "implausible_value"
           ]
         },
         "payload": {
           "type": "object",
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "Further recorded values of the event that have no field, for example the distance of a fixation to the target. Keys follow the naming rule (6), with the unit as suffix where the source gives none (distance_px). Visible process data; values that reveal the response or the correct answer must be listed in study_info.outcome_derived_variables."
         },
         "is_suspect_transcription": {
           "type": "boolean",
           "description": "true when the text is likely a transcription error (e.g. speech-to-text hallucination)."
+        },
+        "pupil_baseline_corrected": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Baseline-corrected pupil size during the event, if the source provides it; the baseline is described in acquisition."
         }
       },
       "additionalProperties": false
@@ -1481,22 +1881,44 @@
       ],
       "properties": {
         "code_type": {
-          "type": "string"
+          "type": "string",
+          "description": "The coding scheme or dimension."
         },
         "code_value": {
-          "type": "string"
+          "type": "string",
+          "description": "The assigned code."
         },
         "option_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The option the code refers to."
         },
         "attribute_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The attribute the code refers to."
         },
         "area_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The area the code refers to."
         },
         "unit_id": {
-          "$ref": "#/$defs/nullable_id"
+          "allOf": [
+            {
+              "$ref": "#/$defs/nullable_id"
+            }
+          ],
+          "description": "The unit the code refers to."
         },
         "target_event_indices": {
           "type": "array",
@@ -1507,21 +1929,25 @@
           "description": "Events the code applies to, when not just the event it sits on."
         },
         "coder_id": {
-          "type": "string"
+          "type": "string",
+          "description": "Pseudonymous ID of the coder."
         },
         "coding_method": {
           "enum": [
             "human",
             "model"
-          ]
+          ],
+          "description": "Who assigned the code: a human coder or a model."
         },
         "model_id": {
-          "type": "string"
+          "type": "string",
+          "description": "The model that assigned the code."
         },
         "confidence": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "Confidence of the coder or model, if recorded."
         },
         "score": {
           "type": "number",
@@ -1565,7 +1991,7 @@
         "intervention",
         "feedback"
       ],
-      "description": "Use the most specific type that the source data support. A completed stay of gaze or cursor on an area, or one opening of an information-board box, is one aoi_visit with onset and duration; box_open and box_close are used only when openings and closings are logged separately and cannot be paired; reveal is used when content becomes visible and stays visible. A single fixation is aoi_fixation if it is assigned to an area and fixation otherwise. cursor_hover, cursor_enter_aoi and cursor_exit_aoi are used only for cursor events that are not stays on an area of the display; raw cursor and gaze positions go in samples, not in cursor_move events. choice is the final response of the trial; response is any other overt response, including an earlier choice and a confidence report."
+      "description": "Use the most specific type that the source data support. The trace holds what the source data record for the single trial. Do not add events that are only implied by the design: the planned sequence of screens belongs in display.screens. The one exception is choice: every trial with a final response has exactly one choice event. PROCESS. aoi_visit: one completed stay of gaze or cursor on an area, or one opening of an information-board box, with onset and duration; also a hover over a response button that the source logs as a row of its own. aoi_fixation: a single fixation assigned to an area. fixation: a single fixation not assigned to an area. saccade, blink: as detected by the eye tracker. box_open, box_close: only when openings and closings are logged separately and cannot be paired into visits. reveal: content becomes visible and stays visible. sample_draw: one outcome drawn from an option in a sampling task. pupil_summary: a summary of the pupil signal over one window (mean in pupil, other statistics in payload), used when the source provides window summaries and no samples; area_id names the stimulus presented during the window, if there is one. cursor_click: a click that is neither a visit nor a response. cursor_hover, cursor_enter_aoi, cursor_exit_aoi, cursor_move, cursor_drag: cursor events that are not stays on an area; raw cursor positions go in samples. trajectory_segment: a labelled part of a movement trajectory (for example initiation, first movement). move: a step from one unit of a structure to another (from_unit_id, to_unit_id). utterance: something said or written. coded_reference: a coded mention of an area, option or attribute in a verbal protocol. RESPONSES. choice: the final response of the trial, at its measured time or with onset null; it repeats option_id or value_raw of trial.choice. A source row that logs a click on a response button is one event, choice or response, with the recorded onset and, if recorded, the duration of the stay on the button; it is not split into a visit and a response. response: any other overt response: an earlier choice, a rating before the final response, a confidence report. EXPERIMENT. trial_start, trial_end, stimulus_onset, stimulus_offset, feedback, intervention (the experiment changes the task, for example gives advice): only when the source logs their time for the single trial."
     },
     "samples": {
       "description": "A dense sample stream, stored column-wise inline (rows) or in an external file (source_file + source_filter). Recommended column names: timestamp_ms, step, x, y, pupil, button_state, velocity, acceleration. Streams of positions (cursor, gaze, agent_position) declare a coordinate_space. Physiological streams and area time courses declare channels instead.",
@@ -1605,8 +2031,10 @@
             "right",
             "both",
             "averaged",
+            "dominant",
             null
-          ]
+          ],
+          "description": "The eye the stream was recorded from."
         },
         "time_base": {
           "description": "ms: trial-relative milliseconds. sample_index: raw sample counter. normalized_step: time-normalized steps (e.g. 101 MouseTracker steps).",
@@ -1624,7 +2052,7 @@
         "sampling_rate_hz": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "Rate of the rows as stored."
+          "description": "Rate of the rows as stored, for regularly sampled streams. Omit for binned streams (use bin_ms) and for streams with gaps."
         },
         "original_rate_hz": {
           "type": "number",
@@ -1760,14 +2188,16 @@
                 "origin_y"
               ]
             }
-          ]
+          ],
+          "description": "The frame of the position columns: unit, origin and direction of the y axis."
         },
         "columns": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "minItems": 1
+          "minItems": 1,
+          "description": "Names of the columns, in the order of the values in rows."
         },
         "rows": {
           "type": "array",
@@ -1781,11 +2211,13 @@
                 "null"
               ]
             }
-          }
+          },
+          "description": "The data, one array per row, values in the order of columns."
         },
         "n_rows": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Number of rows."
         },
         "source_file": {
           "type": "string",
@@ -1837,8 +2269,10 @@
                   "eog",
                   "area_indicator",
                   "area_proportion",
+                  "area_count",
                   "other"
-                ]
+                ],
+                "description": "area_indicator: 0 or 1 per row, the area is looked at or not. area_proportion: proportion between 0 and 1 of the bin spent on the area. area_count: number of samples or looks on the area within the bin; give denominator or denominator_column."
               },
               "unit": {
                 "type": "string"
@@ -1858,6 +2292,20 @@
               "processing": {
                 "type": "string",
                 "description": "Filtering, artefact handling and derivation, in plain words."
+              },
+              "denominator": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "For area_count: the fixed number of samples per bin."
+              },
+              "denominator_column": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "For area_count: the column that holds the number of samples per bin, when it varies."
               }
             },
             "additionalProperties": false
@@ -1867,6 +2315,15 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "description": "Width of a time bin, for binned streams."
+        },
+        "bin_label": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "unknown"
+          ],
+          "description": "Which point of the bin the time of a row refers to. unknown if the source does not document it; the times are stored unchanged."
         }
       },
       "additionalProperties": false,
@@ -1895,11 +2352,12 @@
       ]
     },
     "choice": {
-      "description": "The outcome of the trial: the final response. Earlier responses in the same trial (an initial choice before advice, a choice that is later revised) are response events in the trace.",
+      "description": "The outcome of the trial: the final response, which is the last response in time. Earlier responses in the same trial are response events in the trace, also when one of them is the main dependent variable of the study. A trial without a response has response_type none and no choice event.",
       "type": "object",
       "properties": {
         "option_id": {
-          "$ref": "#/$defs/nullable_id"
+          "$ref": "#/$defs/nullable_id",
+          "description": "The chosen option, when the response selects one of display.options. null for ratings, prices, estimates and other responses that are not a selection among options, and when the source does not record which option was chosen. In a task with two options it may be inferred from accuracy (decode_provenance converter_inferred)."
         },
         "response": {
           "type": [
@@ -1907,7 +2365,8 @@
             "number",
             "boolean",
             "null"
-          ]
+          ],
+          "description": "The response as recorded in the source (code, label or number). Values recoded for the analysis go in payload. null if the source records only whether the response was correct."
         },
         "response_type": {
           "enum": [
@@ -1916,8 +2375,10 @@
             "numeric",
             "free_text",
             "sequence",
-            "none"
-          ]
+            "none",
+            "unknown"
+          ],
+          "description": "What kind of response it is, by its meaning, not by the input device. option: selects one of the options. rating: a value on a rating scale or slider. numeric: a number such as a price or an estimate. free_text, sequence: as named. none: no response was given. unknown: the source does not show whether a response was given; no choice event is written."
         },
         "response_event_index": {
           "type": [
@@ -1932,14 +2393,15 @@
             "number",
             "null"
           ],
-          "minimum": 0
+          "minimum": 0,
+          "description": "Time of the final response relative to time zero (or to rt_anchor), whenever the source records the time of that response, also when the trial continued afterwards or a separate submit step was not logged. null if no response was given or its time is not recorded."
         },
         "rt_anchor": {
           "type": [
             "string",
             "null"
           ],
-          "description": "What rt_ms is measured from when not trial time zero: a screen_id or event type."
+          "description": "What rt_ms is measured from, if not time zero: a screen_id or an event type. Omit when it is time zero."
         },
         "rt_definition": {
           "type": [
@@ -2002,26 +2464,56 @@
           "type": [
             "number",
             "null"
-          ]
+          ],
+          "description": "Points earned on the trial, when the task scores responses."
         },
         "max_score": {
           "type": [
             "number",
             "null"
-          ]
+          ],
+          "description": "The highest possible score on the trial."
         },
         "decode_provenance": {
-          "$ref": "#/$defs/provenance"
+          "$ref": "#/$defs/provenance",
+          "description": "How option_id was determined. source: read from a response column. converter_inferred: derived by the converter, for example from accuracy in a two-option task."
         },
         "quality_flag": {
           "type": [
             "string",
             "null"
+          ],
+          "description": "A known problem with the response that is visible in the data or documented by the authors; same vocabulary as event.quality_flag. deadline_exceeded requires a documented deadline.",
+          "examples": [
+            "missing_timestamp",
+            "duplicate_event",
+            "after_final_response",
+            "deadline_exceeded",
+            "no_response",
+            "short_duration",
+            "source_conflict",
+            "implausible_value"
           ]
         },
         "payload": {
           "type": "object",
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "Further recorded or recoded values of the response. Never shown to a model."
+        },
+        "rt_censored_at_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "The deadline, if the trial ended without a response at a time limit."
+        },
+        "correct_option_provenance": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/provenance"
+            }
+          ],
+          "description": "How correct_option_id or correct_response was determined."
         }
       },
       "additionalProperties": false
@@ -2036,26 +2528,31 @@
             "discrete_uniform",
             "normal",
             "empirical"
-          ]
+          ],
+          "description": "Family of the distribution."
         },
         "support": {
           "type": "array",
           "items": {
             "type": "number"
-          }
+          },
+          "description": "The possible values."
         },
         "probabilities": {
           "type": "array",
           "items": {
             "type": "number"
-          }
+          },
+          "description": "Probabilities of the values in support."
         },
         "parameters": {
           "type": "object",
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "Parameters of the distribution, keyed by name."
         },
         "known_to_participant": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether participants were told the distribution."
         }
       },
       "additionalProperties": false
