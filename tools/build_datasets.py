@@ -32,7 +32,7 @@ for _, _, _, r, methods, ready in rows:
         '<td class="claim"><a href="%s">Claim</a></td></tr>' % (
             " ".join(methods), r["decision_type"], "ready" if ready else "ask",
             html.escape(r["url"]), html.escape(" ".join(r["title"].split())),
-            "<br>".join(LABEL[m] for m in methods),
+            ", ".join(LABEL[m] for m in methods).capitalize(),
             TASKS[r["decision_type"]], "Compatible" if ready else "Ask authors",
             html.escape(NEW_ISSUE + urlencode({
                 "template": "claim.yml", "title": "Claim: " + " ".join(r["title"].split()),
