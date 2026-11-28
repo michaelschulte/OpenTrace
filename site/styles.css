@@ -181,6 +181,7 @@ td.claim a { font-weight: 700; }
 tr.claimed, tr.claimed a { color: #999; text-decoration-color: var(--rule); }
 tr.claimed td.claim { white-space: normal; }
 tr.claimed td.claim a { color: var(--muted); font-weight: 400; }
+tr.claimed td.claim a.release { display: block; }
 
 .filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1.5rem; margin: 0 0 1rem; font-size: var(--fs-small); }
 .filter label { display: flex; flex-direction: column; gap: .2rem; font-weight: 700; }

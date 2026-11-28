@@ -637,7 +637,12 @@
       <li>If the licence column says "Ask authors", obtain the authors' agreement to CC BY-NC-SA 4.0.</li>
       <li>Follow the <a href="contribute.html">contribution guide</a> and submit by 30&nbsp;April&nbsp;2027.</li>
     </ol>
-    <p>To release a dataset, close the issue.</p>
+    <p>
+      To release a dataset, click <strong>Release</strong> in its row and
+      close the issue on GitHub. Only the person who claimed the dataset and
+      the maintainers can close it. The dataset is open again as soon as the
+      issue is closed.
+    </p>
 
     <h2 id="suggest">Suggesting a dataset</h2>
     <p>
@@ -707,6 +712,12 @@
         var cell = row.querySelector('.claim');
         cell.textContent = '';
         cell.appendChild(a);
+        var rel = document.createElement('a');
+        rel.href = issue.html_url;
+        rel.className = 'release';
+        rel.textContent = 'Release';
+        rel.title = 'Close the issue to release the dataset';
+        cell.appendChild(rel);
         row.classList.add('claimed');
       });
       applyFilter();

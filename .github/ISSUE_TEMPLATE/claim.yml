@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Submitting this issue marks the dataset as claimed on the project website, with your name and GitHub handle. Close the issue to release the dataset again.
+        Submitting this issue marks the dataset as claimed on the project website, with your name and GitHub handle. To release the dataset again, close this issue.
   - type: input
     id: dataset
     attributes:
