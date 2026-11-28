@@ -3,478 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenTrace — A community database of process-tracing data</title>
-  <meta name="description" content="OpenTrace is a community-driven effort to compile process-tracing data from decision research — eye-tracking, mouse- and cursor-tracing, Mouselab, think-aloud protocols, and response dynamics — in one unified, open format.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Trace-101 — A community database of process-tracing data</title>
+  <meta name="description" content="Trace-101 is a community project that collects process-tracing data from decision research (eye-tracking, mouse-tracking, information boards, verbal protocols, physiological measures, response times) in one open, standardised format.">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='22' r='4' fill='%231D3FE3'/%3E%3Ccircle cx='17' cy='10' r='5' fill='%231D3FE3'/%3E%3Ccircle cx='26' cy='18' r='3' fill='%231D3FE3'/%3E%3Cpath d='M8 22 L17 10 L26 18' stroke='%231D3FE3' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='22' r='4' fill='%23c8102e'/%3E%3Ccircle cx='17' cy='10' r='5' fill='%23c8102e'/%3E%3Ccircle cx='26' cy='18' r='3' fill='%23c8102e'/%3E%3Cpath d='M8 22 L17 10 L26 18' stroke='%23c8102e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
 
-  <a class="skip-link" href="#why">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <a class="wordmark" href="#top">open<span>trace</span><span class="cursor">_</span></a>
-    <nav aria-label="Page sections">
-      <a href="#why">Status</a>
-      <a href="#goals">Goals</a>
-      <a href="#standard">Standard</a>
-      <a href="#scope">Scope</a>
-      <a href="#contribute">Contribute</a>
-      <a href="#people">Who</a>
-    </nav>
-    <a class="repo-link" href="https://github.com/michaelschulte/OpenTrace">
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      GitHub
-    </a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Trace-101</a>
+      <nav aria-label="Site">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="standard.html">Data standard</a>
+        <a href="contribute.html">Contribute</a>
+        <a href="datasets.html">Open datasets</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="https://github.com/michaelschulte/OpenTrace">GitHub</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
+  <main id="main" class="wrap">
 
-    <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="hero-text">
-        <p class="kicker">A community open-science project</p>
-        <h1>One database for every trace of a&nbsp;decision.</h1>
+      <div>
+        <h1 class="title">
+          <svg class="logo" viewBox="0 0 420 360" aria-hidden="true">
+            <g class="aoi">
+              <rect x="20"  y="30"  width="170" height="90" rx="8"/>
+              <rect x="230" y="30"  width="170" height="90" rx="8"/>
+              <rect x="20"  y="150" width="170" height="90" rx="8"/>
+              <rect x="230" y="150" width="170" height="90" rx="8"/>
+              <rect x="20"  y="270" width="170" height="60" rx="8"/>
+              <rect x="230" y="270" width="170" height="60" rx="8"/>
+            </g>
+            <path class="path" d="M 105 75 L 315 75 L 315 195 L 105 195 L 105 300 L 315 300"/>
+            <g class="dots">
+              <circle cx="105" cy="75"  r="16"/>
+              <circle cx="315" cy="75"  r="11"/>
+              <circle cx="315" cy="195" r="30"/>
+              <circle cx="105" cy="195" r="35"/>
+              <circle cx="105" cy="300" r="7"/>
+              <circle cx="315" cy="300" r="13"/>
+            </g>
+          </svg>
+          Trace-101
+        </h1>
+        <p class="subtitle">A community database of process-tracing data in decision research</p>
         <p class="lede">
-          OpenTrace is a community-driven effort to compile
-          <strong>process-tracing data</strong>  —
-          eye movements, cursor paths, information acquisitions, and verbal
-          protocols — in <strong>one unified, open format</strong>, and to
-          describe it together in a jointly authored paper.
+          Trace-101 collects existing process-tracing datasets and converts
+          them to one open, standardised format. Everyone who prepares a
+          submission is a co-author of the article describing the database.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contribute">Contribute a dataset</a>
-          <a class="btn btn-ghost" href="https://github.com/michaelschulte/OpenTrace">View the repository</a>
-        </div>
-        <ul class="hero-meta" aria-label="Project facts">
-          <li><span class="meta-key">status</span> draft&nbsp;v0.1</li>
-          <li><span class="meta-key">contributors</span> co-authors</li>
-          <li><span class="meta-key">data</span> CC&nbsp;BY-NC-SA&nbsp;4.0</li>
+        <p>
+          The common format allows data to be reused and compared across
+          studies and methods, and to be used for developing and testing
+          computational models of decision processes, including large
+          language models.
+        </p>
+        <p class="actions">
+          <a href="contribute.html">Contribute a dataset</a>
+          <a href="standard.html">Read the data standard</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="methods">
+      <div class="section-head">
+        <h2>Methods covered</h2>
+        <!-- Totals across all methods. Update when datasets are merged. -->
+        <dl class="total"><div><dd>0</dd><dt>datasets</dt></div><div><dd>0</dd><dt>trials</dt></div></dl>
+      </div>
+      <ul class="methods">
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <g class="aoi"><rect x="8" y="8" width="46" height="28" rx="2"/><rect x="66" y="8" width="46" height="28" rx="2"/><rect x="8" y="44" width="46" height="28" rx="2"/><rect x="66" y="44" width="46" height="28" rx="2"/></g>
+            <path class="path" d="M31 22 L89 22 L31 58 L89 58"/>
+            <g class="dots"><circle cx="31" cy="22" r="6"/><circle cx="89" cy="22" r="4"/><circle cx="31" cy="58" r="9"/><circle cx="89" cy="58" r="5"/></g>
+          </svg>
+          <h3>Eye-tracking</h3>
+          <p>Fixations and gaze samples on areas of interest.</p>
+          <!-- Update these counts when datasets are merged. -->
+          <p class="count"><strong>0</strong> datasets &emsp;<strong>0</strong> trials</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <g class="aoi"><rect x="8" y="8" width="30" height="18" rx="2"/><rect x="82" y="8" width="30" height="18" rx="2"/><rect x="48" y="58" width="24" height="14" rx="2"/></g>
+            <path class="path" d="M60 58 C 62 30, 84 44, 97 26"/>
+            <g class="dots"><circle cx="97" cy="22" r="4"/></g>
+          </svg>
+          <h3>Mouse-tracking</h3>
+          <p>Cursor trajectories and response dynamics.</p>
+          <!-- Update these counts when datasets are merged. -->
+          <p class="count"><strong>0</strong> datasets &emsp;<strong>0</strong> trials</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <g class="closed"><rect x="8" y="8" width="30" height="28" rx="2"/><rect x="45" y="8" width="30" height="28" rx="2"/><rect x="82" y="8" width="30" height="28" rx="2"/><rect x="8" y="44" width="30" height="28" rx="2"/><rect x="82" y="44" width="30" height="28" rx="2"/></g>
+            <g class="open"><rect x="45" y="44" width="30" height="28" rx="2"/><path d="M52 58 H68"/></g>
+          </svg>
+          <h3>Information boards</h3>
+          <p>Box openings in Mouselab, moving-window, and related tools.</p>
+          <!-- Update these counts when datasets are merged. -->
+          <p class="count"><strong>0</strong> datasets &emsp;<strong>0</strong> trials</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <g class="open"><path d="M14 10 H106 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H46 L30 70 V54 H14 a4 4 0 0 1 -4 -4 V14 a4 4 0 0 1 4 -4 Z"/><path d="M24 24 H96 M24 34 H96 M24 44 H70"/></g>
+          </svg>
+          <h3>Verbal protocols</h3>
+          <p>Think-aloud utterances and their codes.</p>
+          <!-- Update these counts when datasets are merged. -->
+          <p class="count"><strong>0</strong> datasets &emsp;<strong>0</strong> trials</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <g class="aoi"><rect x="8" y="8" width="104" height="64" rx="2"/></g>
+            <path class="path" d="M14 52 H36 C 42 52, 44 20, 52 20 C 62 20, 68 46, 106 48"/>
+            <g class="dots"><circle cx="52" cy="20" r="4"/></g>
+          </svg>
+          <h3>Physiological measures</h3>
+          <p>Pupil dilation, skin conductance, and heart rate.</p>
+          <!-- Update these counts when datasets are merged. -->
+          <p class="count"><strong>0</strong> datasets &emsp;<strong>0</strong> trials</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <g class="aoi"><rect x="8" y="26" width="26" height="28" rx="2"/><rect x="86" y="26" width="26" height="28" rx="2"/></g>
+            <path class="path" d="M34 40 H86 M34 33 V47 M86 33 V47"/>
+            <g class="dots"><circle cx="99" cy="40" r="5"/></g>
+          </svg>
+          <h3>Response times</h3>
+          <p>Time from stimulus onset to response.</p>
+          <!-- Update these counts when datasets are merged. -->
+          <p class="count"><strong>0</strong> datasets &emsp;<strong>0</strong> trials</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contribute" >
+      <h2>Contributing a dataset</h2>
+      <div class="columns">
+      <div id="scope">
+        <h3>Does my dataset fit?</h3>
+        <ul>
+          <li><strong>Decision research</strong> using one of the methods above. The study may be published or unpublished.</li>
+          <li><strong>Trial-level data</strong>, not only averages across trials or participants.</li>
+          <li><strong>Shareable</strong>: participant consent, ethics approval, and the rights to the stimuli allow publication.</li>
+        </ul>
+        <p>Unsure? <a href="https://github.com/michaelschulte/OpenTrace/issues/new">Open an issue</a> and ask. No data of your own? Convert one of the <a href="datasets.html">open datasets</a>.</p>
+      </div>
+      <div>
+        <h3>What do I submit?</h3>
+        <ol>
+          <li>The raw data, unaltered.</li>
+          <li>The data converted to the Trace-101 format.</li>
+          <li>The script that performs the conversion.</li>
+          <li>A test that reproduces the main results of the original study.</li>
+        </ol>
+        <p>See the <a href="contribute.html">contribution guide</a>.</p>
+      </div>
+      <div id="terms">
+        <h3>What are the terms?</h3>
+        <ul>
+          <li><strong>Co-authorship</strong> on the database article for everyone who prepares a submission, whether or not they collected the data.</li>
+          <li><strong>Open data</strong> under CC BY-NC-SA 4.0 once merged.</li>
+          <li><strong>Embargo</strong> on analyses of the combined database until the article is released. You remain free to use your own data.</li>
+          <li><strong>Contact first</strong>, so that no work is duplicated.</li>
         </ul>
       </div>
-
-      <figure class="hero-figure" aria-hidden="true">
-        <svg viewBox="0 0 420 360" class="trace-svg" role="img">
-          <g class="aoi-grid">
-            <rect x="20"  y="30"  width="170" height="90" rx="6"/>
-            <rect x="230" y="30"  width="170" height="90" rx="6"/>
-            <rect x="20"  y="150" width="170" height="90" rx="6"/>
-            <rect x="230" y="150" width="170" height="90" rx="6"/>
-            <rect x="20"  y="270" width="170" height="60" rx="6"/>
-            <rect x="230" y="270" width="170" height="60" rx="6"/>
-          </g>
-          <path class="scanpath" d="M 105 75 L 315 75 L 315 195 L 105 195 L 105 300 L 315 300"/>
-          <g class="fixations">
-            <circle cx="105" cy="75"  r="16"/>
-            <circle cx="315" cy="75"  r="11"/>
-            <circle cx="315" cy="195" r="30"/>
-            <circle cx="105" cy="195" r="35"/>
-            <circle cx="105" cy="300" r="7"/>
-            <circle cx="315" cy="300" r="13"/>
-          </g>
-        </svg>
-      </figure>
-    </section>
-
-    <!-- ============ Status ============ -->
-    <section class="section" id="why">
-      <div class="section-label"><span>01</span> Status</div>
-      <div class="section-body">
-        <h2>One dataset to rule them all.</h2>
-        <p>
-          Process-tracing methods open a window onto <em>how</em> decisions are made, not just their outcomes. Decades of studies have recorded eye-tracking fixations, information acquisitions, mouse trajectories, 
-          and verbal reports — yet almost every dataset lives in a technology-specific format shaped by a vendor's hardware, an experiment builder, or an analysis script.
-        </p>
-        <p>
-          This means data cannot move. Reuse, replication, cross-paradigm
-          comparison, and cumulative meta-analysis all stall at the file format.
-          OpenTrace wants to remove this barrier.
-        </p>
-        <ul class="paradigm-list" aria-label="Process-tracing paradigms covered">
-          <li>eye-tracking</li>
-          <li>mouse-tracking</li>
-          <li>Mouselab &amp; information boards</li>
-          <li>think-aloud protocols</li>
-          <li>response dynamics</li>
-        </ul>
       </div>
     </section>
 
-    <!-- ============ GOALS ============ -->
-    <section class="section" id="goals">
-      <div class="section-label"><span>02</span> Goals</div>
-      <div class="section-body">
-        <h2>Three goals, one community effort.</h2>
-        <ol class="goal-list">
-          <li>
-            <span class="goal-num">1</span>
-            <div>
-              <h3>Unify</h3>
-              <p>Organise existing process-tracing datasets in a single, standardised format with a shared codebook of variable names.</p>
-            </div>
-          </li>
-          <li>
-            <span class="goal-num">2</span>
-            <div>
-              <h3>Open up</h3>
-              <p>Build an openly available database of raw, trial-level data — large and consistent enough to answer questions no single study can.</p>
-            </div>
-          </li>
-          <li>
-            <span class="goal-num">3</span>
-            <div>
-              <h3>Publish together</h3>
-              <p>Collaboratively write an article describing the database, with every data contributor as a co-author.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ STANDARD ============ -->
-    <section class="section" id="standard">
-      <div class="section-label"><span>03</span> The standard</div>
-      <div class="section-body">
-        <h2>A common language for traces.</h2>
-        <p>
-          Every study becomes one JSON document with the same shape, whether
-          the trace was recorded with an eye tracker, a mouse, an information
-          board, or a think-aloud protocol. The <strong>trial</strong> is the
-          unit: it says <strong>what the participant saw</strong>,
-          <strong>what they did</strong>, and <strong>what they chose</strong>.
-        </p>
-
-        <figure class="schema-tree">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 600" width="100%" style="max-width:708px" role="img" aria-labelledby="st-title st-desc">
-<title id="st-title">OpenTrace study JSON schema tree</title>
-<desc id="st-desc">A study holds study_info, layouts and participants; participants hold demography, other and sessions; sessions hold trials; each trial holds display (options, attributes, areas, screens, structure), trace, samples, process_summary and choice.</desc>
-<style>.l{font:500 13px "IBM Plex Mono",ui-monospace,monospace}.n{font:400 12.5px "Schibsted Grotesk",system-ui,sans-serif;fill:#5a5f6b}.e{stroke:#b9b5aa;stroke-width:1.2;fill:none}</style>
-<path class="e" d="M30 42 V63.0 H50"/>
-<path class="e" d="M30 42 V97.0 H50"/>
-<path class="e" d="M30 42 V131.0 H50"/>
-<path class="e" d="M64 144 V165.0 H84"/>
-<path class="e" d="M64 144 V199.0 H84"/>
-<path class="e" d="M64 144 V233.0 H84"/>
-<path class="e" d="M98 246 V267.0 H118"/>
-<path class="e" d="M132 280 V301.0 H152"/>
-<path class="e" d="M166 314 V335.0 H186"/>
-<path class="e" d="M166 314 V369.0 H186"/>
-<path class="e" d="M166 314 V403.0 H186"/>
-<path class="e" d="M132 280 V437.0 H152"/>
-<path class="e" d="M132 280 V471.0 H152"/>
-<path class="e" d="M132 280 V505.0 H152"/>
-<path class="e" d="M132 280 V539.0 H152"/>
-<rect x="16" y="16" width="200" height="26" rx="5" fill="#15171b" stroke="#15171b" stroke-width="1.2"/>
-<text class="l" x="26" y="33.5" fill="#ffffff">study</text>
-<line x1="222" y1="29.0" x2="400" y2="29.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="33.5">one JSON document per study</text>
-<rect x="50" y="50" width="200" height="26" rx="5" fill="#f2eefb" stroke="#6b4fc4" stroke-width="1.2"/>
-<text class="l" x="60" y="67.5" fill="#4a3399">study_info</text>
-<line x1="256" y1="63.0" x2="400" y2="63.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="67.5">method, task, license, timing, experiments</text>
-<rect x="50" y="84" width="200" height="26" rx="5" fill="#f2eefb" stroke="#6b4fc4" stroke-width="1.2"/>
-<text class="l" x="60" y="101.5" fill="#4a3399">layouts[]</text>
-<line x1="256" y1="97.0" x2="400" y2="97.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="101.5">reusable screens, merged into trials</text>
-<rect x="50" y="118" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
-<text class="l" x="60" y="135.5" fill="#15171b">participants[]</text>
-<line x1="256" y1="131.0" x2="400" y2="131.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="135.5">pseudonymous IDs, pairs/groups</text>
-<rect x="84" y="152" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
-<text class="l" x="94" y="169.5" fill="#15171b">demography</text>
-<line x1="290" y1="165.0" x2="400" y2="165.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="169.5">age, gender, language, ...</text>
-<rect x="84" y="186" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
-<text class="l" x="94" y="203.5" fill="#15171b">other</text>
-<line x1="290" y1="199.0" x2="400" y2="199.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="203.5">surveys, trait scores, non-process data</text>
-<rect x="84" y="220" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
-<text class="l" x="94" y="237.5" fill="#15171b">sessions[]</text>
-<line x1="290" y1="233.0" x2="400" y2="233.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="237.5">one or more per participant</text>
-<rect x="118" y="254" width="200" height="26" rx="5" fill="#1d3fe3" stroke="#1d3fe3" stroke-width="1.2"/>
-<text class="l" x="128" y="271.5" fill="#ffffff">trials[]</text>
-<line x1="324" y1="267.0" x2="400" y2="267.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="271.5">the unit an LLM reads</text>
-<rect x="152" y="288" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
-<text class="l" x="162" y="305.5" fill="#1d5e41">display</text>
-<line x1="358" y1="301.0" x2="400" y2="301.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="305.5">what the participant saw</text>
-<rect x="186" y="322" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
-<text class="l" x="196" y="339.5" fill="#1d5e41">options · attributes</text>
-<line x1="392" y1="335.0" x2="400" y2="335.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="339.5">what is chosen between, and on what</text>
-<rect x="186" y="356" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
-<text class="l" x="196" y="373.5" fill="#1d5e41">areas[]</text>
-<line x1="392" y1="369.0" x2="400" y2="369.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="373.5">AOIs: content, position, visibility</text>
-<rect x="186" y="390" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
-<text class="l" x="196" y="407.5" fill="#1d5e41">screens · structure</text>
-<line x1="392" y1="403.0" x2="400" y2="403.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="407.5">screen sequence; task tree / graph</text>
-<rect x="152" y="424" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
-<text class="l" x="162" y="441.5" fill="#142cb0">trace[]</text>
-<line x1="358" y1="437.0" x2="400" y2="437.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="441.5">what they did: ordered events</text>
-<rect x="152" y="458" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
-<text class="l" x="162" y="475.5" fill="#142cb0">samples[]</text>
-<line x1="358" y1="471.0" x2="400" y2="471.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="475.5">dense cursor / gaze streams</text>
-<rect x="152" y="492" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
-<text class="l" x="162" y="509.5" fill="#142cb0">process_summary</text>
-<line x1="358" y1="505.0" x2="400" y2="505.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="509.5">trial-level process measures</text>
-<rect x="152" y="526" width="200" height="26" rx="5" fill="#fdf0e4" stroke="#c76a1c" stroke-width="1.2"/>
-<text class="l" x="162" y="543.5" fill="#8a4510">choice</text>
-<line x1="358" y1="539.0" x2="400" y2="539.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
-<text class="n" x="408" y="543.5">the outcome: option, response, RT</text>
-<rect x="16" y="574" width="14" height="14" rx="3" fill="#f2eefb" stroke="#6b4fc4"/>
-<text class="n" x="36" y="585.5">study level</text>
-<rect x="147.4" y="574" width="14" height="14" rx="3" fill="#ffffff" stroke="#8a8f9c"/>
-<text class="n" x="167.4" y="585.5">participant level</text>
-<rect x="323.20000000000005" y="574" width="14" height="14" rx="3" fill="#e6f4ee" stroke="#2f8f63"/>
-<text class="n" x="343.20000000000005" y="585.5">what was seen</text>
-<rect x="469.40000000000003" y="574" width="14" height="14" rx="3" fill="#eef1fd" stroke="#1d3fe3"/>
-<text class="n" x="489.40000000000003" y="585.5">what was done</text>
-<rect x="615.6" y="574" width="14" height="14" rx="3" fill="#fdf0e4" stroke="#c76a1c"/>
-<text class="n" x="635.6" y="585.5">outcome</text>
-</svg>
-          <figcaption>The OpenTrace study schema, version 0.2.1-draft.</figcaption>
-        </figure>
-
-        <div class="trial-parts">
-          <div class="trial-part seen">
-            <h3>display</h3>
-            <p>The options and attributes, and every area of interest with its content, position and visibility (e.g. hidden until opened in Mouselab). Values the participant never saw, like a bandit arm's true mean, are marked as hidden.</p>
+    <section id="team">
+      <h2>Team</h2>
+      <ul class="people">
+        <li>
+          <img src="https://github.com/michaelschulte.png?size=160" alt="" width="64" height="64" loading="lazy">
+          <div>
+          <strong>Michael Schulte-Mecklenbeck</strong>
+          <span class="affil">University of Bern; Max Planck Institute for Human Development</span>
+          <a href="https://schulte-mecklenbeck.com">schulte-mecklenbeck.com</a> ·
+          <a href="https://github.com/michaelschulte">github.com/michaelschulte</a>
           </div>
-          <div class="trial-part done">
-            <h3>trace &amp; samples</h3>
-            <p>An ordered list of events: fixations, box openings, cursor moves, utterances. Each one points to an area. Dense cursor and gaze streams sit next to it, with their time base and coordinate frame declared.</p>
+        </li>
+        <li>
+          <img src="https://github.com/dwulff.png?size=160" alt="" width="64" height="64" loading="lazy">
+          <div>
+          <strong>Dirk U. Wulff</strong>
+          <span class="affil">Max Planck Institute for Human Development; Vienna University of Economics and Business</span>
+          <a href="https://github.com/dwulff">github.com/dwulff</a>
           </div>
-          <div class="trial-part out">
-            <h3>choice</h3>
-            <p>The chosen option or free response, response time and what it was measured from, accuracy, and payoff.</p>
-          </div>
-        </div>
-
-        <pre class="schema-example"><code><span class="c">// one Mouselab trial (Johnson et al., 2008), abbreviated</span>
-{
-  <span class="k">"trial_id"</span>: <span class="s">"T001"</span>, <span class="k">"timing"</span>: <span class="s">"timestamped"</span>,
-  <span class="k">"display"</span>: {
-    <span class="k">"task"</span>: <span class="s">"Choose the gamble you prefer."</span>,
-    <span class="k">"options"</span>: [
-      { <span class="k">"option_id"</span>: <span class="s">"A"</span>, <span class="k">"description"</span>: <span class="s">"6000 with p = .2, otherwise 3000"</span> },
-      { <span class="k">"option_id"</span>: <span class="s">"B"</span>, <span class="k">"description"</span>: <span class="s">"4000 with p = .5, otherwise 1200"</span> } ],
-    <span class="k">"areas"</span>: [
-      { <span class="k">"area_id"</span>: <span class="s">"A.outcome.1"</span>, <span class="k">"role"</span>: <span class="s">"cell"</span>, <span class="k">"option_id"</span>: <span class="s">"A"</span>,
-        <span class="k">"attribute_id"</span>: <span class="s">"outcome"</span>, <span class="k">"content"</span>: { <span class="k">"text"</span>: <span class="s">"6000"</span> },
-        <span class="k">"visibility"</span>: <span class="s">"on_acquisition"</span> } ]
-  },
-  <span class="k">"trace"</span>: [
-    { <span class="k">"event_index"</span>: <span class="n">1</span>, <span class="k">"event_type"</span>: <span class="s">"aoi_visit"</span>, <span class="k">"onset_ms"</span>: <span class="n">5270</span>, <span class="k">"duration_ms"</span>: <span class="n">60</span>,
-      <span class="k">"area_id"</span>: <span class="s">"A.outcome.1"</span>, <span class="k">"value_raw"</span>: <span class="s">"6000"</span> },
-    <span class="c">// ... 26 more box visits ...</span>
-    { <span class="k">"event_index"</span>: <span class="n">28</span>, <span class="k">"event_type"</span>: <span class="s">"choice"</span>, <span class="k">"onset_ms"</span>: <span class="n">36690</span>, <span class="k">"option_id"</span>: <span class="s">"B"</span> }
-  ],
-  <span class="k">"choice"</span>: { <span class="k">"option_id"</span>: <span class="s">"B"</span>, <span class="k">"rt_ms"</span>: <span class="n">36690</span>,
-              <span class="k">"rt_definition"</span>: <span class="s">"first click on a choice button"</span> }
-}</code></pre>
-
-        <div class="principles">
-          <div class="principle">
-            <h3>Paradigm-general</h3>
-            <p>Fixations, cell openings, cursor events and coded utterances share one event vocabulary and point to the same kind of area. One query works across methods.</p>
-          </div>
-          <div class="principle">
-            <h3>Unknown stays unknown</h3>
-            <p>Missing onsets, unrecorded trial order or an unknown left/right mapping are written as <code>null</code> and flagged, never filled with made-up values.</p>
-          </div>
-          <div class="principle">
-            <h3>Ready for models</h3>
-            <p>Each trial reads on its own. Hidden values, inferred labels and variables computed from the outcome are marked, so prediction benchmarks don't leak the answer.</p>
-          </div>
-          <div class="principle">
-            <h3>JSON and CSV</h3>
-            <p>Field names match the tabular standard (<code>trace_events_core.csv</code>, <code>trials_core.csv</code>), so a dataset converts between the two without loss.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ SCOPE ============ -->
-    <section class="section" id="scope">
-      <div class="section-label"><span>04</span> Scope &amp; rules</div>
-      <div class="section-body">
-        <h2>What fits, and how we work.</h2>
-        <div class="checklists">
-          <div class="checklist">
-            <h3>Inclusion criteria</h3>
-            <ul>
-              <li>The study primarily investigates <strong>decision processes</strong> using a process-tracing method.</li>
-              <li><strong>Raw, trial-level data</strong> — not aggregated results.</li>
-              <li>Data can be converted to a structured, text-based format. Continuous recordings (eye-, mouse-tracking samples) are exported as row-wise CSV.</li>
-              <li>You have <strong>permission to share</strong> all materials, including stimuli.</li>
-              <li>Multilingual studies are welcome; metadata, variable names, and participant IDs are in English.</li>
-            </ul>
-          </div>
-          <div class="checklist">
-            <h3>Participation rules</h3>
-            <ul>
-              <li><strong>Co-authorship:</strong> all data contributors are co-authors on the database paper.</li>
-              <li><strong>Open data:</strong> contributed data becomes publicly available under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> once merged.</li>
-              <li><strong>Publication embargo:</strong> analyses based on the OpenTrace database are not published before the official paper is out.</li>
-              <li><strong>Contact first:</strong> open an issue before you start processing a dataset, so no work is duplicated.</li>
-            </ul>
-          </div>
-        </div>
-        <p class="note">Each submission is evaluated individually. If you are unsure whether your data fits, open an issue and ask.</p>
-      </div>
-    </section>
-
-    <!-- ============ CONTRIBUTE ============ -->
-    <section class="section section-dark" id="contribute">
-      <div class="section-label"><span>05</span> Contribute</div>
-      <div class="section-body">
-        <h2>How to contribute a dataset.</h2>
-        <p>
-          Contributions arrive as pull requests on GitHub — one folder per study,
-          named <code>authorYEAR_title</code>.
-        </p>
-
-        <ol class="steps">
-          <li>
-            <span class="step-num">0</span>
-            <h3>Check &amp; contact</h3>
-            <p>Make sure nobody is already processing your dataset, then open an issue announcing it.</p>
-          </li>
-          <li>
-            <span class="step-num">1</span>
-            <h3>Fork &amp; branch</h3>
-            <p>Fork the repository and create a branch named after your study, e.g. <code>smith2020_mouselab</code>.</p>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <h3>Prepare the folder</h3>
-            <p>Place raw files in <code>original_data/</code> and write a script that recodes them to the codebook and writes <code>processed_data/</code>.</p>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <h3>Check</h3>
-            <p>The script runs from a clean clone, the reproduction test passes, column names match <code>CODEBOOK.csv</code>, and the README cites the original source.</p>
-          </li>
-          <li>
-            <span class="step-num">4</span>
-            <h3>Open a pull request</h3>
-            <p>Push your branch and open a PR. Maintainers review and comment; fixes go to the same branch.</p>
-          </li>
-        </ol>
-
-        <h3 class="subhead">Four required files</h3>
-        <p>
-          Every submission must contain these four parts. Together they let anyone
-          check that the converted data still tell the same story as the original study.
-        </p>
-        <ol class="required-files">
-          <li>
-            <span class="file-num">1</span>
-            <h4>Raw data</h4>
-            <p class="file-path"><code>original_data/</code></p>
-            <p>The data as originally recorded or published, unaltered: trial-level files from the experiment software, eye-tracker, or the original OSF / repository deposit. Use open formats (CSV, TXT, JSON) where possible, and say in the README where the files came from.</p>
-          </li>
-          <li>
-            <span class="file-num">2</span>
-            <h4>Transformed data</h4>
-            <p class="file-path"><code>processed_data/</code></p>
-            <p>The same data in the OpenTrace format — a study JSON that validates against the <a href="schema/study.schema.json">schema</a>, or the equivalent CSV tables — with participant IDs pseudonymised. Nothing is dropped or aggregated: exclusions are flagged, not deleted.</p>
-          </li>
-          <li>
-            <span class="file-num">3</span>
-            <h4>Transformation code</h4>
-            <p class="file-path"><code>preprocess_data.py</code> or <code>.R</code></p>
-            <p>A script that reads <em>only</em> the raw data and writes the transformed data, with no manual steps in between. It runs from a clean clone, uses relative paths, lists its package dependencies, and is commented where recoding decisions are made.</p>
-          </li>
-          <li>
-            <span class="file-num">4</span>
-            <h4>Reproduction test</h4>
-            <p class="file-path"><code>test_reproduction.py</code> or <code>.R</code></p>
-            <p>A test that computes the original paper's key effects — e.g. choice proportions, mean acquisition times per condition, a reported test statistic — once from the raw data and once from the transformed data. It passes only if both match each other and the published values within a stated tolerance.</p>
-          </li>
-        </ol>
-
-        <div class="tree-wrap">
-          <pre class="schema-example tree"><code><span class="c"># one study, one folder</span>
-<span class="k">smith2020_mouselab/</span>
-├── README.md              <span class="c"># citation, data source, notes</span>
-├── <span class="k">original_data/</span>         <span class="c"># 1 · raw files, open formats</span>
-├── <span class="k">processed_data/</span>        <span class="c"># 2 · transformed data</span>
-│   ├── exp1.csv
-│   └── exp2.csv
-├── preprocess_data.py     <span class="c"># 3 · raw → transformed (or .R)</span>
-└── test_reproduction.py   <span class="c"># 4 · effects reproduce (or .R)</span>
-
-CODEBOOK.csv               <span class="c"># shared standard column names</span></code></pre>
-          <div class="contribute-grid two">
-            <a class="contribute-card" href="https://github.com/michaelschulte/OpenTrace/issues/new">
-              <h3>Announce a dataset</h3>
-              <p>Tell us which study you'd like to add before you start.</p>
-              <span class="card-cta">Open an issue&nbsp;→</span>
-            </a>
-            <a class="contribute-card" href="https://github.com/michaelschulte/OpenTrace/issues">
-              <h3>Comment on the standard</h3>
-              <p>Tell us where the data model fits your paradigm — and where it breaks.</p>
-              <span class="card-cta">Join the discussion&nbsp;→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PEOPLE ============ -->
-    <section class="section" id="people">
-      <div class="section-label"><span>06</span> People</div>
-      <div class="section-body">
-        <h2>Who is behind this.</h2>
-        <p class="role-label">Project leads</p>
-        <div class="people-grid">
-          <div class="person">
-            <p class="person-name">Michael Schulte-Mecklenbeck</p>
-            <p class="person-affil">University of Bern · Max Planck Institute for Human Development</p>
-            <p class="person-bio">
-              Decision researcher working on process-tracing methods — how people
-              search for, attend to, and integrate information before they choose.
-            </p>
-            <p class="person-links">
-              <a href="https://schulte-mecklenbeck.com">schulte-mecklenbeck.com</a>
-              <a href="https://github.com/michaelschulte">github.com/michaelschulte</a>
-            </p>
-          </div>
-          <div class="person">
-            <p class="person-name">Dirk U. Wulff</p>
-            <p class="person-affil">Max Planck Institute for Human Development · Vienna University of Economics and Business</p>
-            <p class="person-bio">
-              Cognitive scientist studying search, learning, and decision making,
-              with a focus on computational methods and open tools for behavioral research.
-            </p>
-            <p class="person-links">
-              <a href="https://github.com/dwulff">github.com/dwulff</a>
-            </p>
-          </div>
-        </div>
-      </div>
+        </li>
+      </ul>
+      <p>
+        Questions and dataset proposals are handled through
+        <a href="https://github.com/michaelschulte/OpenTrace/issues">GitHub issues</a>.
+        See the list of <a href="contributors.html">contributors</a>.
+      </p>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <p>OpenTrace — a community database of process-tracing data in decision research.</p>
-    <p>
-      <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a>
-      · Data under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code under MIT License · © 2026 Michael Schulte-Mecklenbeck
-    </p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Trace-101: a community database of process-tracing data in decision research.</p>
+      <p>
+        Data: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·
+        Code: MIT License ·
+        <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a> ·
+        © 2026 Michael Schulte-Mecklenbeck
+      </p>
+    </div>
   </footer>
 
 </body>

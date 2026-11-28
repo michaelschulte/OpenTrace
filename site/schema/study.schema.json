@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openprocess.org/schemas/study.schema.json",
-  "title": "OpenProcess study object",
+  "title": "Trace-101 study object",
   "description": "One JSON document per study (schema 0.2.1-draft). Holds study information plus every participant, session and trial, with what the participant saw (display), what they did (trace, samples) and the outcome (choice). Field names follow TRACE_STANDARD_DRAFT.md (0.4.0-draft) so JSON and the CSV core tables map one to one. Timestamps are trial-relative milliseconds; IDs are strings; participant IDs are pseudonymous. Unknown is written as null, never as a made-up value: absence and ignorance are different states.",
   "type": "object",
   "required": [
@@ -55,18 +55,15 @@
         "none"
       ]
     },
-    "modality": {
+    "method": {
+      "description": "Process-tracing method. The six values correspond to the method categories of the Trace-101 database. The specific tool or device (for example MouselabWEB, a decision moving window, or an eye-tracker model) is recorded in source_tool.",
       "enum": [
-        "mouselab",
-        "mouselabweb",
-        "information_board",
         "eye_tracking",
         "mouse_tracking",
-        "decision_moving_window",
-        "verbal",
-        "physio",
-        "mixed",
-        "other"
+        "information_board",
+        "verbal_protocol",
+        "physiological",
+        "response_time"
       ]
     },
     "provenance": {
@@ -89,7 +86,7 @@
         "citation",
         "task_domain",
         "task_structure",
-        "modalities",
+        "methods",
         "license",
         "sharing_status",
         "ethics_statement"
@@ -113,6 +110,7 @@
         },
         "task_domain": {
           "type": "string",
+          "description": "Task domain: the kind of task the participants performed. Use one of the example values where it applies; otherwise a short lower-case label.",
           "examples": [
             "risky_choice",
             "consumer_choice",
@@ -141,14 +139,15 @@
             "other"
           ]
         },
-        "modalities": {
+        "methods": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/$defs/modality"
+            "$ref": "#/$defs/method"
           }
         },
         "source_tool": {
+          "description": "The specific tool or device used to record the process data, for example MouselabWEB, a decision moving window, or an eye-tracker model.",
           "type": "string"
         },
         "n_participants": {
@@ -184,7 +183,7 @@
           "description": "What onset_ms = 0 means, if not the onset of the main decision screen."
         },
         "acquisition": {
-          "description": "Per-modality acquisition metadata (TRACE_STANDARD_DRAFT.md section 10), keyed by modality, plus granularity. Participant- or session-level acquisition overrides it.",
+          "description": "Per-method acquisition metadata (TRACE_STANDARD_DRAFT.md section 10), keyed by method, plus granularity. Participant- or session-level acquisition overrides it.",
           "type": "object",
           "properties": {
             "granularity": {
@@ -1180,8 +1179,8 @@
         "event_type": {
           "$ref": "#/$defs/event_type"
         },
-        "source_modality": {
-          "$ref": "#/$defs/modality"
+        "source_method": {
+          "$ref": "#/$defs/method"
         },
         "screen_id": {
           "$ref": "#/$defs/nullable_id"
@@ -1457,6 +1456,7 @@
           "enum": [
             "cursor",
             "gaze",
+            "physiological",
             "agent_position",
             "other"
           ]

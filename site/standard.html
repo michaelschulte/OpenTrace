@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data standard — Trace-101</title>
+  <meta name="description" content="The Trace-101 data standard: one JSON document per study, with the trial as the unit of description.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='22' r='4' fill='%23c8102e'/%3E%3Ccircle cx='17' cy='10' r='5' fill='%23c8102e'/%3E%3Ccircle cx='26' cy='18' r='3' fill='%23c8102e'/%3E%3Cpath d='M8 22 L17 10 L26 18' stroke='%23c8102e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Trace-101</a>
+      <nav aria-label="Site">
+        <a href="index.html">Overview</a>
+        <a href="standard.html" aria-current="page">Data standard</a>
+        <a href="contribute.html">Contribute</a>
+        <a href="datasets.html">Open datasets</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="https://github.com/michaelschulte/OpenTrace">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap doc">
+
+    <h1>Data standard</h1>
+    <p class="subtitle">Schema version 0.2.1 (draft)</p>
+
+    <p>
+      Each study is stored as one JSON document. The structure is the same for
+      all methods: eye-tracking, mouse-tracking, information boards, verbal
+      protocols, physiological measures, and response times. The unit of description is the trial. A trial
+      records what the participant saw, what the participant did, and what
+      the participant chose.
+    </p>
+    <p>
+      The formal definition is the
+      <a href="schema/study.schema.json">JSON Schema file</a>
+      (JSON Schema, draft 2020-12). The standard is a draft and may change.
+      Each study document records the schema version it was written for.
+      Comments are welcome as
+      <a href="https://github.com/michaelschulte/OpenTrace/issues">GitHub issues</a>.
+    </p>
+
+    <h2 id="structure">Structure</h2>
+    <figure>
+      <div class="figure-scroll">
+        <img src="schema/schema-tree.svg" width="708" height="600"
+             alt="Tree diagram of the study schema. A study contains study_info, layouts, and participants. A participant contains demography, other, and sessions. A session contains trials. A trial contains display (options, attributes, areas, screens, structure), trace, samples, process_summary, and choice.">
+      </div>
+      <figcaption>Structure of a study document.</figcaption>
+    </figure>
+
+    <h2 id="study">Study information</h2>
+    <p>
+      Each study document starts with a <code>study_info</code> block that
+      classifies the study. These fields are what users of the database
+      filter on.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Content</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>methods</code></td>
+            <td>The process-tracing methods used in the study. The values are the six method categories of the database: <code>eye_tracking</code>, <code>mouse_tracking</code>, <code>information_board</code>, <code>verbal_protocol</code>, <code>physiological</code>, and <code>response_time</code>. A study that combined methods lists each of them.</td>
+          </tr>
+          <tr>
+            <td><code>source_tool</code></td>
+            <td>The specific tool or device, for example MouselabWEB, a decision moving window, or an eye-tracker model.</td>
+          </tr>
+          <tr>
+            <td><code>task_domain</code></td>
+            <td>The kind of task the participants performed, for example <code>risky_choice</code>, <code>intertemporal_choice</code>, or <code>strategic_game</code>.</td>
+          </tr>
+          <tr>
+            <td><code>task_structure</code></td>
+            <td>How the task was laid out: for example an option-by-attribute grid, a set of options, a payoff matrix, or a sequence of sampled outcomes.</td>
+          </tr>
+          <tr>
+            <td><code>citation</code></td>
+            <td>The reference of the study, or a description if it is unpublished.</td>
+          </tr>
+          <tr>
+            <td><code>license</code><br><code>sharing_status</code><br><code>ethics_statement</code></td>
+            <td>The terms under which the data are shared and the ethical basis for sharing them.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="trial">Components of a trial</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Content</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>display</code></td>
+            <td>What the participant saw: the options, the attributes, and every area of interest with its content, position, and visibility (for example, hidden until opened in Mouselab). Values that the participant never saw, such as the true mean of a bandit arm, are marked as hidden.</td>
+          </tr>
+          <tr>
+            <td><code>trace</code></td>
+            <td>What the participant did: an ordered list of events, such as fixations, box openings, cursor movements, and utterances. Each event refers to an area of the display.</td>
+          </tr>
+          <tr>
+            <td><code>samples</code></td>
+            <td>Dense cursor or gaze recordings, with their time base and coordinate frame declared.</td>
+          </tr>
+          <tr>
+            <td><code>process_summary</code></td>
+            <td>Trial-level process measures. This is the only process information for datasets that were published in aggregated form.</td>
+          </tr>
+          <tr>
+            <td><code>choice</code></td>
+            <td>The outcome: the chosen option or free response, the response time and its definition, accuracy, and payoff.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="example">Example</h2>
+    <p>One Mouselab trial (Johnson et al., 2008), abbreviated.</p>
+<pre><code>{
+  "trial_id": "T001", "trial_order": 1, "timing": "timestamped",
+  "display": {
+    "task": "Choose the gamble you prefer.",
+    "options": [
+      { "option_id": "A", "description": "6000 with p = .2, otherwise 3000" },
+      { "option_id": "B", "description": "4000 with p = .5, otherwise 1200" } ],
+    "areas": [
+      { "area_id": "A.outcome.1", "role": "cell", "option_id": "A",
+        "attribute_id": "outcome", "content": { "text": "6000" },
+        "visibility": "on_acquisition" } ]
+  },
+  "trace": [
+    { "event_index": 1, "event_type": "aoi_visit", "onset_ms": 5270,
+      "duration_ms": 60, "area_id": "A.outcome.1", "value_raw": "6000" },
+    ... 26 further box visits ...
+    { "event_index": 28, "event_type": "choice", "onset_ms": 36690,
+      "option_id": "B" }
+  ],
+  "choice": { "option_id": "B", "rt_ms": 36690,
+              "rt_definition": "first click on a choice button" }
+}</code></pre>
+
+    <h2 id="validation">Validation</h2>
+    <p>
+      A study document can be checked against the schema with any JSON Schema
+      validator that supports draft 2020-12. In Python, with the
+      <code>jsonschema</code> package:
+    </p>
+<pre><code>import json
+from jsonschema import Draft202012Validator
+
+schema = json.load(open("study.schema.json"))
+study = json.load(open("processed_data/study.json"))
+
+for error in Draft202012Validator(schema).iter_errors(study):
+    print(list(error.path), error.message)</code></pre>
+    <p>The file is valid if nothing is printed.</p>
+
+    <h2 id="principles">Design principles</h2>
+    <ul>
+      <li><strong>One vocabulary for all methods.</strong> Fixations, box openings, cursor events, and coded utterances use the same event types and refer to the same kind of area. The same query can be applied to data from different methods.</li>
+      <li><strong>Unknown values stay unknown.</strong> Missing onsets, unrecorded trial order, or an unknown left/right mapping are written as <code>null</code> and flagged. They are not replaced by assumed values.</li>
+      <li><strong>Each trial is self-contained.</strong> Hidden values, inferred labels, and variables computed from the outcome are marked. Models that predict choices can therefore be evaluated without access to the outcome.</li>
+    </ul>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Trace-101: a community database of process-tracing data in decision research.</p>
+      <p>
+        Data: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·
+        Code: MIT License ·
+        <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a> ·
+        © 2026 Michael Schulte-Mecklenbeck
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

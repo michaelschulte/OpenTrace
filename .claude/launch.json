@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "sh", "runtimeArgs": ["-c", "cd /private/tmp/claude-502/-Users-dirk-wulff-Library-CloudStorage-Dropbox-2-0-Dirk-Wulff-Work-Software-OpenTrace/abec26f0-ff01-4428-8d25-a8728cdb10fa/scratchpad/site && exec python3 -m http.server 8765"], "port": 8765, "autoPort": false }
+  ]
+}

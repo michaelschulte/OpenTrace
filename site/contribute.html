@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribute — Trace-101</title>
+  <meta name="description" content="How to contribute a dataset to Trace-101: required files, folder structure, and the pull-request procedure.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='22' r='4' fill='%23c8102e'/%3E%3Ccircle cx='17' cy='10' r='5' fill='%23c8102e'/%3E%3Ccircle cx='26' cy='18' r='3' fill='%23c8102e'/%3E%3Cpath d='M8 22 L17 10 L26 18' stroke='%23c8102e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Trace-101</a>
+      <nav aria-label="Site">
+        <a href="index.html">Overview</a>
+        <a href="standard.html">Data standard</a>
+        <a href="contribute.html" aria-current="page">Contribute</a>
+        <a href="datasets.html">Open datasets</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="https://github.com/michaelschulte/OpenTrace">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap doc">
+
+    <h1>Contribution guide</h1>
+    <p class="subtitle">How to add a dataset to Trace-101</p>
+
+    <p>
+      A contribution is one folder per study, submitted as a pull request on
+      <a href="https://github.com/michaelschulte/OpenTrace">GitHub</a>.
+      Please read the <a href="index.html#scope">scope</a> and the
+      <a href="index.html#terms">terms of participation</a> first.
+    </p>
+
+    <h2 id="before">Before you start</h2>
+    <ol>
+      <li>Check the <a href="https://github.com/michaelschulte/OpenTrace/issues">open issues</a> to make sure that nobody is already processing the dataset.</li>
+      <li><a href="https://github.com/michaelschulte/OpenTrace/issues/new">Open a new issue</a> that names the study, the method, and the source of the data. Wait for a short confirmation before you begin.</li>
+      <li>Confirm that you may share the data and the stimuli. Using copyrighted stimuli in a laboratory study does not by itself give the right to publish them online.</li>
+    </ol>
+
+    <h2 id="files">Required files</h2>
+    <p>
+      Every submission contains four parts. Together they allow anyone to
+      check that the converted data lead to the same results as the original
+      study.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Part</th><th>Location</th><th>Requirements</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Raw data</td>
+            <td><code>original_data/</code></td>
+            <td>The data as originally recorded or published, unaltered. Use open formats (CSV, TXT, JSON) where possible. State the source of the files in the README.</td>
+          </tr>
+          <tr>
+            <td>2. Converted data</td>
+            <td><code>processed_data/</code></td>
+            <td>The same data in the Trace-101 format: one file, <code>study.json</code>, that <a href="standard.html#validation">validates</a> against the <a href="schema/study.schema.json">schema</a>. Participant IDs are pseudonymised. No data are removed or aggregated. Exclusions are flagged, not deleted.</td>
+          </tr>
+          <tr>
+            <td>3. Conversion script</td>
+            <td><code>preprocess_data.py</code> or <code>.R</code></td>
+            <td>Reads only the raw data and writes the converted data, with no manual steps. Runs from a clean clone, uses relative paths, lists its package dependencies, and is commented where recoding decisions are made.</td>
+          </tr>
+          <tr>
+            <td>4. Reproduction test</td>
+            <td><code>test_reproduction.py</code> or <code>.R</code></td>
+            <td>Computes the main results of the original article (for example choice proportions, mean acquisition times per condition, or a reported test statistic) once from the raw data and once from the converted data. The test passes only if both agree with each other and with the published values within a stated tolerance. For an unpublished study, the test compares the raw and the converted data only.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="folder">Folder structure</h2>
+    <p>Name the folder <code>authorYEAR_keyword</code>, for example <code>smith2020_mouselab</code>.</p>
+<pre><code>smith2020_mouselab/
+├── README.md              citation or study description, data source, notes
+├── original_data/         1. raw files
+├── processed_data/        2. converted data (study.json)
+├── preprocess_data.py     3. conversion script (or .R)
+└── test_reproduction.py   4. reproduction test (or .R)</code></pre>
+    <p>
+      Field names follow the <a href="standard.html">data standard</a>. If
+      your data contain a variable that the standard does not cover, describe
+      it in your issue.
+    </p>
+    <p class="note">A worked example folder is in preparation.</p>
+
+    <h2 id="procedure">Procedure</h2>
+    <ol>
+      <li>
+        Fork the repository on GitHub, clone your fork, and create a branch named after the study.
+<pre><code>git clone https://github.com/YOUR-USERNAME/OpenTrace.git
+cd OpenTrace
+git checkout -b smith2020_mouselab</code></pre>
+      </li>
+      <li>Create the study folder, add the raw data, and write the conversion script and the reproduction test.</li>
+      <li>Go through the <a href="#checklist">checklist</a> below.</li>
+      <li>
+        Commit the folder and push the branch to your fork.
+<pre><code>git add smith2020_mouselab
+git commit -m "Add smith2020_mouselab"
+git push -u origin smith2020_mouselab</code></pre>
+      </li>
+      <li>Open a pull request from your branch to the main branch of the Trace-101 repository. A maintainer reviews the submission and comments on the pull request. Corrections are pushed to the same branch.</li>
+    </ol>
+    <p>
+      GitHub rejects files larger than 100&nbsp;MB. If your dataset contains
+      such files, which is common for raw gaze or cursor samples, mention
+      this in your issue before you submit.
+    </p>
+
+    <h2 id="checklist">Checklist</h2>
+    <ul class="checklist">
+      <li>The README cites the original study, or describes it if it is unpublished, and states the source of the data.</li>
+      <li><code>original_data/</code> contains the unaltered raw files.</li>
+      <li>The conversion script runs without errors from a clean clone.</li>
+      <li>The converted data validate against the schema.</li>
+      <li>Participant IDs are pseudonymised, and the data contain no identifying information.</li>
+      <li>The reproduction test passes: the converted data reproduce the main published results.</li>
+    </ul>
+
+    <h2 id="licence">Licence</h2>
+    <p>
+      Contributed data are published under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+      once the pull request is merged. Code in the repository is published
+      under the MIT License. Analyses based on the combined Trace-101
+      database may not be published before the database article is released.
+      Contributors remain free to use their own data.
+    </p>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Trace-101: a community database of process-tracing data in decision research.</p>
+      <p>
+        Data: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·
+        Code: MIT License ·
+        <a href="https://github.com/michaelschulte/OpenTrace">Source on GitHub</a> ·
+        © 2026 Michael Schulte-Mecklenbeck
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

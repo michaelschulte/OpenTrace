@@ -1,0 +1,94 @@
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 600" width="100%" style="max-width:708px" role="img" aria-labelledby="st-title st-desc">
+<title id="st-title">Trace-101 study JSON schema tree</title>
+<desc id="st-desc">A study holds study_info, layouts and participants; participants hold demography, other and sessions; sessions hold trials; each trial holds display (options, attributes, areas, screens, structure), trace, samples, process_summary and choice.</desc>
+<style>.l{font:500 13px ui-monospace,monospace}.n{font:400 12.5px system-ui,sans-serif;fill:#5a5f6b}.e{stroke:#b9b5aa;stroke-width:1.2;fill:none}</style>
+<path class="e" d="M30 42 V63.0 H50"/>
+<path class="e" d="M30 42 V97.0 H50"/>
+<path class="e" d="M30 42 V131.0 H50"/>
+<path class="e" d="M64 144 V165.0 H84"/>
+<path class="e" d="M64 144 V199.0 H84"/>
+<path class="e" d="M64 144 V233.0 H84"/>
+<path class="e" d="M98 246 V267.0 H118"/>
+<path class="e" d="M132 280 V301.0 H152"/>
+<path class="e" d="M166 314 V335.0 H186"/>
+<path class="e" d="M166 314 V369.0 H186"/>
+<path class="e" d="M166 314 V403.0 H186"/>
+<path class="e" d="M132 280 V437.0 H152"/>
+<path class="e" d="M132 280 V471.0 H152"/>
+<path class="e" d="M132 280 V505.0 H152"/>
+<path class="e" d="M132 280 V539.0 H152"/>
+<rect x="16" y="16" width="200" height="26" rx="5" fill="#15171b" stroke="#15171b" stroke-width="1.2"/>
+<text class="l" x="26" y="33.5" fill="#ffffff">study</text>
+<line x1="222" y1="29.0" x2="400" y2="29.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="33.5">one JSON document per study</text>
+<rect x="50" y="50" width="200" height="26" rx="5" fill="#f2eefb" stroke="#6b4fc4" stroke-width="1.2"/>
+<text class="l" x="60" y="67.5" fill="#4a3399">study_info</text>
+<line x1="256" y1="63.0" x2="400" y2="63.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="67.5">method, task, license, timing, experiments</text>
+<rect x="50" y="84" width="200" height="26" rx="5" fill="#f2eefb" stroke="#6b4fc4" stroke-width="1.2"/>
+<text class="l" x="60" y="101.5" fill="#4a3399">layouts[]</text>
+<line x1="256" y1="97.0" x2="400" y2="97.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="101.5">reusable screens, merged into trials</text>
+<rect x="50" y="118" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="60" y="135.5" fill="#15171b">participants[]</text>
+<line x1="256" y1="131.0" x2="400" y2="131.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="135.5">pseudonymous IDs, pairs/groups</text>
+<rect x="84" y="152" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="94" y="169.5" fill="#15171b">demography</text>
+<line x1="290" y1="165.0" x2="400" y2="165.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="169.5">age, gender, language, ...</text>
+<rect x="84" y="186" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="94" y="203.5" fill="#15171b">other</text>
+<line x1="290" y1="199.0" x2="400" y2="199.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="203.5">surveys, trait scores, non-process data</text>
+<rect x="84" y="220" width="200" height="26" rx="5" fill="#ffffff" stroke="#8a8f9c" stroke-width="1.2"/>
+<text class="l" x="94" y="237.5" fill="#15171b">sessions[]</text>
+<line x1="290" y1="233.0" x2="400" y2="233.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="237.5">one or more per participant</text>
+<rect x="118" y="254" width="200" height="26" rx="5" fill="#1d3fe3" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="128" y="271.5" fill="#ffffff">trials[]</text>
+<line x1="324" y1="267.0" x2="400" y2="267.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="271.5">the unit of description</text>
+<rect x="152" y="288" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="162" y="305.5" fill="#1d5e41">display</text>
+<line x1="358" y1="301.0" x2="400" y2="301.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="305.5">what the participant saw</text>
+<rect x="186" y="322" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="196" y="339.5" fill="#1d5e41">options · attributes</text>
+<line x1="392" y1="335.0" x2="400" y2="335.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="339.5">what is chosen between, and on what</text>
+<rect x="186" y="356" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="196" y="373.5" fill="#1d5e41">areas[]</text>
+<line x1="392" y1="369.0" x2="400" y2="369.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="373.5">AOIs: content, position, visibility</text>
+<rect x="186" y="390" width="200" height="26" rx="5" fill="#e6f4ee" stroke="#2f8f63" stroke-width="1.2"/>
+<text class="l" x="196" y="407.5" fill="#1d5e41">screens · structure</text>
+<line x1="392" y1="403.0" x2="400" y2="403.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="407.5">screen sequence; task tree / graph</text>
+<rect x="152" y="424" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="162" y="441.5" fill="#142cb0">trace[]</text>
+<line x1="358" y1="437.0" x2="400" y2="437.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="441.5">what they did: ordered events</text>
+<rect x="152" y="458" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="162" y="475.5" fill="#142cb0">samples[]</text>
+<line x1="358" y1="471.0" x2="400" y2="471.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="475.5">dense cursor / gaze streams</text>
+<rect x="152" y="492" width="200" height="26" rx="5" fill="#eef1fd" stroke="#1d3fe3" stroke-width="1.2"/>
+<text class="l" x="162" y="509.5" fill="#142cb0">process_summary</text>
+<line x1="358" y1="505.0" x2="400" y2="505.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="509.5">trial-level process measures</text>
+<rect x="152" y="526" width="200" height="26" rx="5" fill="#fdf0e4" stroke="#c76a1c" stroke-width="1.2"/>
+<text class="l" x="162" y="543.5" fill="#8a4510">choice</text>
+<line x1="358" y1="539.0" x2="400" y2="539.0" stroke="#e4e1d8" stroke-dasharray="2 3"/>
+<text class="n" x="408" y="543.5">the outcome: option, response, RT</text>
+<rect x="16" y="574" width="14" height="14" rx="3" fill="#f2eefb" stroke="#6b4fc4"/>
+<text class="n" x="36" y="585.5">study level</text>
+<rect x="147.4" y="574" width="14" height="14" rx="3" fill="#ffffff" stroke="#8a8f9c"/>
+<text class="n" x="167.4" y="585.5">participant level</text>
+<rect x="323.20000000000005" y="574" width="14" height="14" rx="3" fill="#e6f4ee" stroke="#2f8f63"/>
+<text class="n" x="343.20000000000005" y="585.5">what was seen</text>
+<rect x="469.40000000000003" y="574" width="14" height="14" rx="3" fill="#eef1fd" stroke="#1d3fe3"/>
+<text class="n" x="489.40000000000003" y="585.5">what was done</text>
+<rect x="615.6" y="574" width="14" height="14" rx="3" fill="#fdf0e4" stroke="#c76a1c"/>
+<text class="n" x="635.6" y="585.5">outcome</text>
+</svg>
