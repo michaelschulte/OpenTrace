@@ -89,14 +89,10 @@ li { margin-bottom: .35rem; }
 
 /* ---------- front page ---------- */
 
-.hero { padding: 0 0 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+.hero { padding: 0 0 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; }
 .hero > div { flex: 1 1 28rem; max-width: 44rem; }
-.countdown { flex: none; padding-top: .7rem; border-top: 2px solid var(--text); min-width: 11rem; }
-.countdown p { margin: 0; }
-.countdown .days { font-size: var(--fs-display); font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.countdown .days:has(span:empty), .countdown .days-label:empty { display: none; }
-.countdown .days-label { font-weight: 700; }
-.countdown .deadline { font-size: var(--fs-small); color: var(--muted); margin-top: .3rem; }
+.hero .countdown { flex: none; margin-top: .9rem; }
+.countdown dd:empty { display: none; }
 .hero h1 { font-size: var(--fs-display); }
 .lede { font-size: var(--fs-large); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1.5rem 0 1rem; }

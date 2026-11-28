@@ -76,12 +76,8 @@
           <a href="standard.html">Read the data standard</a>
         </p>
       </div>
-      <!-- Countdown to the contribution deadline. Change the date in data-deadline and in the text. -->
-      <aside class="countdown" data-deadline="2027-04-30" aria-label="Contribution deadline">
-        <p class="days"><span id="days-left"></span></p>
-        <p class="days-label" id="days-label"></p>
-        <p class="deadline">Contributions close on 30&nbsp;April&nbsp;2027.</p>
-      </aside>
+      <!-- Countdown to the contribution deadline. Change the date in data-deadline and in the texts. -->
+      <dl class="total countdown" data-deadline="2027-04-30"><div><dd id="days-left"></dd><dt id="days-label">Contributions close on 30&nbsp;April&nbsp;2027</dt></div></dl>
     </section>
 
     <section id="methods">
@@ -242,9 +238,9 @@
       var now = new Date();
       var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       var days = Math.round((deadline - today) / 86400000);
-      if (days < 0) { box.querySelector('.deadline').textContent = 'Contributions closed on 30 April 2027.'; return; }
+      if (days < 0) { document.getElementById('days-label').textContent = 'Contributions closed on 30 April 2027'; return; }
       document.getElementById('days-left').textContent = days;
-      document.getElementById('days-label').textContent = days === 1 ? 'day left to contribute' : 'days left to contribute';
+      document.getElementById('days-label').textContent = (days === 1 ? 'day' : 'days') + ' left, until 30 April 2027';
     })();
   </script>
 
