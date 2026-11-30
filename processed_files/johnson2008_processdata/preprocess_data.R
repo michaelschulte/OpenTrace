@@ -8,12 +8,19 @@ if (length(file_arg) > 0) {
 } else {
   dataset_dir <- getwd()
 }
-project_dir <- dirname(dataset_dir)
-raw_path <- file.path(project_dir, "rawdata", "Johnson2008", "2options_base.csv")
+# dataset folder lives in <project>/processed_files/<dataset_id>/
+project_dir <- dirname(dirname(dataset_dir))
+# The raw file is private (IP addresses, timestamps) and is not in the public
+# repo. Set JOHNSON2008_RAW to its location, e.g. the private backend's
+# rawdata/Mouselab/Johnson2008/2options_base.csv.
+raw_path <- Sys.getenv(
+  "JOHNSON2008_RAW",
+  file.path(project_dir, "rawdata", "Mouselab", "Johnson2008", "2options_base.csv")
+)
 out_dir <- file.path(dataset_dir, "processed_data")
 
 if (!file.exists(raw_path)) {
-  stop("Raw file not found: ", raw_path, call. = FALSE)
+  stop("Raw file not found: ", raw_path, " (set JOHNSON2008_RAW)", call. = FALSE)
 }
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -509,7 +516,7 @@ derived_measures <- derived_measures[c(
   ))
 )]
 
-# Level 1 broad trace core (Trace Standard 0.3.0-draft). Raw Level 2 event
+# Level 1 broad trace core (Trace Standard 0.4.0-draft). Raw Level 2 event
 # types map onto the standard taxonomy: choice_click -> choice, submit ->
 # response; aoi_visit is the canonical acquisition event.
 std_event_type <- c(

@@ -29,7 +29,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 dataset_id <- "schultemecklenbeck2017_inducing"
 experiment_id <- "inducing_thought_processes"
 modality <- "eye_tracking"
-tool <- "eye_tracker_unspecified"
+tool <- "EyeLink CL"
 
 raw <- read.csv(raw_path, stringsAsFactors = FALSE, na.strings = c("", "NA"))
 raw$raw_row <- seq_len(nrow(raw))
@@ -44,15 +44,26 @@ raw$participant_id <- sprintf("P%03d", raw$vp)
 raw$trial_key <- paste(raw$vp, raw$condition, raw$gamble, sep = "|")
 trial_rows <- raw[!duplicated(raw$trial_key), ]
 trial_rows <- trial_rows[order(trial_rows$raw_row), ]
+# Per the paper, every participant did the FREE block first and the
+# instructed (EV or PH) block second; 24 problems in randomized order within
+# each block. In the source file 15 participants have their instructed block
+# first, so file order is not reliable across blocks. trial_order follows the
+# paper's design (FREE = 1-24, instructed = 25-48), keeping file order within
+# a block; the raw file order is kept as source_file_order.
+trial_rows$source_file_order <- ave(trial_rows$raw_row, trial_rows$participant_id, FUN = seq_along)
+trial_rows$block <- ifelse(trial_rows$condition == "FREE", 1L, 2L)
+trial_rows <- trial_rows[order(trial_rows$participant_id, trial_rows$block, trial_rows$raw_row), ]
 trial_rows$trial_order <- ave(trial_rows$raw_row, trial_rows$participant_id, FUN = seq_along)
+trial_rows <- trial_rows[order(trial_rows$raw_row), ]
 trial_rows$trial_id <- sprintf("T%04d", seq_len(nrow(trial_rows)))
 raw <- merge(raw, trial_rows[c("trial_key", "trial_id", "trial_order")], by = "trial_key", sort = FALSE)
 raw <- raw[order(raw$raw_row), ]
 
 # Block (first/second condition) per participant, in presentation order.
+# Order in which the two conditions appear in the source file (see above).
 block_tab <- unique(raw[c("participant_id", "condition")])
-block_tab$block <- ave(seq_len(nrow(block_tab)), block_tab$participant_id, FUN = seq_along)
-cond_order <- tapply(block_tab$condition, block_tab$participant_id, paste, collapse = "_then_")
+file_cond_order <- tapply(block_tab$condition, block_tab$participant_id, paste, collapse = "_then_")
+instructed <- tapply(raw$condition, raw$participant_id, function(z) setdiff(unique(z), "FREE")[1])
 
 # Gamble number -> task number of the paper's appendix (from 1_DataCleaning.R).
 appendix_task <- c(7, 10, 11, 14, 18, 19, 5, 9, 13, 16, 17, 24,
@@ -188,14 +199,13 @@ tr <- merge(tr, gA, by = "stimcode", sort = FALSE)
 tr <- merge(tr, gB, by = "stimcode", sort = FALSE)
 tr$problem_number <- as.integer(sub("g", "", tr$gamble))
 tr$appendix_task_id <- appendix_task[tr$problem_number]
-tr$block <- block_tab$block[match(paste(tr$participant_id, tr$condition),
-                                  paste(block_tab$participant_id, block_tab$condition))]
 tr <- tr[order(tr$participant_id, tr$trial_order), ]
 
 trials <- data.frame(
   study_id = dataset_id, experiment_id = experiment_id,
   participant_id = tr$participant_id, session_id = "S001", trial_id = tr$trial_id,
   trial_order = tr$trial_order, phase_id = paste0("block", tr$block),
+  source_file_order = tr$source_file_order,
   condition = tr$condition, task_domain = "risky_choice",
   trial_type = "two_option_gamble", screen_id = tr$stimcode,
   display_order_code = paste(tr$list, tr$orientation, sep = "_"),
@@ -219,7 +229,8 @@ participants <- data.frame(
   stringsAsFactors = FALSE
 )
 participants$n_trials <- as.integer(table(trials$participant_id)[participants$participant_id])
-participants$condition_order <- unname(cond_order[participants$participant_id])
+participants$instructed_condition <- unname(instructed[participants$participant_id])
+participants$source_file_condition_order <- unname(file_cond_order[participants$participant_id])
 participants$layout_orientation <- trials$layout_orientation[match(participants$participant_id, trials$participant_id)]
 participants$counterbalancing_list <- trials$counterbalancing_list[match(participants$participant_id, trials$participant_id)]
 participants$is_excluded_participant <- FALSE
@@ -255,9 +266,10 @@ study_metadata <- data.frame(
   citation = "Schulte-Mecklenbeck, Kuehberger, Gagl, and Hutzler (2017). Inducing Thought Processes. Journal of Behavioral Decision Making, 30(5), 1001-1013.",
   preprocessing_notes = paste(
     "AOI cells decoded from screen position via stimcode (source AOI labels kept but unreliable for branch).",
-    "Option A = first gamble (positions 1-4), B = second (5-8); inferred, see README.",
+    "Option A = first gamble (positions 1-4) = Gamble A of the paper's Table A1.",
     "No timestamps in source: onsets are cumulative AOI fixation time (lower bound).",
-    "vp 25 horizontal-layout block reassigned to vp 23 as in original cleaning script."),
+    "vp 25 horizontal-layout block reassigned to vp 23 as in original cleaning script.",
+    "Block order from the paper (FREE first); source file order kept as source_file_order."),
   stringsAsFactors = FALSE
 )
 

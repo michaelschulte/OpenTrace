@@ -7,26 +7,31 @@
   "source_data_url": "https://github.com/michaelschulte/InducingCognitiveProcesses",
   "task_domain": "risky_choice",
   "task_structure": "grid",
-  "modalities": ["eye_tracking"],
-  "source_tool": "unknown (see paper, Method section)",
+  "modalities": [
+    "eye_tracking"
+  ],
+  "source_tool": "EyeLink CL (SR Research)",
   "n_participants": 48,
   "n_trials": 2304,
   "license": "TBD",
   "sharing_status": "public",
-  "ethics_statement": "unknown_legacy",
+  "ethics_statement": "unknown_legacy (University of Salzburg sample; 50 tested, 2 excluded for failed calibration, per paper)",
   "contact": "Michael Schulte-Mecklenbeck",
   "columns_description": "Source file data/0_rawdata.csv (one row per AOI fixation): vp, list, orientation, gamble, stimcode, condition, AOI, fixtime, nfixAOI, nfixGesamt, position, PHrelations, RealValue, choice. Variable descriptions in the source repository README; processed columns in CODEBOOK.csv.",
   "time_zero": "First AOI fixation of the trial. The source has no timestamps: onset_ms is cumulative AOI fixation time (saccades and non-AOI fixations excluded), i.e. a lower bound.",
   "acquisition": {
     "granularity": "fixation",
     "eye_tracking": {
-      "tracker": "unknown (not in source data; see paper)",
-      "sampling_rate_hz": "unknown",
-      "recorded_eye": "unknown",
-      "screen": "unknown",
-      "viewing_distance_cm": "unknown",
-      "event_detection": "unknown; source provides AOI-mapped fixations only",
-      "aoi_definition": "8 cells (2 gambles x 2 branches x outcome/probability) at screen positions 1-8; horizontal or vertical layout per participant"
+      "tracker": "EyeLink CL (SR Research Ltd, Ontario, Canada)",
+      "sampling_rate_hz": 1000,
+      "recorded_eye": "right",
+      "screen": "21 in. Iiyama Vision Master Pro 454, 1024 x 768 px, 120 Hz; Courier New 18 pt (one letter about 0.4 deg visual angle)",
+      "viewing_distance_cm": 52,
+      "head_stabilization": "chin and head rest",
+      "calibration": "nine-point (3 x 3) calibration; fixation check before each condition with full recalibration on failure",
+      "event_detection": "not reported in the paper (presumably the EyeLink parser defaults); source provides AOI-mapped fixations only",
+      "aoi_definition": "8 cells in a 2 x 4 matrix (2 gambles x 2 outcome-probability pairs), horizontal or vertical layout between subjects; AOIs as in Figure 1 of the paper",
+      "response_device": "button box (Microsoft SideWinder game pad)"
     }
   }
 }

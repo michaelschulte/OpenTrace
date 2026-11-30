@@ -22,11 +22,13 @@ The raw file contains no direct identifiers, only lab subject numbers 1–48.
 The data cover 48 participants, each with 48 trials, giving 2,304 trials and
 133,005 AOI fixations. Each trial was a choice between two gambles, A and B,
 each with two outcome/probability branches, shown as 8 cells. Every participant
-saw the 24 problems twice: once in a **FREE** block and once in an
+saw the 24 problems twice: first in a **FREE** block and then in an
 **instructed** block, where they either maximized expected value (**EV**, 24
-people) or followed the priority heuristic (**PH**, 24 people). Block order
-was counterbalanced. Each participant saw either a horizontal or a vertical
-board layout.
+people) or followed the priority heuristic (**PH**, 24 people). Problems were
+in randomized order within each block. Each participant saw either a
+horizontal or a vertical board layout. Gaze was recorded with an EyeLink CL
+at 1000 Hz (right eye, chin rest, 52 cm viewing distance; details in
+`dataset.json`).
 
 ## Conversion decisions and caveats
 
@@ -37,12 +39,23 @@ board layout.
   option from the position (1–4 = A, 5–8 = B), the attribute from the
   `g`/`c` prefix, and the branch from the adjacent outcome/probability pair.
   Within each option, the two probabilities sum to 1 for every stimulus.
-- **The A/B mapping is inferred.** The source does not document which screen
-  gamble the choice buttons `A`/`B` refer to. I treat A as the first gamble
-  (positions 1–4). Evidence: in EV-instructed trials where the two gambles
-  differ in EV, 63% of choices pick the higher-EV gamble under this mapping,
-  versus 37% under the reverse mapping. This needs confirmation from the
-  study materials.
+- **A/B mapping.** Option A is the first gamble in the stimulus code
+  (positions 1–4) and B the second (5–8). This matches the paper: for every
+  problem of Appendix Table A1 that could be checked, positions 1–4 hold
+  Gamble A and 5–8 hold Gamble B, never the reverse. The choices fit too: in
+  EV-instructed trials where the two gambles differ in EV, 63% pick the
+  higher-EV gamble under this mapping, versus 37% under the reverse.
+- **Some stimulus values differ from the paper.** A few counterbalancing
+  versions show values that differ from Table A1: one version of problem 5
+  shows −400 instead of −500, and one version of problem 9 shows −1,000
+  instead of −100. The data keep what was on screen, taken from the stimulus
+  code. The original cleaning script also lists −400 for this problem.
+- **Block order follows the paper.** The paper says the FREE block always came
+  first, but in the source file 15 participants have their instructed block
+  first, so file order is not reliable across blocks. `phase_id` and
+  `trial_order` follow the paper's design (FREE = trials 1–24, instructed =
+  25–48) and keep file order within a block. The raw order is kept in
+  `trials.source_file_order` and `participants.source_file_condition_order`.
 - **There are no timestamps.** The source has fixation durations and order but
   no onset times, no saccades, and no fixations outside the 8 cells.
   `onset_ms` is therefore cumulative AOI fixation time, which is a lower bound
@@ -55,9 +68,10 @@ board layout.
 - **One participant's block was filed under another number.** Participant 23's
   second block was recorded as vp 25 (horizontal layout). It is reassigned,
   as the original cleaning script does.
-- **Eye-tracker metadata are missing.** Tracker, sampling rate, screen size and
-  viewing distance are not in the data and are marked `unknown` in
-  `dataset.json`. They should be filled in from the paper.
+- **Fixation detection is not reported.** The paper doesn't say how fixations
+  were detected (presumably the EyeLink parser defaults), and the source
+  contains only fixations already mapped to AOIs. All other tracker details
+  in `dataset.json` come from the paper's Apparatus section.
 - The license is still **TBD** (QUESTIONS.md).
 
 ## Rebuild

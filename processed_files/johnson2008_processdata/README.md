@@ -1,7 +1,7 @@
 # Johnson et al. 2008 Process Data
 
 Pilot dataset for OpenProcess. **Level 2** under the OpenProcess Trace
-Standard **0.3.0-draft** (TRACE_STANDARD_DRAFT.md): full rich schema plus the
+Standard **0.4.0-draft** (TRACE_STANDARD_DRAFT.md): full rich schema plus the
 Level 1 core tables (`processed_data/trace_events_core.csv`,
 `processed_data/trials_core.csv`), the acquisition-only compatibility view
 `processed_data/events_core.csv` (standard Section 8.3), and Level 3 prompts.
@@ -13,10 +13,11 @@ acquisition metadata: `dataset.json`.
 Johnson, Schulte-Mecklenbeck, and Willemsen (2008), "Process Models Deserve
 Process Data."
 
-Local private source file:
+The raw file is private and not in this repository. It is kept in the private
+backend repo at:
 
 ```text
-../rawdata/Johnson2008/2options_base.csv
+rawdata/Mouselab/Johnson2008/2options_base.csv
 ```
 
 The raw file contains IP addresses and exact submission timestamps. Those fields
@@ -41,27 +42,14 @@ mouseout, click, submit, and ordering events.
 
 ## Rebuild
 
-From the project root:
+From the repository root, pointing the script at the private raw file
+(base R and Python standard library only):
 
 ```sh
-Rscript johnson2008_processdata/preprocess_data.R
+JOHNSON2008_RAW=/path/to/2options_base.csv \
+  Rscript processed_files/johnson2008_processdata/preprocess_data.R
+python3 processed_files/johnson2008_processdata/generate_prompts.py
 ```
 
-Outputs are written to:
-
-```text
-johnson2008_processdata/processed_data/
-```
-
-Then generate trial-level LLM examples:
-
-```sh
-python3 johnson2008_processdata/generate_prompts.py
-```
-
-This writes:
-
-```text
-johnson2008_processdata/prompts.jsonl
-johnson2008_processdata/prompts.jsonl.zip
-```
+Outputs are written to `processed_files/johnson2008_processdata/processed_data/`,
+and prompts to `prompts.jsonl` and `prompts.jsonl.zip`.

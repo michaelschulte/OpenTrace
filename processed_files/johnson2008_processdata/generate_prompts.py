@@ -11,8 +11,8 @@ PROCESSED_DIR = DATASET_DIR / "processed_data"
 PROMPTS_PATH = DATASET_DIR / "prompts.jsonl"
 PROMPTS_ZIP_PATH = DATASET_DIR / "prompts.jsonl.zip"
 
-STANDARD_VERSION = "0.3.0-draft"
-GENERATOR_VERSION = "johnson2008 generate_prompts.py 1.1.0"
+STANDARD_VERSION = "0.4.0-draft"
+GENERATOR_VERSION = "johnson2008 generate_prompts.py 1.2.0"
 
 
 def read_csv(path):
