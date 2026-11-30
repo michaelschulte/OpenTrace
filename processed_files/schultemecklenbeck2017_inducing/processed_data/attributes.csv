@@ -1,0 +1,3 @@
+"study_id","experiment_id","attribute_id","attribute_label","attribute_role","attribute_scale","higher_is_better"
+"schultemecklenbeck2017_inducing","inducing_thought_processes","outcome","Outcome","outcome","money",TRUE
+"schultemecklenbeck2017_inducing","inducing_thought_processes","probability","Probability","probability","probability",

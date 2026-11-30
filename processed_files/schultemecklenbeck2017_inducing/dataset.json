@@ -1,0 +1,32 @@
+{
+  "dataset_id": "schultemecklenbeck2017_inducing",
+  "standard_version": "0.4.0-draft",
+  "level": 2,
+  "citation": "Schulte-Mecklenbeck, M., Kühberger, A., Gagl, B., & Hutzler, F. (2017). Inducing thought processes: Bringing process measures and cognitive processes closer together. Journal of Behavioral Decision Making, 30(5), 1001-1013.",
+  "doi_or_url": "https://doi.org/10.1002/bdm.2007",
+  "source_data_url": "https://github.com/michaelschulte/InducingCognitiveProcesses",
+  "task_domain": "risky_choice",
+  "task_structure": "grid",
+  "modalities": ["eye_tracking"],
+  "source_tool": "unknown (see paper, Method section)",
+  "n_participants": 48,
+  "n_trials": 2304,
+  "license": "TBD",
+  "sharing_status": "public",
+  "ethics_statement": "unknown_legacy",
+  "contact": "Michael Schulte-Mecklenbeck",
+  "columns_description": "Source file data/0_rawdata.csv (one row per AOI fixation): vp, list, orientation, gamble, stimcode, condition, AOI, fixtime, nfixAOI, nfixGesamt, position, PHrelations, RealValue, choice. Variable descriptions in the source repository README; processed columns in CODEBOOK.csv.",
+  "time_zero": "First AOI fixation of the trial. The source has no timestamps: onset_ms is cumulative AOI fixation time (saccades and non-AOI fixations excluded), i.e. a lower bound.",
+  "acquisition": {
+    "granularity": "fixation",
+    "eye_tracking": {
+      "tracker": "unknown (not in source data; see paper)",
+      "sampling_rate_hz": "unknown",
+      "recorded_eye": "unknown",
+      "screen": "unknown",
+      "viewing_distance_cm": "unknown",
+      "event_detection": "unknown; source provides AOI-mapped fixations only",
+      "aoi_definition": "8 cells (2 gambles x 2 branches x outcome/probability) at screen positions 1-8; horizontal or vertical layout per participant"
+    }
+  }
+}
