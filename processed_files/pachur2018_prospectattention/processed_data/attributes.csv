@@ -1,0 +1,5 @@
+"study_id","experiment_id","attribute_id","attribute_label","attribute_role","attribute_scale","higher_is_better"
+"pachur2018_prospectattention","exp1","outcome","Outcome","outcome","money",TRUE
+"pachur2018_prospectattention","exp1","probability","Probability","probability","probability",
+"pachur2018_prospectattention","exp2","outcome","Outcome","outcome","money",TRUE
+"pachur2018_prospectattention","exp2","probability","Probability","probability","probability",

@@ -1,0 +1,36 @@
+{
+  "dataset_id": "pachur2018_prospectattention",
+  "standard_version": "0.4.0-draft",
+  "level": 2,
+  "citation": "Pachur, T., Schulte-Mecklenbeck, M., Murphy, R. O., & Hertwig, R. (2018). Prospect theory reflects selective allocation of attention. Journal of Experimental Psychology: General, 147(2), 147-169.",
+  "doi_or_url": "https://doi.org/10.1037/xge0000406",
+  "source_data_url": "https://osf.io/5semf/ (DOI 10.17605/OSF.IO/5SEMF)",
+  "task_domain": "risky_choice",
+  "task_structure": "grid",
+  "modalities": ["mouselabweb"],
+  "source_tool": "MouselabWEB",
+  "n_participants": 210,
+  "n_trials": 22497,
+  "experiments": {
+    "exp1": "90 participants, 91 problems (25 loss, 35 gain, 31 mixed), two sessions about three weeks apart; free mouse-over inspection.",
+    "exp2": "120 participants, 51 mixed problems, one session; between-subjects attention manipulation via auto-closing boxes: control (all boxes 300 ms, n=39), loss attention (loss outcomes 900 ms, n=40), gain attention (gain outcomes 900 ms, n=41); zero outcomes always 300 ms."
+  },
+  "license": "TBD (OSF project has no license set)",
+  "sharing_status": "public",
+  "ethics_statement": "Approved by the institute's IRB (Max Planck Institute for Human Development), per the paper; consent wording for public sharing not checked.",
+  "contact": "Thorsten Pachur; Michael Schulte-Mecklenbeck",
+  "columns_description": "Source files Data/Experiment 1.csv and Data/Experiment 2.csv on OSF; variables described in the OSF README.txt. Source subject codes, IP addresses (Exp 2) and submission timestamps are not carried over. Processed columns in CODEBOOK.csv.",
+  "time_zero": "MouselabWEB decision-screen load (origin of the source boxin column)",
+  "acquisition": {
+    "granularity": "visit",
+    "mouselabweb": {
+      "tool": "MouselabWEB",
+      "tool_version": "1.0 beta (per paper)",
+      "reveal_mode": "hover",
+      "board_layout": "2 options (A, B) x 2 branches x (outcome, probability) = 8 boxes plus 2 choice buttons; horizontal or vertical setup (version column)",
+      "values_remain_visible": false,
+      "counterbalancing": "Row and column order per trial preserved as row_order / column_order (source roword / colord); layout hor/ver per trial",
+      "auto_close": "Exp 2 only: boxes close automatically after 300 or 900 ms depending on condition and outcome sign"
+    }
+  }
+}
