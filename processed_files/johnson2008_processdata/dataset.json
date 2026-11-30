@@ -1,0 +1,29 @@
+{
+  "dataset_id": "johnson2008_processdata",
+  "standard_version": "0.3.0-draft",
+  "level": 2,
+  "citation": "Johnson, E. J., Schulte-Mecklenbeck, M., & Willemsen, M. C. (2008). Process models deserve process data: Comment on Brandstätter, Gigerenzer, and Hertwig (2006). Psychological Review, 115(1), 263-272.",
+  "doi_or_url": "https://doi.org/10.1037/0033-295X.115.1.263",
+  "task_domain": "risky_choice",
+  "modalities": ["mouselabweb"],
+  "source_tool": "MouselabWEB",
+  "n_participants": 47,
+  "n_trials": 358,
+  "license": "TBD",
+  "sharing_status": "private_archived",
+  "ethics_statement": "unknown_legacy",
+  "contact": "Michael Schulte-Mecklenbeck",
+  "columns_description": "Raw MouselabWEB event log with columns id, expname, subject, ip, condnum, choice, submitted, event, name, value, time, WPorder. The raw file is privately staged at rawdata/Johnson2008/2options_base.csv because it contains IP addresses and exact submission timestamps; only sanitized standardized outputs are public. Processed columns are documented in CODEBOOK.csv.",
+  "time_zero": "MouselabWEB page load of the decision screen (origin of the raw `time` column)",
+  "acquisition": {
+    "granularity": "visit",
+    "mouselabweb": {
+      "tool": "MouselabWEB",
+      "tool_version": "unknown",
+      "reveal_mode": "hover",
+      "board_layout": "2 options (A, B) x 4 cells per option: outcome and probability x 2 cell enumerations (Wa1, Pa1, Wa2, Pa2, Wb1, Pb1, Wb2, Pb2)",
+      "values_remain_visible": false,
+      "counterbalancing": "Cell display order counterbalanced via the WPorder code, preserved as display_order_code; condnum ignored (see PILOT_JOHNSON2008.md)"
+    }
+  }
+}

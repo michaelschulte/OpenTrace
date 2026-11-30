@@ -1,0 +1,9 @@
+"study_id","experiment_id","attribute_id","attribute_label","attribute_role","attribute_scale","higher_is_better"
+"johnson2008_processdata","PH4748","outcome","Outcome","outcome","money",TRUE
+"johnson2008_processdata","PH4748","probability","Probability","probability","probability",TRUE
+"johnson2008_processdata","PH4748","cell_1","Cell 1","cell_index","enumeration",
+"johnson2008_processdata","PH4748","cell_2","Cell 2","cell_index","enumeration",
+"johnson2008_processdata","PH7478","outcome","Outcome","outcome","money",TRUE
+"johnson2008_processdata","PH7478","probability","Probability","probability","probability",TRUE
+"johnson2008_processdata","PH7478","cell_1","Cell 1","cell_index","enumeration",
+"johnson2008_processdata","PH7478","cell_2","Cell 2","cell_index","enumeration",

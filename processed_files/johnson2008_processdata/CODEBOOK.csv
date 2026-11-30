@@ -1,0 +1,30 @@
+file,column,description
+study_metadata.csv,study_id,Stable dataset identifier.
+study_metadata.csv,experiment_id,Original experiment name from the source file.
+participants.csv,participant_id,Pseudonymous participant identifier generated during preprocessing.
+participants.csv,session_id,Pseudonymous session identifier. Set to S001 for this source.
+trials.csv,trial_id,Pseudonymous trial/page identifier generated during preprocessing.
+trials.csv,trial_order,Within-participant trial order derived internally from source timestamps and raw order.
+trials.csv,display_order_code,Original WPorder value; determines the order cells are shown.
+trials.csv,row_order,Original MouselabWEB row-order string from event == order and name == row.
+trials.csv,column_order,Original MouselabWEB column-order string from event == order and name == col.
+trials.csv,choice_option_id,Normalized chosen option A or B.
+trials.csv,rt,First click time if present; otherwise first submit time.
+trials.csv,rt_source,Whether rt came from first_click_ms or first_submit_ms.
+aoi_registry.csv,aoi_id,Standard AOI identifier such as A.outcome.1.
+aoi_registry.csv,source_aoi_id,Original source AOI name such as Wa1 or Pb2.
+aoi_registry.csv,cell_index,Cell enumeration from the source AOI name.
+process_events.csv,event_type,Standardized event type such as aoi_visit choice_click or submit.
+trace_events_core.csv,event_type,Standard taxonomy value: aoi_visit (canonical acquisition) plus choice and response mapped from raw choice_click and submit.
+trace_events_core.csv,event_index,Gapless event order within participant-session-trial; shared with process_events.csv.
+trace_events_core.csv,aoi_label,Raw source AOI name such as Wa1 preserved alongside the decoded aoi_id.
+events_core.csv,event_index,Inherited from trace_events_core.csv; gaps are expected in this acquisition-only compatibility view.
+trials_core.csv,response,Raw response string from the source choice column.
+trials_core.csv,choice_option_id,Normalized chosen option A or B (named choice under standard 0.2.0).
+process_events.csv,value_raw,Value shown by the MouselabWEB event when available.
+process_events.csv,is_reacquisition,TRUE if the AOI was visited earlier in the same trial.
+process_events.csv,is_offset_imputed,TRUE if an AOI visit lacks an observed mouseout.
+derived_measures.csv,search_index_attribute_minus_option,Positive values indicate more same-attribute between-option transitions than within-option transitions.
+prompts.jsonl,representation,Prompt representation type. Current value is event_sequence.
+prompts.jsonl,events,Ordered AOI visit sequence for one participant-trial.
+prompts.jsonl,target,Held-out final choice and response time.
