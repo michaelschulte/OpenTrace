@@ -56,3 +56,6 @@ studies/*/*
 
 # Local working notes for agents; not published
 CLAUDE.md
+
+# macOS folder metadata
+.DS_Store
